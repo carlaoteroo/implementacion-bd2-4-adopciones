@@ -1,17 +1,4 @@
 -- BDII
--- En caso de que existan, eliminarlos primeros
-drop table Empleados;
-drop table Adoptantes;
-drop table Voluntarios;
-drop table Mascotas;
-drop table Vacunas;
-drop table Turnos;
-drop table Vacunar;
-drop table DonacionesEconomicas;
-drop table DonacionesSuministros;
-drop table SolicitarAdopcion;
-drop table Pedir;
-
 
 -- =========================
 -- TABLA EMPLEADOS
@@ -67,7 +54,7 @@ CREATE TABLE Voluntarios (
 -- TABLA MASCOTAS
 -- =========================
 CREATE TABLE Mascotas (
-    ID INT AUTO_INCREMENT PRIMARY KEY,
+    ID INT PRIMARY KEY,
     nombre VARCHAR(50),
     cuidado TEXT,
     fechaNacimiento DATE,
@@ -125,7 +112,7 @@ CREATE TABLE Vacunar (
 -- DONACIONES ECONOMICAS
 -- =========================
 CREATE TABLE DonacionesEconomicas (
-    ID INT AUTO_INCREMENT PRIMARY KEY,
+    ID INT PRIMARY KEY,
     fecha DATE,
     donante VARCHAR(100),
     cantidad DECIMAL(10,2)
@@ -135,7 +122,7 @@ CREATE TABLE DonacionesEconomicas (
 -- DONACIONES SUMINISTROS
 -- =========================
 CREATE TABLE DonacionesSuministros (
-    ID INT AUTO_INCREMENT PRIMARY KEY,
+    ID INT PRIMARY KEY,
     fecha DATE,
     donante VARCHAR(100),
     cantidad DECIMAL(10,2),
