@@ -1,73 +1,50 @@
--- BDII
--- En caso de que existan, eliminarlos primeros
-drop table Empleados;
-drop table Adoptantes;
-drop table Voluntarios;
-drop table Mascotas;
-drop table Vacunas;
-drop table Turnos;
-drop table Vacunar;
-drop table DonacionesEconomicas;
-drop table DonacionesSuministros;
-drop table SolicitarAdopcion;
-drop table Pedir;
-
-
--- =========================
--- TABLA EMPLEADOS
--- =========================
+-- Creación de la tabla Empleados
 CREATE TABLE Empleados (
-    DNI VARCHAR(20),
+    DNI VARCHAR(15),
     nombre VARCHAR(50),
     apellido1 VARCHAR(50),
     apellido2 VARCHAR(50),
     correo VARCHAR(100),
-    direccion VARCHAR(150),
+    direccion VARCHAR(255),
     telefono VARCHAR(20),
     fechaNacimiento DATE,
-    sueldo DECIMAL(10,2),
-    contrasena VARCHAR(100),
-    gerente BOOLEAN,
+    sueldo DECIMAL(10, 2),
+    contrasena VARCHAR(255),
+    gerente VARCHAR(15),
     PRIMARY KEY (DNI, contrasena)
 );
 
--- =========================
--- TABLA ADOPTANTES
--- =========================
+-- Creación de la tabla Adoptantes
 CREATE TABLE Adoptantes (
-    DNI VARCHAR(20),
+    DNI VARCHAR(15),
     nombre VARCHAR(50),
     apellido1 VARCHAR(50),
     apellido2 VARCHAR(50),
     correo VARCHAR(100),
-    direccion VARCHAR(150),
+    direccion VARCHAR(255),
     telefono VARCHAR(20),
     fechaNacimiento DATE,
-    contrasena VARCHAR(100),
+    contrasena VARCHAR(255),
     PRIMARY KEY (DNI, contrasena)
 );
 
--- =========================
--- TABLA VOLUNTARIOS
--- =========================
+-- Creación de la tabla Voluntarios
 CREATE TABLE Voluntarios (
-    DNI VARCHAR(20),
+    DNI VARCHAR(15),
     nombre VARCHAR(50),
     apellido1 VARCHAR(50),
     apellido2 VARCHAR(50),
     correo VARCHAR(100),
-    direccion VARCHAR(150),
+    direccion VARCHAR(255),
     telefono VARCHAR(20),
     fechaNacimiento DATE,
-    contrasena VARCHAR(100),
+    contrasena VARCHAR(255),
     PRIMARY KEY (DNI, contrasena)
 );
 
--- =========================
--- TABLA MASCOTAS
--- =========================
+-- Creación de la tabla Mascotas
 CREATE TABLE Mascotas (
-    ID INT AUTO_INCREMENT PRIMARY KEY,
+    ID INT PRIMARY KEY,
     nombre VARCHAR(50),
     cuidado TEXT,
     fechaNacimiento DATE,
@@ -76,9 +53,7 @@ CREATE TABLE Mascotas (
     historialMedico TEXT
 );
 
--- =========================
--- TABLA VACUNAS
--- =========================
+-- Creación de la tabla Vacunas
 CREATE TABLE Vacunas (
     nombre VARCHAR(100) PRIMARY KEY,
     composicion TEXT,
@@ -86,108 +61,75 @@ CREATE TABLE Vacunas (
     dosisAlmacenadas INT
 );
 
--- =========================
--- TABLA TURNOS
--- =========================
+-- Creación de la tabla Turnos
 CREATE TABLE Turnos (
     actividad VARCHAR(100),
     fecha DATE,
     hora TIME,
-    voluntario VARCHAR(20),
-    vcontra VARCHAR(100),
+    voluntario VARCHAR(15),
+    vcontra VARCHAR(255),
     PRIMARY KEY (voluntario, fecha),
-    FOREIGN KEY (voluntario, vcontra)
-        REFERENCES Voluntarios(DNI, contrasena)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
+    FOREIGN KEY (voluntario, vcontra) REFERENCES Voluntarios(DNI, contrasena)
+        ON DELETE CASCADE ON UPDATE CASCADE
 );
 
--- =========================
--- TABLA VACUNAR
--- =========================
+-- Creación de la tabla Vacunar
 CREATE TABLE Vacunar (
     fecha DATE,
     dosis INT,
     mascota INT,
     vacuna VARCHAR(100),
     PRIMARY KEY (fecha, mascota, vacuna),
-    FOREIGN KEY (mascota)
-        REFERENCES Mascotas(ID)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
-    FOREIGN KEY (vacuna)
-        REFERENCES Vacunas(nombre)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
+    FOREIGN KEY (mascota) REFERENCES Mascotas(ID)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (vacuna) REFERENCES Vacunas(nombre)
+        ON DELETE CASCADE ON UPDATE CASCADE
 );
 
--- =========================
--- DONACIONES ECONOMICAS
--- =========================
+-- Creación de la tabla DonacionesEconomicas
 CREATE TABLE DonacionesEconomicas (
-    ID INT AUTO_INCREMENT PRIMARY KEY,
+    ID INT PRIMARY KEY,
     fecha DATE,
     donante VARCHAR(100),
-    cantidad DECIMAL(10,2)
+    cantidad DECIMAL(10, 2)
 );
 
--- =========================
--- DONACIONES SUMINISTROS
--- =========================
+-- Creación de la tabla DonacionesSuministros
 CREATE TABLE DonacionesSuministros (
-    ID INT AUTO_INCREMENT PRIMARY KEY,
+    ID INT PRIMARY KEY,
     fecha DATE,
     donante VARCHAR(100),
-    cantidad DECIMAL(10,2),
+    cantidad INT,
     producto VARCHAR(100)
 );
 
--- =========================
--- SOLICITAR ADOPCION
--- =========================
+-- Creación de la tabla SolicitarAdopcion
 CREATE TABLE SolicitarAdopcion (
     fecha DATE,
     ID INT,
     aceptada BOOLEAN,
-    adoptante VARCHAR(20),
-    acont VARCHAR(100),
+    adoptante VARCHAR(15),
+    acont VARCHAR(255),
     mascota INT,
-    empleado VARCHAR(20) NULL,
-    econt VARCHAR(100) NULL,
+    empleado VARCHAR(15),
+    econt VARCHAR(255),
     PRIMARY KEY (fecha, adoptante, mascota, empleado),
-
-    FOREIGN KEY (adoptante, acont)
-        REFERENCES Adoptantes(DNI, contrasena)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
-
-    FOREIGN KEY (mascota)
-        REFERENCES Mascotas(ID)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE,
-
-    FOREIGN KEY (empleado, econt)
-        REFERENCES Empleados(DNI, contrasena)
-        ON DELETE SET NULL
-        ON UPDATE CASCADE
+    FOREIGN KEY (adoptante, acont) REFERENCES Adoptantes(DNI, contrasena)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (mascota) REFERENCES Mascotas(ID)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    FOREIGN KEY (empleado, econt) REFERENCES Empleados(DNI, contrasena)
+        ON DELETE SET NULL ON UPDATE CASCADE
 );
 
--- =========================
--- TABLA PEDIR
--- =========================
+-- Creación de la tabla Pedir
 CREATE TABLE Pedir (
-    empleado VARCHAR(20) NULL,
-    econt VARCHAR(100) NULL,
+    empleado VARCHAR(15),
+    econt VARCHAR(255),
     vacuna VARCHAR(100),
     PRIMARY KEY (empleado, econt, vacuna),
-
-    FOREIGN KEY (empleado, econt)
-        REFERENCES Empleados(DNI, contrasena)
-        ON DELETE SET NULL
-        ON UPDATE CASCADE,
-
-    FOREIGN KEY (vacuna)
-        REFERENCES Vacunas(nombre)
-        ON DELETE CASCADE
-        ON UPDATE CASCADE
+    FOREIGN KEY (empleado, econt) REFERENCES Empleados(DNI, contrasena)
+        ON DELETE SET NULL ON UPDATE CASCADE,
+    FOREIGN KEY (vacuna) REFERENCES Vacunas(nombre)
+        ON DELETE CASCADE ON UPDATE CASCADE
 );
