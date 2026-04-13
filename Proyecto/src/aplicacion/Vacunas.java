@@ -9,5 +9,30 @@ package aplicacion;
  * @author alumnogreibd
  */
 public class Vacunas {
+    private String nombre;
+    private String composicion;
+    private int dosisnecesarias;
+    private int dosisalmacenadas;
     
+    public Vacunas(String nombre, String composicion, int nec, int alm){
+        this.nombre=nombre;
+        this.composicion=composicion;
+        this.dosisalmacenadas=alm;
+        this.dosisnecesarias=nec;
+    }
+    public String getNombre() {
+        return nombre;
+    }
+
+    public String getComposicion() {
+        return composicion;
+    }
+
+    public int getDosisNecesarias() {
+        return dosisnecesarias;
+    }
+
+    public int getDosisAlmacenadas() {
+        return dosisalmacenadas;
+    }
 }
