@@ -37,4 +37,50 @@ public class Mascotas {
         this.historialMedico = historialMedico;
     }
     
+    //Getters
+    public int getID(){
+        return this.ID;
+    }
+    public String getNombre(){
+        return this.nombre;
+    }
+    public String getCuidado(){
+        return this.cuidado;
+    }
+    public String getFechaNac(){
+        return this.fechaNac;
+    }
+    public String getTipo(){
+        return this.tipo;
+    }
+    public String getRaza(){
+        return this.raza;
+    }
+    public String getHistorialMedico(){
+        return this.historialMedico;
+    }
+    
+    //Setters
+    public void setID(int ID){
+        this.ID= ID;
+    }
+    public void setNombre(String nombre){
+        this.nombre= nombre;
+    }
+    public void setCuidado(String cuidado){
+        this.cuidado= cuidado;
+    }
+    public void setfechaNac(String fechaNac){
+        this.fechaNac= fechaNac;
+    }
+    public void setTipo(String tipo){
+        this.tipo= tipo;
+    }
+    public void setRaza(String raza){
+        this.raza= raza;
+    }
+    public void setHistorialMedico(String historialMedico){
+        this.historialMedico= historialMedico;
+    }
+    
 }
