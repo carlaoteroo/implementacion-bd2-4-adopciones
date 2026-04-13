@@ -9,5 +9,32 @@ package aplicacion;
  * @author alumnogreibd
  */
 public class Mascotas {
+    private int ID;
+    private String nombre;
+    private String cuidado;
+    private String fechaNac;
+    private String tipo;
+    private String raza;
+    private String historialMedico;
+    
+    public Mascotas(){
+        ID = -1;
+        nombre= null;
+        cuidado = null;
+        fechaNac = null;
+        tipo = null;
+        raza = null;
+        historialMedico = null;
+    }
+    
+    public Mascotas(int ID, String nombre, String cuidado, String fechaNac, String tipo, String raza, String historialMedico){
+        this.ID = ID; //Falta aquí la comprobación por si acaso de las cosas
+        this.nombre= nombre;
+        this.cuidado = cuidado;
+        this.fechaNac = fechaNac;
+        this.tipo = tipo;
+        this.raza = raza;
+        this.historialMedico = historialMedico;
+    }
     
 }
