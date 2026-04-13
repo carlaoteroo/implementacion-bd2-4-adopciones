@@ -61,9 +61,7 @@ public class Mascotas {
     }
     
     //Setters
-    public void setID(int ID){
-        this.ID= ID;
-    }
+    //Set ID no existe porque no es modificable
     public void setNombre(String nombre){
         this.nombre= nombre;
     }
