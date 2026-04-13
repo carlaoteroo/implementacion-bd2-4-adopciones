@@ -9,5 +9,14 @@ package aplicacion;
  * @author alumnogreibd
  */
 public class Economicas extends Donaciones{
+    private int cantidad;
     
+    public Economicas(int id, String fecha, String donante, int cantidad){
+        super(id,fecha,donante);
+        this.cantidad=cantidad;
+    }
+    
+    public int getCantidad(){
+        return cantidad;
+    }
 }
