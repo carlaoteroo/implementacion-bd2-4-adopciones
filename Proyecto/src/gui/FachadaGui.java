@@ -17,10 +17,9 @@ public class FachadaGui {
      this.fa=fa;
    } 
    
-   public void muestraExcepcion(String txtExcepcion){
-       //VAviso va;
-       
-       //va = new VAviso(vp, true, txtExcepcion);
-       //va.setVisible(true);
+   public void muestraError(String MensajeError, java.awt.Frame Ventana){
+       Error va;
+       va = new Error(Ventana, true, MensajeError);
+       va.setVisible(true);
     }
 }
