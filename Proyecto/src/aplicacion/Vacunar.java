@@ -11,29 +11,45 @@ package aplicacion;
 public class Vacunar {
     private String fecha;
     private int dosis;
-    private Mascotas mascota;
-    private Vacunas vacuna;
-    
-    public Vacunar(String fecha, int dosis, Mascotas mascota, Vacunas vacuna) {
-        this.fecha = fecha;
-        this.dosis = dosis;
-        this.mascota = mascota;
-        this.vacuna = vacuna;
-    }
-    
+    private Mascota mascota;
+    private Vacuna vacuna;
+
     public String getFecha() {
         return fecha;
+    }
+
+    public void setFecha(String fecha) {
+        this.fecha = fecha;
     }
 
     public int getDosis() {
         return dosis;
     }
 
-    public Mascotas getMascota() {
+    public void setDosis(int dosis) {
+        this.dosis = dosis;
+    }
+
+    public Mascota getMascota() {
         return mascota;
     }
 
-    public Vacunas getVacuna() {
+    public void setMascota(Mascota mascota) {
+        this.mascota = mascota;
+    }
+
+    public Vacuna getVacuna() {
         return vacuna;
+    }
+
+    public void setVacuna(Vacuna vacuna) {
+        this.vacuna = vacuna;
+    }
+    
+    public Vacunar(String fecha, int dosis, Mascota mascota, Vacuna vacuna) {
+        this.fecha = fecha;
+        this.dosis = dosis;
+        this.mascota = mascota;
+        this.vacuna = vacuna;
     }
 }

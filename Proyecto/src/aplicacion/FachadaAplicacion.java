@@ -14,7 +14,7 @@ public class FachadaAplicacion {
     private gui.FachadaGui fgui;
     private baseDatos.FachadaBaseDatos fbd;
     private Usuario usuario;
-    private Mascotas mascota;
+    private Mascota mascota;
     
     public FachadaAplicacion(){
         fgui=new gui.FachadaGui(this);

@@ -25,7 +25,4 @@ public class FachadaGui {
         }
         vAutenticacion.setVisible(true);
     }
-    
-    // Aquí iréis añadiendo métodos para abrir el resto de ventanas:
-    // public void visualizarMenuPrincipal() { ... }
 }

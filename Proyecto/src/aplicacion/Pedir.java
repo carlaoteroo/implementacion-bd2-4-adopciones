@@ -9,32 +9,33 @@ package aplicacion;
  * @author alumnogreibd
  */
 public class Pedir {
-    private Empleados empleado;
-    private Vacunas vacuna;
+    private Usuario_Empleado empleado;
+    private Vacuna vacuna;
+
+    public Usuario_Empleado getEmpleado() {
+        return empleado;
+    }
+
+    public void setEmpleado(Usuario_Empleado empleado) {
+        this.empleado = empleado;
+    }
+
+    public Vacuna getVacuna() {
+        return vacuna;
+    }
+
+    public void setVacuna(Vacuna vacuna) {
+        this.vacuna = vacuna;
+    }
     
     public Pedir(){
-        this.empleado=null;
-        this.vacuna=null;
-    }
-    public Pedir(Empleados empleado, Vacunas vacuna){
-        this.empleado= empleado;
-        this.vacuna= vacuna;
+        this.empleado = null;
+        this.vacuna = null;
     }
     
-    //Getters
-    public Empleados getEmpleado(){
-        return this.empleado;
-    }
-    public Vacunas getVacuna(){
-        return this.vacuna;
-    }
-    
-    //Setters
-    public void setEmpleado(Empleados empleado){
-        this.empleado= empleado;
-    }
-    public void setVacuna(Vacunas vacuna){
-        this.vacuna= vacuna;
+    public Pedir(Usuario_Empleado empleado, Vacuna vacuna){
+        this.empleado = empleado;
+        this.vacuna = vacuna;
     }
     
 }

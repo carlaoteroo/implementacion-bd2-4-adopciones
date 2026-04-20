@@ -12,6 +12,5 @@ public enum Tipo_Usuario {
     Adoptante,
     Voluntario,
     Empleado,
-    Gerente,
-    Usuario
+    Gerente
 }

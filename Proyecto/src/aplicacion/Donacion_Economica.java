@@ -8,15 +8,20 @@ package aplicacion;
  *
  * @author alumnogreibd
  */
-public class Economicas extends Donaciones{
+public class Donacion_Economica extends Donacion{
     private int cantidad;
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
     
-    public Economicas(int id, String fecha, String donante, int cantidad){
-        super(id,fecha,donante);
+    public Donacion_Economica (int id, String fecha, String donante, int cantidad){
+        super(id, fecha, donante);
         this.cantidad=cantidad;
     }
     
-    public int getCantidad(){
-        return cantidad;
-    }
 }
