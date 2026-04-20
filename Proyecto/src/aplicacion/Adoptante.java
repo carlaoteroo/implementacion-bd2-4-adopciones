@@ -10,4 +10,12 @@ package aplicacion;
  */
 public class Adoptante extends Usuario{
     
+    public Adoptante(String dni, String contrasena, String nombre, String correo, String direccion, String telefono, String fecha){
+        super(dni,contrasena,nombre,correo,direccion,telefono,fecha);
+    }
+    
+    @Override
+    public Tipo_Usuario getTipo(){        
+        return Tipo_Usuario.Adoptante;
+    }
 }

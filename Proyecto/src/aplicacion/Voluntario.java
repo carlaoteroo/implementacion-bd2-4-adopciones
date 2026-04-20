@@ -9,5 +9,12 @@ package aplicacion;
  * @author alumnogreibd
  */
 public class Voluntario extends Usuario{
+    public Voluntario(String dni, String contrasena, String nombre, String correo, String direccion, String telefono, String fecha){
+        super(dni,contrasena,nombre,correo,direccion,telefono,fecha);
+    }
     
+    @Override
+    public Tipo_Usuario getTipo(){        
+        return Tipo_Usuario.Voluntario;
+    }
 }
