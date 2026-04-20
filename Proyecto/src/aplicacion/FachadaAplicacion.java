@@ -5,6 +5,8 @@
 
 package aplicacion;
 
+import gui.Cambiar_Contrasenha;
+
 
 /**
  *
@@ -18,10 +20,21 @@ public class FachadaAplicacion {
     
     public FachadaAplicacion(){
         fgui=new gui.FachadaGui(this);
-        fbd= new baseDatos.FachadaBaseDatos(this);
+        fbd= new baseDatos.FachadaBaseDatos(this,null);
+        this.usuario = null;
+        this.mascota = null;
     }
-    public void muestraExcepcion(String e){
-        fgui.muestraExcepcion(e);
+    
+    public void setUsuario(Usuario us){
+        this.usuario = us;
+    }
+    
+    public void setMascota(Mascotas mas){
+        this.mascota = mas;
+    }
+    
+    public void muestraError(String e, javax.swing.JDialog  Ventana){
+        fgui.muestraError(e,Ventana);
     }
 
     /*Necesitamos:
@@ -57,6 +70,12 @@ public class FachadaAplicacion {
     30.Editar perfil
     
     */
+
+    
+
+    public boolean CambiarContraseña(String Cont, String nueva, javax.swing.JDialog  Ventana) {
+        return fbd.CambiarContraseña(Cont,nueva,usuario,Ventana);
+    }
      
      
      

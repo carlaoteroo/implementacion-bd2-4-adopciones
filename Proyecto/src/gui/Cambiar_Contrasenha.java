@@ -12,13 +12,11 @@ import javax.swing.JTextField;
  */
 public class Cambiar_Contrasenha extends javax.swing.JDialog {
 
-    /**
-     * Creates new form VAviso
-     * @param parent
-     * @param modal
-     */
-    public Cambiar_Contrasenha(java.awt.Frame parent, boolean modal) {
+    private aplicacion.FachadaAplicacion fa;
+    
+    public Cambiar_Contrasenha(java.awt.Frame parent, boolean modal, aplicacion.FachadaAplicacion fa) {
         super(parent, modal);
+        this.fa=fa;
         initComponents();
         setTitle("Cambiar Contraseña");
     }
@@ -116,11 +114,20 @@ public class Cambiar_Contrasenha extends javax.swing.JDialog {
 
     private void AceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AceptarActionPerformed
         // TODO add your handling code here:
-        if(ConfirmarContaseñaActual() && ConfirmarNuevaContraseña()){
-            //CambiarContraseña()
+        if(ConfirmarNuevaContraseña()){
+            if(fa.CambiarContraseña(Cont_act.getText(),Cont_nueva.getText(),this)){
+                this.dispose();
+            }
+            else{
+                Confir_cont.setText("");
+                Cont_nueva.setText("");
+                Cont_act.setText("");
+            }
         }
         else{
-            //Error()
+            fa.muestraError("Las nuevas contraseñas no coinciden, no se puede cambiar la contraseña.", this);
+            Confir_cont.setText("");
+            Cont_nueva.setText("");
         }
     }//GEN-LAST:event_AceptarActionPerformed
 
@@ -144,11 +151,9 @@ public class Cambiar_Contrasenha extends javax.swing.JDialog {
     private javax.swing.JLabel jLabel3;
     // End of variables declaration//GEN-END:variables
 
-    private boolean ConfirmarContaseñaActual() {
+    private boolean ConfirmarNuevaContraseña() {
         return Cont_nueva.getText().equals(Confir_cont.getText());
     }
 
-    private boolean ConfirmarNuevaContraseña() {
-        //return ;
-    }
+    
 }

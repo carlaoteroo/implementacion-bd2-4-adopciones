@@ -10,13 +10,8 @@ package gui;
  */
 public class Error extends javax.swing.JDialog {
 
-    /**
-     * Creates new form VAviso
-     * @param parent
-     * @param txtExcepcion
-     * @param modal
-     */
-    public Error(java.awt.Frame parent, boolean modal, String txtExcepcion) {
+    
+    public Error(javax.swing.JDialog  parent, boolean modal, String txtExcepcion) {
         super(parent, modal);
         initComponents();
         setTitle("Error!!!");

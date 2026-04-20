@@ -17,7 +17,7 @@ public class FachadaGui {
      this.fa=fa;
    } 
    
-   public void muestraError(String MensajeError, java.awt.Frame Ventana){
+   public void muestraError(String MensajeError, javax.swing.JDialog  Ventana){
        Error va;
        va = new Error(Ventana, true, MensajeError);
        va.setVisible(true);

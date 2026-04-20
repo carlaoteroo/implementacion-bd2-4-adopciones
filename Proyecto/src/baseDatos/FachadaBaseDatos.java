@@ -5,6 +5,8 @@
 
 package baseDatos;
 
+import aplicacion.*;
+import java.awt.Frame;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -18,9 +20,13 @@ import java.util.Properties;
  */
 public class FachadaBaseDatos {
     private java.sql.Connection conexion;
+    private javax.swing.JDialog  Ventana;
+    private DAOUsuarios daousuario;
     
-    public FachadaBaseDatos (aplicacion.FachadaAplicacion fa){
+    public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
+        
+        this.Ventana = Ventana;
         Properties configuracion = new Properties();
         FileInputStream arqConfiguracion;
 
@@ -50,25 +56,31 @@ public class FachadaBaseDatos {
                     configuracion.getProperty("baseDatos"),
                     usuario);
             
-            
+            daousuario=new DAOUsuarios(conexion, fa);
 
 
 
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
-            fa.muestraExcepcion(f.getMessage());
+            fa.muestraError(f.getMessage(),Ventana);
         } catch (IOException i){
             System.out.println(i.getMessage());
-            fa.muestraExcepcion(i.getMessage());
+            fa.muestraError(i.getMessage(),Ventana);
         } 
         catch (java.sql.SQLException e){
             System.out.println(e.getMessage());
-            fa.muestraExcepcion(e.getMessage());
+            fa.muestraError(e.getMessage(),Ventana);
             System.out.println("ERROR");
             System.out.flush();
         }
         
         
         
+    }
+
+    
+
+    public boolean CambiarContraseña(String Cont, String nueva, Usuario us, javax.swing.JDialog  Ventana) {
+        return daousuario.CambiarContraseña(Cont, nueva, us,  Ventana);
     }
 }
