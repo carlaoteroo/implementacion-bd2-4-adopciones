@@ -5,7 +5,7 @@
 
 package aplicacion;
 
-import gui.Cambiar_Contrasenha;
+import gui.*;
 
 
 /**
@@ -75,6 +75,10 @@ public class FachadaAplicacion {
 
     public boolean CambiarContraseña(String Cont, String nueva, javax.swing.JDialog  Ventana) {
         return fbd.CambiarContraseña(Cont,nueva,usuario,Ventana);
+    }
+
+    public boolean CrearUsuario(String nombre, String primerapellido, String segundoapellido, String correo, String fechanac, String dni, String telefono, String direccion, String contrasena, javax.swing.JDialog  Ventana) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
      
      
