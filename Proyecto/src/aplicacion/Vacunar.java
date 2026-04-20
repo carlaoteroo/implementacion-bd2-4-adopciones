@@ -11,6 +11,7 @@ package aplicacion;
 public class Vacunar {
     private String fecha;
     private int dosis;
+<<<<<<< HEAD
     private Mascota mascota;
     private Vacuna vacuna;
 
@@ -47,9 +48,34 @@ public class Vacunar {
     }
     
     public Vacunar(String fecha, int dosis, Mascota mascota, Vacuna vacuna) {
+=======
+    private Mascotas mascota;
+    private Vacunas vacuna;
+    
+    public Vacunar(String fecha, int dosis, Mascotas mascota, Vacunas vacuna) {
+>>>>>>> 843263188652a0e5f981b4bbf927c93ac675815a
         this.fecha = fecha;
         this.dosis = dosis;
         this.mascota = mascota;
         this.vacuna = vacuna;
     }
+<<<<<<< HEAD
+=======
+    
+    public String getFecha() {
+        return fecha;
+    }
+
+    public int getDosis() {
+        return dosis;
+    }
+
+    public Mascotas getMascota() {
+        return mascota;
+    }
+
+    public Vacunas getVacuna() {
+        return vacuna;
+    }
+>>>>>>> 843263188652a0e5f981b4bbf927c93ac675815a
 }

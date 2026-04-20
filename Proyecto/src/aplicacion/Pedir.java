@@ -9,6 +9,7 @@ package aplicacion;
  * @author alumnogreibd
  */
 public class Pedir {
+<<<<<<< HEAD
     private Usuario_Empleado empleado;
     private Vacuna vacuna;
 
@@ -36,6 +37,34 @@ public class Pedir {
     public Pedir(Usuario_Empleado empleado, Vacuna vacuna){
         this.empleado = empleado;
         this.vacuna = vacuna;
+=======
+    private Empleados empleado;
+    private Vacunas vacuna;
+    
+    public Pedir(){
+        this.empleado=null;
+        this.vacuna=null;
+    }
+    public Pedir(Empleados empleado, Vacunas vacuna){
+        this.empleado= empleado;
+        this.vacuna= vacuna;
+    }
+    
+    //Getters
+    public Empleados getEmpleado(){
+        return this.empleado;
+    }
+    public Vacunas getVacuna(){
+        return this.vacuna;
+    }
+    
+    //Setters
+    public void setEmpleado(Empleados empleado){
+        this.empleado= empleado;
+    }
+    public void setVacuna(Vacunas vacuna){
+        this.vacuna= vacuna;
+>>>>>>> 843263188652a0e5f981b4bbf927c93ac675815a
     }
     
 }
