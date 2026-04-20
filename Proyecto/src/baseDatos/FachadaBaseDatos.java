@@ -18,6 +18,7 @@ import java.util.Properties;
  */
 public class FachadaBaseDatos {
     private java.sql.Connection conexion;
+    private DAOUsuarios daoUsuarios; // 1. Declarar el DAO
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa){
         
@@ -50,10 +51,11 @@ public class FachadaBaseDatos {
                     configuracion.getProperty("baseDatos"),
                     usuario);
             
-            
-
-
-
+            // 2. INICIALIZACIÓN: Creas el DAO y le pasas la conexión
+            this.daoUsuarios = new DAOUsuarios();
+            this.daoUsuarios.setConexion(this.conexion);
+            this.daoUsuarios.setFachadaAplicacion(fa);
+                   
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
             fa.muestraExcepcion(f.getMessage());
@@ -67,8 +69,10 @@ public class FachadaBaseDatos {
             System.out.println("ERROR");
             System.out.flush();
         }
-        
-        
-        
+    }
+    
+    // 3. Método para que el resto de la App pueda usar el DAO
+    public java.util.List<Usuario> consultarUsuarios() {
+        return daoUsuarios.consultarUsuarios();
     }
 }
