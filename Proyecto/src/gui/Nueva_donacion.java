@@ -8,9 +8,8 @@ package gui;
  *
  * @author alumnogreibd
  */
-public class Nueva_donacion extends javax.swing.JPanel implements java.beans.Customizer {
+public class Nueva_donacion extends javax.swing.JDialog  {
     
-    private Object bean;
 
     /**
      * Creates new customizer Donacion
@@ -19,9 +18,7 @@ public class Nueva_donacion extends javax.swing.JPanel implements java.beans.Cus
         initComponents();
     }
     
-    public void setObject(Object bean) {
-        this.bean = bean;
-    }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.

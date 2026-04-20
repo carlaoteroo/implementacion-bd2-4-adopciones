@@ -8,9 +8,9 @@ package gui;
  *
  * @author alumnogreibd
  */
-public class Gestionar_Adopciones extends javax.swing.JPanel implements java.beans.Customizer {
+public class Gestionar_Adopciones extends javax.swing.JDialog  {
     
-    private Object bean;
+
 
     /**
      * Creates new customizer Adopciones
@@ -19,10 +19,7 @@ public class Gestionar_Adopciones extends javax.swing.JPanel implements java.bea
         initComponents();
     }
     
-    public void setObject(Object bean) {
-        this.bean = bean;
-    }
-
+ 
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

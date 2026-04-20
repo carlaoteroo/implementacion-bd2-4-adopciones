@@ -8,9 +8,8 @@ package gui;
  *
  * @author alumnogreibd
  */
-public class Vacunas extends javax.swing.JPanel implements java.beans.Customizer {
+public class Vacunas extends javax.swing.JDialog  {
     
-    private Object bean;
 
     /**
      * Creates new customizer Vacunas
@@ -19,10 +18,7 @@ public class Vacunas extends javax.swing.JPanel implements java.beans.Customizer
         initComponents();
     }
     
-    public void setObject(Object bean) {
-        this.bean = bean;
-    }
-
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

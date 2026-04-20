@@ -8,9 +8,9 @@ package gui;
  *
  * @author alumnogreibd
  */
-public class Auntentificacion_de_Usuario extends javax.swing.JPanel implements java.beans.Customizer {
+public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
     
-    private Object bean;
+ 
 
     /**
      * Creates new customizer Auntentificacion
@@ -19,9 +19,7 @@ public class Auntentificacion_de_Usuario extends javax.swing.JPanel implements j
         initComponents();
     }
     
-    public void setObject(Object bean) {
-        this.bean = bean;
-    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
