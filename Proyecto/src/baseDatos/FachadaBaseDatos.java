@@ -72,7 +72,7 @@ public class FachadaBaseDatos {
     }
     
     // 3. Método para que el resto de la App pueda usar el DAO
-    public java.util.List<Usuario> consultarUsuarios() {
+    public java.util.List<aplicacion.Usuario> consultarUsuarios() {
         return daoUsuarios.consultarUsuarios();
     }
 }
