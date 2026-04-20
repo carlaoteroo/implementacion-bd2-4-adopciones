@@ -31,10 +31,88 @@ public class Nueva_donacion extends javax.swing.JPanel implements java.beans.Cus
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setLayout(new java.awt.BorderLayout());
+        Cantidad = new javax.swing.JLabel();
+        Tipo = new javax.swing.JLabel();
+        Producto = new javax.swing.JLabel();
+        Donante = new javax.swing.JLabel();
+        campo_cantidad = new javax.swing.JTextField();
+        campo_producto = new javax.swing.JTextField();
+        desplegable_tipo = new javax.swing.JComboBox<>();
+        campo_donante = new javax.swing.JTextField();
+
+        Cantidad.setText("Cantidad:");
+
+        Tipo.setText("Tipo:");
+
+        Producto.setText("Producto:");
+
+        Donante.setText("Donante:");
+
+        campo_cantidad.addActionListener(this::campo_cantidadActionPerformed);
+
+        campo_producto.addActionListener(this::campo_productoActionPerformed);
+
+        desplegable_tipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "...", "Economica", "Suministro" }));
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(33, 33, 33)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Cantidad)
+                    .addComponent(Tipo)
+                    .addComponent(Producto)
+                    .addComponent(Donante))
+                .addGap(57, 57, 57)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(campo_donante, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(campo_producto, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(desplegable_tipo, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(campo_cantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(173, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(55, 55, 55)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Cantidad)
+                    .addComponent(campo_cantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Tipo)
+                    .addComponent(desplegable_tipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Producto)
+                    .addComponent(campo_producto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Donante)
+                    .addComponent(campo_donante, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(99, Short.MAX_VALUE))
+        );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void campo_cantidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campo_cantidadActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_campo_cantidadActionPerformed
+
+    private void campo_productoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campo_productoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_campo_productoActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel Cantidad;
+    private javax.swing.JLabel Donante;
+    private javax.swing.JLabel Producto;
+    private javax.swing.JLabel Tipo;
+    private javax.swing.JTextField campo_cantidad;
+    private javax.swing.JTextField campo_donante;
+    private javax.swing.JTextField campo_producto;
+    private javax.swing.JComboBox<String> desplegable_tipo;
     // End of variables declaration//GEN-END:variables
 }
