@@ -8,7 +8,7 @@ package aplicacion;
  *
  * @author alumnogreibd
  */
-abstract class Usuario {
+public abstract class Usuario {
     private String dni;
     private String contrasena;
     private String nombre;
