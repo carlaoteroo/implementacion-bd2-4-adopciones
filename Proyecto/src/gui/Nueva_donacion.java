@@ -39,6 +39,8 @@ public class Nueva_donacion extends javax.swing.JPanel implements java.beans.Cus
         campo_producto = new javax.swing.JTextField();
         desplegable_tipo = new javax.swing.JComboBox<>();
         campo_donante = new javax.swing.JTextField();
+        boton_aceptar = new javax.swing.JButton();
+        boton_cancelar = new javax.swing.JButton();
 
         Cantidad.setText("Cantidad:");
 
@@ -53,6 +55,12 @@ public class Nueva_donacion extends javax.swing.JPanel implements java.beans.Cus
         campo_producto.addActionListener(this::campo_productoActionPerformed);
 
         desplegable_tipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "...", "Economica", "Suministro" }));
+        desplegable_tipo.addActionListener(this::desplegable_tipoActionPerformed);
+
+        boton_aceptar.setText("Aceptar");
+
+        boton_cancelar.setText("Cancelar");
+        boton_cancelar.addActionListener(this::boton_cancelarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -72,6 +80,12 @@ public class Nueva_donacion extends javax.swing.JPanel implements java.beans.Cus
                     .addComponent(desplegable_tipo, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(campo_cantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(173, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(boton_aceptar, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(boton_cancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -92,8 +106,14 @@ public class Nueva_donacion extends javax.swing.JPanel implements java.beans.Cus
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(Donante)
                     .addComponent(campo_donante, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(99, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(boton_aceptar)
+                    .addComponent(boton_cancelar))
+                .addGap(32, 32, 32))
         );
+
+        boton_aceptar.getAccessibleContext().setAccessibleName("Aceptar");
     }// </editor-fold>//GEN-END:initComponents
 
     private void campo_cantidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campo_cantidadActionPerformed
@@ -104,12 +124,22 @@ public class Nueva_donacion extends javax.swing.JPanel implements java.beans.Cus
         // TODO add your handling code here:
     }//GEN-LAST:event_campo_productoActionPerformed
 
+    private void boton_cancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boton_cancelarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_boton_cancelarActionPerformed
+
+    private void desplegable_tipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_desplegable_tipoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_desplegable_tipoActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Cantidad;
     private javax.swing.JLabel Donante;
     private javax.swing.JLabel Producto;
     private javax.swing.JLabel Tipo;
+    private javax.swing.JButton boton_aceptar;
+    private javax.swing.JButton boton_cancelar;
     private javax.swing.JTextField campo_cantidad;
     private javax.swing.JTextField campo_donante;
     private javax.swing.JTextField campo_producto;
