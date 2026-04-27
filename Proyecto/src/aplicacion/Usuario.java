@@ -16,6 +16,8 @@ public class Usuario {
     private String direccion;
     private String telefono;
     private String fecha;
+    private String apellido1;
+    private String apellido2;
     
     public Usuario(String dni, String contrasena, String nombre, String correo, String direccion, String telefono, String fecha){
         this.dni = dni;
@@ -26,7 +28,7 @@ public class Usuario {
         this.telefono=telefono;
         this.nombre=nombre;
     }
-        
+    //Getters
     public String getDni() {
         return dni;
     }
@@ -37,6 +39,14 @@ public class Usuario {
 
     public String getNombre() {
         return nombre;
+    }
+    
+    public String getApellido1() {
+        return apellido1;
+    }
+    
+    public String getApellido2() {
+        return apellido2;
     }
 
     public String getCorreo() {
@@ -58,4 +68,11 @@ public class Usuario {
     public Tipo_Usuario getTipo(){        
         return Tipo_Usuario.Usuario;
     }
+    
+    //Setters
+    
+    //Métodos
+    //Introducir un usuario
+    abstract void NuevoUsuario();
+    
 }
