@@ -6,6 +6,7 @@
 package aplicacion;
 
 import gui.*;
+import java.util.List;
 
 
 /**
@@ -27,6 +28,10 @@ public class FachadaAplicacion {
     
     public void setUsuario(Usuario us){
         this.usuario = us;
+    }
+    
+    public Usuario getUsuario(){
+        return usuario;
     }
     
     public void setMascota(Mascotas mas){
@@ -77,8 +82,28 @@ public class FachadaAplicacion {
         return fbd.CambiarContraseña(Cont,nueva,usuario,Ventana);
     }
 
-    public boolean CrearUsuario(String nombre, String primerapellido, String segundoapellido, String correo, String fechanac, String dni, String telefono, String direccion, String contrasena, javax.swing.JDialog  Ventana) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public boolean CrearUsuario(String nombre, String primerapellido, String segundoapellido, String correo, String fechanac, String dni, String telefono, String direccion, String contrasena,Tipo_Usuario rol, javax.swing.JDialog  Ventana) {
+        return true;
+    }
+
+    public boolean AutentificarUsuario(String DNI, String Contrasena, Tipo_Usuario rol, javax.swing.JDialog  Ventana) {
+        return true;
+    }
+
+    public List<Vacunas> BuscarVacunas(String Vacunas, javax.swing.JDialog  Ventana) {
+        
+    }
+
+    public void CrearVacuna(String nombre, String Comp, String Dosis_n, String Dosis_a, javax.swing.JDialog  Ventana) {
+        
+    }
+
+    public void EliminarVacuna(Vacunas vacuna, javax.swing.JDialog  Ventana) {
+        
+    }
+
+    public void RegistrarVacunacion(String vacuna, String mascota, String dosis, javax.swing.JDialog  Ventana) {
+        
     }
      
      

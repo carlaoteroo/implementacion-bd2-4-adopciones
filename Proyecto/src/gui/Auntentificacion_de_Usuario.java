@@ -4,6 +4,9 @@
  */
 package gui;
 
+import aplicacion.*;
+
+
 /**
  *
  * @author alumnogreibd
@@ -20,6 +23,14 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
         super(parent, modal);
         this.fa=fa;
         initComponents();
+        Rol_Unirse.addActionListener(e -> {
+            Object seleccionado = Rol_Unirse.getSelectedItem();
+            if (seleccionado != null && seleccionado.toString().equals("Usuario")) {
+                Aceptar_Unirse.setVisible(false); // ocultar
+            } else {
+                Aceptar_Unirse.setVisible(true);  // mostrar
+            }
+        });
         setTitle("Auntentificación de Usuarios");
     }
     
@@ -65,7 +76,7 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
         Crear_Salir = new javax.swing.JButton();
         Crear = new javax.swing.JButton();
         jLabel13 = new javax.swing.JLabel();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        Crear_Rol = new javax.swing.JComboBox<>();
 
         jLabel1.setText("Rol:");
 
@@ -79,7 +90,7 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
         Salir_Unirse.setText("Salir");
         Salir_Unirse.addActionListener(this::Salir_UnirseActionPerformed);
 
-        Rol_Unirse.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        Rol_Unirse.setModel(new javax.swing.DefaultComboBoxModel(Tipo_Usuario.values()));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -156,14 +167,14 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
 
         jLabel13.setText("Rol:");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        Crear_Rol.setModel(new javax.swing.DefaultComboBoxModel(Tipo_UsuarioCrear.values()));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(15, 15, 15)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -198,22 +209,24 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(Crear_Telefono, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel13)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(Crear_Rol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel11)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(Crear_Direccion, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(191, 191, 191)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                                 .addComponent(jLabel12)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(Crear_Contrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel11)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(Crear_Direccion, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel13)
+                                .addComponent(Crear)
                                 .addGap(18, 18, 18)
-                                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(191, 191, 191)
-                        .addComponent(Crear)
-                        .addGap(18, 18, 18)
-                        .addComponent(Crear_Salir)))
+                                .addComponent(Crear_Salir)))))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -241,15 +254,14 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
                     .addComponent(Crear_Correo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel12)
-                        .addComponent(Crear_Contrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jLabel13)
+                    .addComponent(Crear_Rol, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel8)
                     .addComponent(Crear_FechaNac, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel13)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(Crear_Contrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel12))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(Crear_Salir)
@@ -264,6 +276,14 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
 
     private void Aceptar_UnirseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Aceptar_UnirseActionPerformed
         // TODO add your handling code here:
+        if(fa.AutentificarUsuario(Id_Usuario.getText(), Contrasena.getText(), Tipo_Usuario.valueOf(Rol_Unirse.toString()), this)){
+            Entrar();
+        }
+        else{
+            Rol_Unirse.setSelectedIndex(0);
+            Id_Usuario.setText("");
+            Contrasena.setText("");
+        }
     }//GEN-LAST:event_Aceptar_UnirseActionPerformed
 
     private void Salir_UnirseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Salir_UnirseActionPerformed
@@ -273,8 +293,16 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
 
     private void CrearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CrearActionPerformed
         // TODO add your handling code here:
-        if(fa.CrearUsuario(Crear_Nombre.getText(),Crear_PrimerApellido.getText(),Crear_SegundoApellido.getText(),Crear_Correo.getText(),Crear_FechaNac.getText(),Crear_DNI.getText(),Crear_Telefono.getText(),Crear_Direccion.getText(),Crear_Contrasena.getText(),this)){
-            
+        if(fa.CrearUsuario(Crear_Nombre.getText(),Crear_PrimerApellido.getText(),Crear_SegundoApellido.getText(),Crear_Correo.getText(),Crear_FechaNac.getText(),Crear_DNI.getText(),Crear_Telefono.getText(),Crear_Direccion.getText(),Crear_Contrasena.getText(),Tipo_Usuario.valueOf(Crear_Rol.toString()),this)){
+            if(fa.AutentificarUsuario(Crear_DNI.getText(),Crear_Contrasena.getText(),Tipo_Usuario.valueOf(Crear_Rol.toString()),this)){
+                Entrar();
+            }
+            else{
+                Limpiar();
+            }
+        }
+        else{
+            Limpiar();
         }
     }//GEN-LAST:event_CrearActionPerformed
 
@@ -295,13 +323,13 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
     private javax.swing.JTextField Crear_FechaNac;
     private javax.swing.JTextField Crear_Nombre;
     private javax.swing.JTextField Crear_PrimerApellido;
+    private javax.swing.JComboBox<String> Crear_Rol;
     private javax.swing.JButton Crear_Salir;
     private javax.swing.JTextField Crear_SegundoApellido;
     private javax.swing.JTextField Crear_Telefono;
     private javax.swing.JTextField Id_Usuario;
     private javax.swing.JComboBox<String> Rol_Unirse;
     private javax.swing.JButton Salir_Unirse;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -319,4 +347,44 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JTabbedPane jTabbedPane1;
     // End of variables declaration//GEN-END:variables
+
+    private void Limpiar() {
+
+    Crear_Contrasena.setText("");
+    Crear_Correo.setText("");
+    Crear_DNI.setText("");
+    Crear_Direccion.setText("");
+    Crear_FechaNac.setText("");
+    Crear_Nombre.setText("");
+    Crear_PrimerApellido.setText("");
+    Crear_SegundoApellido.setText("");
+    Crear_Telefono.setText("");
+
+    Contrasena.setText("");
+    Id_Usuario.setText("");
+
+    Rol_Unirse.setSelectedIndex(0);
+    Crear_Rol.setSelectedIndex(0);
+}
+
+    private void Entrar() {
+        Usuario us = fa.getUsuario();
+        switch(us.getTipo()) {
+            case Empleado:
+                //new Ventana_Principal_empleados();
+                break;
+            case Gerente:
+                //new Ventana_Principal_empleados();
+                break;
+            case Adoptante:
+                //new Ventana_Principal_adoptantes();
+                break;
+            case Voluntario:
+                //new Ventana_Principal_voluntarios();
+                break;
+            default: 
+                fa.muestraError("No se ha podido acceder a la cuenta del usuario por un error desconocido", this);
+                Limpiar();
+        }
+    }
 }
