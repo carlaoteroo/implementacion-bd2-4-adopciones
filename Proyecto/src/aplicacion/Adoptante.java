@@ -24,8 +24,5 @@ public class Adoptante extends Usuario{
         return Tipo_Usuario.Adoptante;
     }
     
-    @Override
-    public void NuevoUsuario(){
-        fbd.InsertarAdoptante(this);
-    }
+
 }

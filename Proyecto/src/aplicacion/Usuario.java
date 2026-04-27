@@ -8,7 +8,7 @@ package aplicacion;
  *
  * @author alumnogreibd
  */
-public class Usuario {
+abstract class Usuario {
     private String dni;
     private String contrasena;
     private String nombre;
@@ -72,7 +72,5 @@ public class Usuario {
     //Setters
     
     //Métodos
-    //Introducir un usuario
-    abstract void NuevoUsuario();
     
 }

@@ -39,13 +39,6 @@ public class Empleados extends Usuario{
         
     }
     
-    @Override
-    public void NuevoUsuario(Empleados e){
-        if(this.getTipo()==Tipo_Usuario.Gerente){
-            fbd.InsertarEmpleado(e);
-        }
-        
-        
-    }
+
     
 }

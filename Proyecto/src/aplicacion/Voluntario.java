@@ -24,8 +24,4 @@ public class Voluntario extends Usuario{
         return Tipo_Usuario.Voluntario;
     }
     
-    @Override
-    public void NuevoUsuario(){
-        fbd.InsertarVoluntario(this);
-    }
 }
