@@ -13,7 +13,7 @@ CREATE TABLE Empleados (
     fechaNacimiento DATE,
     sueldo DECIMAL(10, 2) CHECK (sueldo > 0),
     contrasena VARCHAR(255) NOT NULL,
-    gerente VARCHAR(15),
+    gerente BOOLEAN,
     CONSTRAINT fk_gerente FOREIGN KEY (gerente) REFERENCES Empleados(DNI) ON DELETE SET NULL
 );
 
