@@ -15,8 +15,8 @@ public class Empleados extends Usuario{
     
     private int sueldo;
     private boolean gerente;
-    FachadaGui fgui;
-    FachadaBaseDatos fbd;
+    private FachadaGui fgui;
+    private FachadaBaseDatos fbd;
     
     public Empleados(String dni, String contrasena, String nombre, String correo, String direccion, String telefono, String fecha, int sueldo, boolean gerente){
         super(dni,contrasena,nombre,correo,direccion,telefono,fecha);
@@ -40,7 +40,11 @@ public class Empleados extends Usuario{
     }
     
     @Override
-    public void NuevoUsuario(){
+    public void NuevoUsuario(Empleados e){
+        if(this.getTipo()==Tipo_Usuario.Gerente){
+            fbd.InsertarEmpleado(e);
+        }
+        
         
     }
     
