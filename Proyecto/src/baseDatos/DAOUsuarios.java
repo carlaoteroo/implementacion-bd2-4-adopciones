@@ -8,8 +8,14 @@ import java.sql.*;
 import java.util.ArrayList;
 
 public class DAOUsuarios extends AbstractDAO {
+    
+    public DAOUsuarios (Connection conexion, aplicacion.FachadaAplicacion fa){
+        super.setConexion(conexion);
+        super.setFachadaAplicacion(fa);
+        }
 
     public ArrayList<aplicacion.Usuario> consultarUsuarios() {
+        
         ArrayList<aplicacion.Usuario> lista = new ArrayList<>();
         
         Connection con = this.getConexion(); 
@@ -24,4 +30,10 @@ public class DAOUsuarios extends AbstractDAO {
         }
         return lista;
     }
+
+    
+
+
+
+
 }

@@ -19,6 +19,11 @@ public class DAONuevoUsuario extends AbstractDAO {
     private boolean gerente;
     private int sueldo;
     
+    public DAONuevoUsuario (Connection conexion, aplicacion.FachadaAplicacion fa){
+        super.setConexion(conexion);
+        super.setFachadaAplicacion(fa);
+    }
+    
     public void InsertarEmpleado(Empleados e){
         String sql = "INSERT INTO Empleados"
                 + "(DNI, nombre, apellido1, apellido2, correo, direccion, telefono, fechaNacimiento, sueldo, contrasena, gerente)"
