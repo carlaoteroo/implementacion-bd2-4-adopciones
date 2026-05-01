@@ -28,6 +28,7 @@ public class FachadaBaseDatos {
     private DAOEmpleados daoEmpleados;
     private DAOMascotas daoMascotas;
     private DAOSolicitudes daoSolicitudes;
+    private DAODonaciones daoDonaciones;
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
@@ -66,6 +67,7 @@ public class FachadaBaseDatos {
             this.daoUsuarios = new DAOUsuarios(conexion, fa);
             this.daoNuevoUsuario = new DAONuevoUsuario(conexion, fa);
             this.daoSolicitudes = new DAOSolicitudes(conexion, fa);
+            this.daoDonaciones = new DAODonaciones(conexion, fa);
 
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
@@ -105,7 +107,7 @@ public class FachadaBaseDatos {
         return daoUsuarios.CambiarContraseña(Cont, nueva, us,  Ventana);
     }
     
-    //Método T3
+    //Métodos T3
     public void InsertarSolicitudAdopcion(Adoptante adoptante, Mascotas mascota) {
         daoSolicitudes.insertarSolicitud(adoptante, mascota);
     }
@@ -123,5 +125,16 @@ public class FachadaBaseDatos {
 
     public void resolverAdopcion(Solicitudes solicitud, boolean aceptada, Empleados empleado) {
         daoSolicitudes.resolverAdopcion(solicitud, aceptada, empleado);
+    }
+    
+    //Métodos T7
+    // Registra una donación económica en la base de datos
+    public void registrarDonacionEconomica(Donacion_Economica donacion) {
+        daoDonaciones.registrarDonacionEconomica(donacion);
+    }
+
+    //Registra una donación de suministro en la base de datos
+    public void registrarDonacionSuministro(Donacion_Suministro donacion) {
+        daoDonaciones.registrarDonacionSuministro(donacion);
     }
 }
