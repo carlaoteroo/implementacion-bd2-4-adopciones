@@ -19,7 +19,7 @@ public class Nueva_donacion extends javax.swing.JDialog  {
     /**
      * Creates new customizer Donacion
      */
-    public Nueva_donacion(java.awt.Frame parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+    public Nueva_donacion(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
         super(parent, modal);
         this.fa = fa;
         initComponents();

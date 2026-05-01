@@ -10,12 +10,14 @@ package gui;
  */
 public class Editar_Perfil_Mascota extends javax.swing.JDialog {
     
-   
+   private aplicacion.FachadaAplicacion fa;
 
     /**
      * Creates new customizer Perfil_mascota
      */
-    public Editar_Perfil_Mascota() {
+    public Editar_Perfil_Mascota(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+        super(parent, modal);
+        this.fa=fa;
         initComponents();
     }
     

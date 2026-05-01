@@ -6,6 +6,7 @@ package baseDatos;
 
 import aplicacion.Adoptante;
 import aplicacion.Empleados;
+import aplicacion.FachadaAplicacion;
 import aplicacion.Mascotas;
 import aplicacion.Solicitudes;
 import java.sql.*;
@@ -43,7 +44,7 @@ public class DAOSolicitudes extends AbstractDAO {
     public void insertarSolicitud(Adoptante adoptante, Mascotas mascota) {
         // Primero verificar que no haya solicitud activa
         if (tieneSolicitudActiva(mascota)) {
-            getFachadaAplicacion().muestraError("Esta mascota ya tiene una solicitud de adopción pendiente",null);
+            FachadaAplicacion.muestraError("Esta mascota ya tiene una solicitud de adopción pendiente",null);
             return;
         }
         
@@ -67,7 +68,7 @@ public class DAOSolicitudes extends AbstractDAO {
             
         } catch (SQLException e) {
             System.out.println("Error al insertar solicitud: " + e.getMessage());
-            getFachadaAplicacion().muestraError("Error al registrar la solicitud: " + e.getMessage(),null);
+            FachadaAplicacion.muestraError("Error al registrar la solicitud: " + e.getMessage(),null);
         }
     }
     
