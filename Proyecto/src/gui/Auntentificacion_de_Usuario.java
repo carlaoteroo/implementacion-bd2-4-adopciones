@@ -32,6 +32,8 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
             }
         });
         setTitle("Auntentificación de Usuarios");
+        pack();
+        setLocationRelativeTo(null);
     }
     
 
@@ -103,11 +105,11 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
                     .addComponent(jLabel2)
                     .addComponent(jLabel1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(Contrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(Rol_Unirse, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Id_Usuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(Id_Usuario, javax.swing.GroupLayout.DEFAULT_SIZE, 157, Short.MAX_VALUE)
+                    .addComponent(Contrasena))
+                .addContainerGap(79, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(158, Short.MAX_VALUE)
                 .addComponent(Aceptar_Unirse)
@@ -277,7 +279,7 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
 
     private void Aceptar_UnirseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Aceptar_UnirseActionPerformed
         // TODO add your handling code here:
-        if(fa.AutentificarUsuario(Id_Usuario.getText(), Contrasena.getText(), Tipo_Usuario.valueOf(Rol_Unirse.toString()), this)){
+        if(fa.AutentificarUsuario(Id_Usuario.getText(), Contrasena.getText(), Tipo_Usuario.valueOf(Rol_Unirse.getSelectedItem().toString()), this)){
             Entrar();
         }
         else{
@@ -372,19 +374,26 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
         Usuario us = fa.getUsuario();
         switch(us.getTipo()) {
             case Empleado:
-                //new Ventana_Principal_empleados();
-                break;
             case Gerente:
-                //new Ventana_Principal_empleados();
+                Ventana_Principal_empleados va = new Ventana_Principal_empleados(this, true, fa);
+                va.pack();
+                va.setLocationRelativeTo(null);
+                va.setVisible(true);
                 break;
             case Adoptante:
-                //new Ventana_Principal_adoptantes();
+                Ventana_Principal_adoptantes vad = new Ventana_Principal_adoptantes(this, true, fa);
+                vad.pack();
+                vad.setLocationRelativeTo(null);
+                vad.setVisible(true);
                 break;
             case Voluntario:
-                //new Ventana_Principal_voluntarios();
+                Ventana_Principal_voluntarios vvol = new Ventana_Principal_voluntarios(this, true, fa);
+                vvol.pack();
+                vvol.setLocationRelativeTo(null);
+                vvol.setVisible(true);
                 break;
-            default: 
-                fa.muestraError("No se ha podido acceder a la cuenta del usuario por un error desconocido", this);
+            default:
+                fa.muestraError("No se ha podido acceder", this);
                 Limpiar();
         }
     }

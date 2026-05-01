@@ -189,4 +189,8 @@ public class FachadaBaseDatos {
         return daoMascotas.buscarMascotasDisponibles(nombre, raza, tipo);
     }
     
+    public aplicacion.Usuario autenticarUsuario(String dni, String clave, aplicacion.Tipo_Usuario rol) {
+        return daoEmpleados.autenticarUsuario(dni, clave, rol);
+    }
+    
 }

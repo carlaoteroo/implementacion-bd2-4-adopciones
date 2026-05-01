@@ -21,6 +21,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
         this.fa=fa;
         this.mascota = null;
         initComponents();
+        Tabla.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         setTitle("Centro de Adopción Portela Davila");
         if(fa.getUsuario().getTipo()!=Tipo_Usuario.Gerente){
             Administrar_M.setVisible(false);
@@ -259,16 +260,20 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
 
     private void AnadirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AnadirActionPerformed
         Anhadir_mascota va = new Anhadir_mascota(this, true, fa);
+        va.pack();
+        va.setLocationRelativeTo(null);
         va.setVisible(true);
         Buscar(); // refresca la tabla al volver
     }//GEN-LAST:event_AnadirActionPerformed
 
     private void PerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PerfilActionPerformed
         if (mascota == null) {
-        aplicacion.FachadaAplicacion.muestraError("Selecciona una mascota primero", this);
-        return;
+            aplicacion.FachadaAplicacion.muestraError("Selecciona una mascota primero", this);
+            return;
         }
         Editar_Perfil_Mascota va = new Editar_Perfil_Mascota(this, true, fa, mascota);
+        va.pack();
+        setLocationRelativeTo(null);
         va.setVisible(true);
         Buscar();
     }//GEN-LAST:event_PerfilActionPerformed
@@ -329,6 +334,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Buscar() {
         ModeloTablaPrincipalEmpleados mt;
         mt = (ModeloTablaPrincipalEmpleados)Tabla.getModel();
-        mt.setFilas(fa.buscarMascotas(Nombre_B.getText().trim(),Raza_B.getText().trim(),Tipo_B.getText().trim(),ID_B.getText().trim()));
+        java.util.List<aplicacion.Mascotas> lista = fa.buscarMascotas(Nombre_B.getText().trim(),Raza_B.getText().trim(),Tipo_B.getText().trim(),ID_B.getText().trim());
+        mt.setFilas(lista);
     }
 }

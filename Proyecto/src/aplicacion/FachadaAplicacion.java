@@ -274,8 +274,15 @@ public class FachadaAplicacion {
         return true;
     }
 
-    public boolean AutentificarUsuario(String DNI, String Contrasena, Tipo_Usuario rol, javax.swing.JDialog  Ventana) {
-        return true;
+    public boolean AutentificarUsuario(String DNI, String Contrasena, Tipo_Usuario rol, javax.swing.JDialog Ventana) {
+        Usuario us = fbd.autenticarUsuario(DNI, Contrasena, rol);
+        if (us != null) {
+            this.usuario = us;
+            return true;
+        } else {
+            muestraError("Usuario o contraseña incorrectos", Ventana);
+            return false;
+        }
     }
 
     public List<Vacunas> BuscarVacunas(String Vacunas, javax.swing.JDialog  Ventana) {
