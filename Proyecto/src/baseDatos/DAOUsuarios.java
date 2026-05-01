@@ -99,7 +99,7 @@ public class DAOUsuarios extends AbstractDAO {
             }
         } catch (SQLException e) {
             System.out.println("Error al cargar usuario por DNI: " + e.getMessage());
-            getFachadaAplicacion().muestraExcepcion("Error al cargar usuario: " + e.getMessage());
+            getFachadaAplicacion().muestraError("Error al cargar usuario: " + e.getMessage(), null);
         }
         return null;
     }
