@@ -11,6 +11,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Properties;
+import java.util.List;
 
 
 
@@ -26,6 +27,7 @@ public class FachadaBaseDatos {
     private javax.swing.JDialog  Ventana;
     private DAOEmpleados daoEmpleados;
     private DAOMascotas daoMascotas;
+    private DAOSolicitudes daoSolicitudes;
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
@@ -63,6 +65,7 @@ public class FachadaBaseDatos {
             this.daoMascotas = new DAOMascotas(conexion, fa);
             this.daoUsuarios = new DAOUsuarios(conexion, fa);
             this.daoNuevoUsuario = new DAONuevoUsuario(conexion, fa);
+            this.daoSolicitudes = new DAOSolicitudes(conexion, fa);
 
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
@@ -100,5 +103,25 @@ public class FachadaBaseDatos {
 
     public boolean CambiarContraseña(String Cont, String nueva, Usuario us, javax.swing.JDialog  Ventana) {
         return daoUsuarios.CambiarContraseña(Cont, nueva, us,  Ventana);
+    }
+    
+    //Método T3
+    public void InsertarSolicitudAdopcion(Adoptante adoptante, Mascotas mascota) {
+        daoSolicitudes.insertarSolicitud(adoptante, mascota);
+    }
+
+    public boolean tieneSolicitudActiva(Mascotas mascota) {
+        return daoSolicitudes.tieneSolicitudActiva(mascota);
+    }
+    public List<Solicitudes> obtenerSolicitudesPendientes() {
+        return daoSolicitudes.getSolicitudesPendientes();
+    }
+
+    public Solicitudes obtenerSolicitudPorId(int id) {
+        return daoSolicitudes.getSolicitudPorId(id);
+    }
+
+    public void resolverAdopcion(Solicitudes solicitud, boolean aceptada, Empleados empleado) {
+        daoSolicitudes.resolverAdopcion(solicitud, aceptada, empleado);
     }
 }
