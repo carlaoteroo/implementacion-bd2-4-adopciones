@@ -5,6 +5,8 @@
 
 package baseDatos;
 
+import aplicacion.*;
+import java.awt.Frame;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -21,11 +23,14 @@ import aplicacion.Empleados;
  */
 public class FachadaBaseDatos {
     private java.sql.Connection conexion;
+
     private DAOUsuarios daoUsuarios; // 1. Declarar el DAO
     private DAONuevoUsuario daoNuevoUsuario; // 1. Declarar el DAO
+    private javax.swing.JDialog  Ventana;
     
-    public FachadaBaseDatos (aplicacion.FachadaAplicacion fa){
+    public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
+        this.Ventana = Ventana;
         Properties configuracion = new Properties();
         FileInputStream arqConfiguracion;
 
@@ -58,17 +63,17 @@ public class FachadaBaseDatos {
             // 2. INICIALIZACIÓN: Creas el DAO y le pasas la conexión
             this.daoUsuarios = new DAOUsuarios(conexion, fa);
             this.daoNuevoUsuario = new DAONuevoUsuario(conexion, fa);
-                   
+
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
-            fa.muestraExcepcion(f.getMessage());
+            fa.muestraError(f.getMessage(),Ventana);
         } catch (IOException i){
             System.out.println(i.getMessage());
-            fa.muestraExcepcion(i.getMessage());
+            fa.muestraError(i.getMessage(),Ventana);
         } 
         catch (java.sql.SQLException e){
             System.out.println(e.getMessage());
-            fa.muestraExcepcion(e.getMessage());
+            fa.muestraError(e.getMessage(),Ventana);
             System.out.println("ERROR");
             System.out.flush();
         }
@@ -86,5 +91,11 @@ public class FachadaBaseDatos {
     }
     public void InsertarAdoptante(Adoptante a){
         daoNuevoUsuario.InsertarAdoptante(a);
+    }
+
+    
+
+    public boolean CambiarContraseña(String Cont, String nueva, Usuario us, javax.swing.JDialog  Ventana) {
+        return daoUsuarios.CambiarContraseña(Cont, nueva, us,  Ventana);
     }
 }

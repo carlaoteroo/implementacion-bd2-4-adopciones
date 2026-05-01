@@ -8,9 +8,8 @@ package gui;
  *
  * @author alumnogreibd
  */
-public class Editar_vacuna extends javax.swing.JPanel implements java.beans.Customizer {
+public class Editar_vacuna extends javax.swing.JDialog  {
     
-    private Object bean;
 
     /**
      * Creates new customizer Editar_vacuna
@@ -19,9 +18,7 @@ public class Editar_vacuna extends javax.swing.JPanel implements java.beans.Cust
         initComponents();
     }
     
-    public void setObject(Object bean) {
-        this.bean = bean;
-    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.

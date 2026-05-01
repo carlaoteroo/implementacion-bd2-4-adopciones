@@ -22,6 +22,5 @@ public class Voluntario extends Usuario{
     @Override
     public Tipo_Usuario getTipo(){        
         return Tipo_Usuario.Voluntario;
-    }
-    
+    }    
 }

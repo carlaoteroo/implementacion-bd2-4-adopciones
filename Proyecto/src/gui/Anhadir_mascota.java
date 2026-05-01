@@ -8,9 +8,9 @@ package gui;
  *
  * @author alumnogreibd
  */
-public class Anhadir_mascota extends javax.swing.JPanel implements java.beans.Customizer {
+public class Anhadir_mascota extends javax.swing.JDialog  {
     
-    private Object bean;
+
 
     /**
      * Creates new customizer Anhadir_mascota
@@ -19,9 +19,7 @@ public class Anhadir_mascota extends javax.swing.JPanel implements java.beans.Cu
         initComponents();
     }
     
-    public void setObject(Object bean) {
-        this.bean = bean;
-    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.

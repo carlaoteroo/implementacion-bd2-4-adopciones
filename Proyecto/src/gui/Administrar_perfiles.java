@@ -8,9 +8,7 @@ package gui;
  *
  * @author alumnogreibd
  */
-public class Administrar_perfiles extends javax.swing.JPanel implements java.beans.Customizer {
-    
-    private Object bean;
+public class Administrar_perfiles extends javax.swing.JDialog {
 
     /**
      * Creates new customizer Administrar_perfiles
@@ -18,10 +16,7 @@ public class Administrar_perfiles extends javax.swing.JPanel implements java.bea
     public Administrar_perfiles() {
         initComponents();
     }
-    
-    public void setObject(Object bean) {
-        this.bean = bean;
-    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.

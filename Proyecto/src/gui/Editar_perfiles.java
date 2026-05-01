@@ -8,9 +8,8 @@ package gui;
  *
  * @author alumnogreibd
  */
-public class Editar_perfiles extends javax.swing.JPanel implements java.beans.Customizer {
-    
-    private Object bean;
+public class Editar_perfiles extends javax.swing.JDialog  {
+
 
     /**
      * Creates new customizer Editar_perfiles
@@ -19,9 +18,6 @@ public class Editar_perfiles extends javax.swing.JPanel implements java.beans.Cu
         initComponents();
     }
     
-    public void setObject(Object bean) {
-        this.bean = bean;
-    }
 
     /**
      * This method is called from within the constructor to initialize the form.

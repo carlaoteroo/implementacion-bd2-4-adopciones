@@ -36,5 +36,12 @@ public class FachadaGui {
        
        //va = new VAviso(vp, true, txtExcepcion);
        //va.setVisible(true);
+   }
+
+   public void muestraError(String MensajeError, javax.swing.JDialog  Ventana){
+       Error va;
+       va = new Error(Ventana, true, MensajeError);
+       va.setVisible(true);
+
     }
 }

@@ -23,6 +23,4 @@ public class Adoptante extends Usuario{
     public Tipo_Usuario getTipo(){        
         return Tipo_Usuario.Adoptante;
     }
-    
-
 }

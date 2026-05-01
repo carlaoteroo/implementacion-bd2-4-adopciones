@@ -6,13 +6,19 @@ package baseDatos;
 
 import java.sql.*;
 import java.util.ArrayList;
+import aplicacion.*;
+import javax.swing.JDialog;
 
+/**
+ *
+ * @author alumnogreibd
+ */
 public class DAOUsuarios extends AbstractDAO {
     
     public DAOUsuarios (Connection conexion, aplicacion.FachadaAplicacion fa){
         super.setConexion(conexion);
         super.setFachadaAplicacion(fa);
-        }
+    }
 
     public ArrayList<aplicacion.Usuario> consultarUsuarios() {
         
@@ -31,9 +37,13 @@ public class DAOUsuarios extends AbstractDAO {
         return lista;
     }
 
+    boolean CambiarContraseña(String Cont, String nueva, Usuario us, JDialog Ventana) {
+        //Confirmar contraseña actual  -->  implementar fallo de contraseña (Ventana de error y devolver false (fallo))
+        //Cambiar contraseña
+        
+        return true;
+    }
     
-
-
-
-
+    
 }
+

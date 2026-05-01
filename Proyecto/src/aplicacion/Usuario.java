@@ -8,6 +8,7 @@ package aplicacion;
  *
  * @author alumnogreibd
  */
+
 public abstract class Usuario {
     private String dni;
     private String contrasena;
@@ -72,5 +73,5 @@ public abstract class Usuario {
     //Setters
     
     //Métodos
-    
+
 }

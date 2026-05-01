@@ -5,6 +5,10 @@
 
 package aplicacion;
 
+import gui.*;
+import baseDatos.*;
+import java.util.List;
+
 
 /**
  *
@@ -13,6 +17,7 @@ package aplicacion;
 public class FachadaAplicacion {
     private gui.FachadaGui fgui;
     private baseDatos.FachadaBaseDatos fbd;
+
     private Usuario usuario; //Usuario que se autenfificó en la base de datos
     private Mascotas mascota;
     
@@ -22,6 +27,26 @@ public class FachadaAplicacion {
     }
     public void muestraExcepcion(String e){
         fgui.muestraExcepcion(e);
+
+        fbd= new baseDatos.FachadaBaseDatos(this,null);
+        this.usuario = null;
+        this.mascota = null;
+    }
+    
+    public void setUsuario(Usuario us){
+        this.usuario = us;
+    }
+    
+    public Usuario getUsuario(){
+        return usuario;
+    }
+    
+    public void setMascota(Mascotas mas){
+        this.mascota = mas;
+    }
+    
+    public void muestraError(String e, javax.swing.JDialog  Ventana){
+        fgui.muestraError(e,Ventana);
     }
 
     /*Necesitamos:
@@ -51,6 +76,16 @@ public class FachadaAplicacion {
     }
     
     /*11.Editar voluntario
+
+    4.Registrar adoptante
+    5.Editar mascota
+    6.Registrar voluntario
+    7.registrar doiaciones
+    8.VIsualizar mascotas
+    9.Asignación de voluntarios a turnos
+    10-Registrar empleado
+    11.Editar voluntario
+
     12.Editar adoptante
     13.Editar empleado
     14.Eliminar voluntario
@@ -72,8 +107,36 @@ public class FachadaAplicacion {
     30.Editar perfil
     
     */
-     
-     
+
+    
+
+    public boolean CambiarContraseña(String Cont, String nueva, javax.swing.JDialog  Ventana) {
+        return fbd.CambiarContraseña(Cont,nueva,usuario,Ventana);
+    }
+
+    public boolean CrearUsuario(String nombre, String primerapellido, String segundoapellido, String correo, String fechanac, String dni, String telefono, String direccion, String contrasena,Tipo_Usuario rol, javax.swing.JDialog  Ventana) {
+        return true;
+    }
+
+    public boolean AutentificarUsuario(String DNI, String Contrasena, Tipo_Usuario rol, javax.swing.JDialog  Ventana) {
+        return true;
+    }
+
+    public List<Vacunas> BuscarVacunas(String Vacunas, javax.swing.JDialog  Ventana) {
+        
+    }
+
+    public void CrearVacuna(String nombre, String Comp, String Dosis_n, String Dosis_a, javax.swing.JDialog  Ventana) {
+        
+    }
+
+    public void EliminarVacuna(Vacunas vacuna, javax.swing.JDialog  Ventana) {
+        
+    }
+
+    public void RegistrarVacunacion(String vacuna, String mascota, String dosis, javax.swing.JDialog  Ventana) {
+        
+    }
      
 }
 

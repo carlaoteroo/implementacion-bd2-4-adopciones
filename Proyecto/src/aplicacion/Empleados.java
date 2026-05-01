@@ -15,6 +15,7 @@ public class Empleados extends Usuario{
     
     private int sueldo;
     private boolean gerente;
+
     private FachadaGui fgui;
     private FachadaBaseDatos fbd;
     
@@ -38,7 +39,4 @@ public class Empleados extends Usuario{
         }
         
     }
-    
-
-    
 }
