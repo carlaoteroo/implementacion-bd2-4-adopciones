@@ -11,9 +11,6 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Properties;
-import aplicacion.Adoptante;
-import aplicacion.Voluntario;
-import aplicacion.Empleados;
 
 
 
@@ -27,32 +24,33 @@ public class FachadaBaseDatos {
     private DAOUsuarios daoUsuarios; // 1. Declarar el DAO
     private DAONuevoUsuario daoNuevoUsuario; // 1. Declarar el DAO
     private javax.swing.JDialog  Ventana;
+    private DAOEmpleados daoEmpleados;
+    private DAOMascotas daoMascotas;
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
         this.Ventana = Ventana;
+        this.fa = fa;
         Properties configuracion = new Properties();
         FileInputStream arqConfiguracion;
-
+    
         try {
             arqConfiguracion = new FileInputStream("baseDatos.properties");
             configuracion.load(arqConfiguracion);
             arqConfiguracion.close();
 
             Properties usuario = new Properties();
-     
-
             String gestor = configuracion.getProperty("gestor");
 
             usuario.setProperty("user", configuracion.getProperty("usuario"));
             usuario.setProperty("password", configuracion.getProperty("clave"));
             
-            System.out.println("jdbc:"+gestor+"://"+
+            //System.out.println("jdbc:"+gestor+"://"+
                     configuracion.getProperty("servidor")+":"+
                     configuracion.getProperty("puerto")+"/"+
                     configuracion.getProperty("baseDatos"));
             
-            System.out.println(usuario);
+            //System.out.println(usuario);
             
             this.conexion=java.sql.DriverManager.getConnection("jdbc:"+gestor+"://"+
                     configuracion.getProperty("servidor")+":"+
@@ -60,7 +58,9 @@ public class FachadaBaseDatos {
                     configuracion.getProperty("baseDatos"),
                     usuario);
             
-            // 2. INICIALIZACIÓN: Creas el DAO y le pasas la conexión
+            // Inicializa vuestros DAOs
+            this.daoEmpleados = new DAOEmpleados(conexion, fa);
+            this.daoMascotas = new DAOMascotas(conexion, fa);
             this.daoUsuarios = new DAOUsuarios(conexion, fa);
             this.daoNuevoUsuario = new DAONuevoUsuario(conexion, fa);
 
@@ -93,7 +93,10 @@ public class FachadaBaseDatos {
         daoNuevoUsuario.InsertarAdoptante(a);
     }
 
-    
+    // Método para validar el login
+    public boolean validarUsuario(String idUsuario, String clave) {
+        return daoEmpleados.comprobarAutenticacion(idUsuario, clave);
+    }
 
     public boolean CambiarContraseña(String Cont, String nueva, Usuario us, javax.swing.JDialog  Ventana) {
         return daoUsuarios.CambiarContraseña(Cont, nueva, us,  Ventana);
