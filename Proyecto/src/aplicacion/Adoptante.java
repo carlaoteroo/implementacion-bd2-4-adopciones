@@ -15,8 +15,8 @@ public class Adoptante extends Usuario{
     private FachadaGui fgui;
     private FachadaBaseDatos fbd;
     
-    public Adoptante(String dni, String contrasena, String nombre, String correo, String direccion, String telefono, String fecha){
-        super(dni,contrasena,nombre,correo,direccion,telefono,fecha);
+    public Adoptante(String dni, String contrasena,String nombre, String apellido1, String apellido2, String correo, String direccion, String telefono, String fecha){
+        super(dni,contrasena,nombre, apellido1, apellido2,correo,direccion,telefono,fecha);
     }
     
     @Override

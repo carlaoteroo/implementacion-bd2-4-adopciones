@@ -23,15 +23,11 @@ public class FachadaAplicacion {
     
     public FachadaAplicacion(){
         fgui=new gui.FachadaGui(this);
-        fbd= new baseDatos.FachadaBaseDatos(this);
-    }
-    public void muestraExcepcion(String e){
-        fgui.muestraExcepcion(e);
-
         fbd= new baseDatos.FachadaBaseDatos(this,null);
         this.usuario = null;
         this.mascota = null;
     }
+    
 
     public static void main(String[] args) {
         FachadaAplicacion fa = new FachadaAplicacion();
@@ -132,7 +128,7 @@ public class FachadaAplicacion {
     }
 
     public List<Vacunas> BuscarVacunas(String Vacunas, javax.swing.JDialog  Ventana) {
-        
+        return null;
     }
 
     public void CrearVacuna(String nombre, String Comp, String Dosis_n, String Dosis_a, javax.swing.JDialog  Ventana) {
@@ -157,6 +153,6 @@ public class FachadaAplicacion {
 }
     
     
-}
+
 
 

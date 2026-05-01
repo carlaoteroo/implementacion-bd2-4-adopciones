@@ -10,12 +10,15 @@ package gui;
  */
 public class Nueva_donacion extends javax.swing.JDialog  {
     
-
+    private aplicacion.FachadaAplicacion fa;
     /**
      * Creates new customizer Donacion
      */
-    public Nueva_donacion() {
+    public Nueva_donacion(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+        super(parent, modal);
+        this.fa=fa;
         initComponents();
+        setTitle("Nueva Donacion");
     }
     
     

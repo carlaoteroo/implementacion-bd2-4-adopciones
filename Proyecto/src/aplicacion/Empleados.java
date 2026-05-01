@@ -19,8 +19,8 @@ public class Empleados extends Usuario{
     private FachadaGui fgui;
     private FachadaBaseDatos fbd;
     
-    public Empleados(String dni, String contrasena, String nombre, String correo, String direccion, String telefono, String fecha, int sueldo, boolean gerente){
-        super(dni,contrasena,nombre,correo,direccion,telefono,fecha);
+    public Empleados(String dni, String contrasena, String nombre,String apellido1, String apellido2, String correo, String direccion, String telefono, String fecha, int sueldo, boolean gerente){
+        super(dni,contrasena,nombre, apellido1, apellido2,correo,direccion,telefono,fecha);
         this.sueldo=sueldo;
         this.gerente=gerente;
     }
