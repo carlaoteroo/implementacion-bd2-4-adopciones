@@ -12,6 +12,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Properties;
 import java.util.List;
+import javax.swing.JDialog;
 
 
 
@@ -28,6 +29,7 @@ public class FachadaBaseDatos {
     private DAOEmpleados daoEmpleados;
     private DAOMascotas daoMascotas;
     private DAOSolicitudes daoSolicitudes;
+    private DAOVacunas daovacunas;
     private DAODonaciones daoDonaciones;
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
@@ -67,18 +69,19 @@ public class FachadaBaseDatos {
             this.daoUsuarios = new DAOUsuarios(conexion, fa);
             this.daoNuevoUsuario = new DAONuevoUsuario(conexion, fa);
             this.daoSolicitudes = new DAOSolicitudes(conexion, fa);
+            this.daovacunas = new DAOVacunas(conexion, fa);
             this.daoDonaciones = new DAODonaciones(conexion, fa);
 
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
-            fa.muestraError(f.getMessage(),Ventana);
+            FachadaAplicacion.muestraError(f.getMessage(),Ventana);
         } catch (IOException i){
             System.out.println(i.getMessage());
-            fa.muestraError(i.getMessage(),Ventana);
+            FachadaAplicacion.muestraError(i.getMessage(),Ventana);
         } 
         catch (java.sql.SQLException e){
             System.out.println(e.getMessage());
-            fa.muestraError(e.getMessage(),Ventana);
+            FachadaAplicacion.muestraError(e.getMessage(),Ventana);
             System.out.println("ERROR");
             System.out.flush();
         }
@@ -115,6 +118,26 @@ public class FachadaBaseDatos {
 
     public boolean tieneSolicitudActiva(Mascotas mascota) {
         return daoSolicitudes.tieneSolicitudActiva(mascota);
+    }
+    
+    public boolean Editar_Vacuna(Vacunas vacuna, String Comp, String Dnec, String Dalm, JDialog Ventana) {
+        return daovacunas.Editar_Vacuna(vacuna,Comp,Dnec,Dalm,Ventana);
+    }
+    
+    public void RegistrarVacunacion(String vacuna, String mascota, String dosis, JDialog Ventana) {
+        daovacunas.RegistrarVacunacion(vacuna,mascota,dosis,Ventana);
+    }
+
+    public void EliminarVacuna(Vacunas vacuna, JDialog Ventana) {
+        daovacunas.EliminarVacuna(vacuna,Ventana);
+    }
+
+    public void CrearVacuna(String nombre, String Comp, String Dosis_n, String Dosis_a, JDialog Ventana) {
+        daovacunas.CrearVacuna(nombre,Comp,Dosis_n,Dosis_a,Ventana);
+    }
+
+    public List<Vacunas> BuscarVacunas(String Vacunas, JDialog Ventana) {
+        return daovacunas.BuscarVacunas(Vacunas,Ventana);
     }
     
     //Métodos T7

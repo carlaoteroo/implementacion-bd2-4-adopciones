@@ -53,7 +53,7 @@ public class Gestionar_Adopciones extends javax.swing.JDialog {
     /**
      * Creates new form Gestionar_Adopciones
      */
-    public Gestionar_Adopciones(java.awt.Frame parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+    public Gestionar_Adopciones(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
         super(parent, modal);
         this.fa = fa;
         initComponents();

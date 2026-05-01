@@ -10,11 +10,13 @@ package gui;
  */
 public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
     
-
+    private aplicacion.FachadaAplicacion fa;
     /**
      * Creates new customizer Principal_voluntarios
      */
-    public Ventana_Principal_voluntarios() {
+    public Ventana_Principal_voluntarios(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+        super(parent, modal);
+        this.fa=fa;
         initComponents();
     }
     

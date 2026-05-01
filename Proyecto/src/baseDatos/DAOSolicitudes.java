@@ -147,6 +147,7 @@ public class DAOSolicitudes extends AbstractDAO {
         } catch (SQLException e) {
             System.out.println("Error al insertar solicitud: " + e.getMessage());
             getFachadaAplicacion().muestraError("Error al registrar la solicitud: " + e.getMessage(), null);
+
         }
     }
     

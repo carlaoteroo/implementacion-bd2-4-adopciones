@@ -22,6 +22,9 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
         this.mascota = null;
         initComponents();
         setTitle("Centro de Adopción Portela Davila");
+        if(fa.getUsuario().getTipo()!=Tipo_Usuario.Gerente){
+            Administrar_M.setVisible(false);
+        }
     }
     
     

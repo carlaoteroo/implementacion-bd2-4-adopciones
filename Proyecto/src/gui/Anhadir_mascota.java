@@ -9,13 +9,15 @@ package gui;
  * @author alumnogreibd
  */
 public class Anhadir_mascota extends javax.swing.JDialog  {
-    
+    private aplicacion.FachadaAplicacion fa;
 
 
     /**
      * Creates new customizer Anhadir_mascota
      */
-    public Anhadir_mascota() {
+    public Anhadir_mascota(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+        super(parent, modal);
+        this.fa=fa;
         initComponents();
     }
     

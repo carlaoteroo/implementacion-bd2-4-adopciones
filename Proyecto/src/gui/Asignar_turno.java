@@ -9,13 +9,15 @@ package gui;
  * @author alumnogreibd
  */
 public class Asignar_turno extends javax.swing.JDialog {
-    
+    private aplicacion.FachadaAplicacion fa;
 
 
     /**
      * Creates new customizer Añadir_turno
      */
-    public Asignar_turno() {
+    public Asignar_turno(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+        super(parent, modal);
+        this.fa=fa;
         initComponents();
     }
     

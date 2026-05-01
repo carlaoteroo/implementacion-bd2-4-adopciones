@@ -8,6 +8,10 @@ package aplicacion;
 import gui.*;
 import baseDatos.*;
 import java.util.List;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
+import java.time.format.DateTimeParseException;
 
 
 /**
@@ -50,8 +54,8 @@ public class FachadaAplicacion {
         this.mascota = mas;
     }
     
-    public void muestraError(String e, javax.swing.JDialog  Ventana){
-        fgui.muestraError(e,Ventana);
+    public static void muestraError(String e, javax.swing.JDialog  Ventana){
+        FachadaGui.muestraError(e,Ventana);
     }
 
     /*Necesitamos:
@@ -233,7 +237,9 @@ public class FachadaAplicacion {
     30.Editar perfil
     
     */
-
+    // --- MÉTODOS DE COMUNICACIÓN ---
+    // Aquí irás añadiendo métodos que la GUI llamará. 
+    // Por ejemplo, para validar el login:
     
 
     public boolean CambiarContraseña(String Cont, String nueva, javax.swing.JDialog  Ventana) {
@@ -249,31 +255,53 @@ public class FachadaAplicacion {
     }
 
     public List<Vacunas> BuscarVacunas(String Vacunas, javax.swing.JDialog  Ventana) {
-        return null;
+        return fbd.BuscarVacunas(Vacunas,Ventana);
     }
 
     public void CrearVacuna(String nombre, String Comp, String Dosis_n, String Dosis_a, javax.swing.JDialog  Ventana) {
-        
+        fbd.CrearVacuna(nombre,Comp,Dosis_n,Dosis_a,Ventana);
     }
 
     public void EliminarVacuna(Vacunas vacuna, javax.swing.JDialog  Ventana) {
-        
+        fbd.EliminarVacuna(vacuna,Ventana);
     }
 
     public void RegistrarVacunacion(String vacuna, String mascota, String dosis, javax.swing.JDialog  Ventana) {
-        
+        fbd.RegistrarVacunacion(vacuna,mascota,dosis,Ventana);
     }
 
-     // --- MÉTODOS DE COMUNICACIÓN ---
-    // Aquí irás añadiendo métodos que la GUI llamará. 
-    // Por ejemplo, para validar el login:
+    
     
     public boolean comprobarAutenticacion(String dni, String clave) {
         return fbd.validarUsuario(dni, clave);
     }
 
-    public boolean Editar_Vacuna(Vacunas vacuna,String Comp, String Dosis_n, String Dosis_a, javax.swing.JDialog  Ventana) {
-        return true;
+    public boolean Editar_Vacuna(Vacunas vacuna, String Comp, String Dnec, String Dalm, javax.swing.JDialog  Ventana) {
+        return fbd.Editar_Vacuna(vacuna,Comp,Dnec,Dalm,Ventana);
+    }
+    
+    public boolean esFechaValida(String fecha,javax.swing.JDialog  Ventana) {
+        DateTimeFormatter formatter = DateTimeFormatter
+                .ofPattern("dd/MM/uuuu")
+                .withResolverStyle(ResolverStyle.STRICT);
+
+        try {
+            LocalDate.parse(fecha, formatter);
+            return true;
+        } catch (DateTimeParseException e) {
+            muestraError("El formato de fecha es invalido o no existe la fecha " + fecha + ".\n Comprueba que la fecha sigue el esquema dd/mm/aaaa o selecciona una fecha existente.",Ventana);
+            return false;
+        }
+    }
+    public boolean esEntero(String str,javax.swing.JDialog  Ventana) {
+        if (str == null || str.isEmpty()) return false;
+
+        try {
+            int a = Integer.parseInt(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
 

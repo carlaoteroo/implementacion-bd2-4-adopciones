@@ -36,10 +36,12 @@ public class FachadaGui {
         vAutenticacion.setVisible(true);
     }
    
-   
-   
-
-   public void muestraError(String MensajeError, javax.swing.JDialog  Ventana){
+    /**
+     *
+     * @param MensajeError
+     * @param Ventana
+     */
+    public static void muestraError(String MensajeError, javax.swing.JDialog  Ventana){
        Error va;
        va = new Error(Ventana, true, MensajeError);
        va.setVisible(true);

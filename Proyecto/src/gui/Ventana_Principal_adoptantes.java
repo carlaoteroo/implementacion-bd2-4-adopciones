@@ -9,12 +9,14 @@ package gui;
  * @author alumnogreibd
  */
 public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
-    
+    private aplicacion.FachadaAplicacion fa;
 
     /**
      * Creates new customizer Principal_adoptantes
      */
-    public Ventana_Principal_adoptantes() {
+    public Ventana_Principal_adoptantes(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+        super(parent, modal);
+        this.fa=fa;
         initComponents();
     }
     
