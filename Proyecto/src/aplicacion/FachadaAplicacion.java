@@ -75,6 +75,18 @@ public class FachadaAplicacion {
     
     /*7.registrar doiaciones*/
     public void SolicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
+        // Verificar que el usuario autenticado es un adoptante
+        if (usuario == null || usuario.getTipo() != Tipo_Usuario.Adoptante) {
+            muestraExcepcion("Debe iniciar sesión como adoptante para solicitar una adopción");
+            return;
+        }
+    
+        // Verificar que la mascota existe
+        if (mascota == null) {
+            muestraExcepcion("Mascota no válida");
+            return;
+        }
+    
         fbd.InsertarSolicitudAdopcion(adoptante, mascota);
     }
     /*8.VIsualizar mascotas
@@ -85,6 +97,22 @@ public class FachadaAplicacion {
             fbd.InsertarEmpleado(e);
         }
         
+    }
+    public boolean MascotaTieneSolicitudActiva(Mascotas mascota) {
+        return fbd.tieneSolicitudActiva(mascota);
+    }
+    // Añadir estos métodos para la ventana
+
+    public List<Solicitudes> obtenerSolicitudesPendientes() {
+        return fbd.obtenerSolicitudesPendientes();
+    }
+
+    public Solicitudes obtenerSolicitudPorId(int id) {
+        return fbd.obtenerSolicitudPorId(id);
+    }
+
+    public void resolverAdopcion(Solicitudes solicitud, boolean aceptada, Empleados empleado) {
+        fbd.resolverAdopcion(solicitud, aceptada, empleado);
     }
     
     /*11.Editar voluntario
@@ -160,25 +188,9 @@ public class FachadaAplicacion {
 
     
 
-    public void SolicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
-        // Verificar que el usuario autenticado es un adoptante
-        if (usuario == null || usuario.getTipo() != Tipo_Usuario.Adoptante) {
-            muestraExcepcion("Debe iniciar sesión como adoptante para solicitar una adopción");
-            return;
-        }
     
-        // Verificar que la mascota existe
-        if (mascota == null) {
-            muestraExcepcion("Mascota no válida");
-            return;
-        }
-    
-        fbd.InsertarSolicitudAdopcion(adoptante, mascota);
-    }
 
-    public boolean MascotaTieneSolicitudActiva(Mascotas mascota) {
-        return fbd.tieneSolicitudActiva(mascota);
-    }
+    
     
 }
 
