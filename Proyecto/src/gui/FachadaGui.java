@@ -31,7 +31,7 @@ public class FachadaGui {
    public void visualizarLogin() {
         // Si no existe la ventana, la creamos
         if (vAutenticacion == null) {
-            vAutenticacion = new Auntentificacion_de_Usuario(null,true,fa);
+            vAutenticacion = new Auntentificacion_de_Usuario((javax.swing.JDialog)null,true,fa);
         }
         vAutenticacion.setVisible(true);
     }

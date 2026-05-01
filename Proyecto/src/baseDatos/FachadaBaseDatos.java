@@ -164,4 +164,33 @@ public class FachadaBaseDatos {
         daoSolicitudes.resolverAdopcion(idSolicitud, aceptada, dniEmpleado);
     }
     
+    // Métodos de mascotas
+    public boolean insertarMascota(Mascotas m) {
+        return daoMascotas.insertarMascota(m);
+    }
+
+    public boolean eliminarMascota(int id) {
+        return daoMascotas.eliminarMascota(id);
+    }
+
+    public boolean actualizarMascota(Mascotas m) {
+        return daoMascotas.actualizarMascota(m);
+    }
+
+    public Mascotas obtenerMascotaPorID(int id) {
+        return daoMascotas.obtenerMascotaPorID(id);
+    }
+
+    public List<Mascotas> buscarMascotas(String nombre, String raza, String tipo, String id) {
+        return daoMascotas.buscarMascotas(nombre, raza, tipo, id);
+    }
+
+    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
+        return daoMascotas.buscarMascotasDisponibles(nombre, raza, tipo);
+    }
+    
+    public aplicacion.Usuario autenticarUsuario(String dni, String clave, aplicacion.Tipo_Usuario rol) {
+        return daoEmpleados.autenticarUsuario(dni, clave, rol);
+    }
+    
 }

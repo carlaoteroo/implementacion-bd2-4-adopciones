@@ -21,6 +21,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
         this.fa=fa;
         this.mascota = null;
         initComponents();
+        Tabla.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         setTitle("Centro de Adopción Portela Davila");
         if(fa.getUsuario().getTipo()!=Tipo_Usuario.Gerente){
             Administrar_M.setVisible(false);
@@ -234,7 +235,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Solicitudes_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Solicitudes_MActionPerformed
         // TODO add your handling code here:
        Gestionar_Adopciones va;
-       va = new Gestionar_Adopciones(this, true, fa);
+       va = new Gestionar_Adopciones(null, true, fa);
        va.setVisible(true);
     }//GEN-LAST:event_Solicitudes_MActionPerformed
 
@@ -258,15 +259,35 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     }//GEN-LAST:event_BuscarActionPerformed
 
     private void AnadirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AnadirActionPerformed
-        // TODO add your handling code here:
+        Anhadir_mascota va = new Anhadir_mascota(this, true, fa);
+        va.pack();
+        va.setLocationRelativeTo(null);
+        va.setVisible(true);
+        Buscar(); // refresca la tabla al volver
     }//GEN-LAST:event_AnadirActionPerformed
 
     private void PerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PerfilActionPerformed
-        // TODO add your handling code here:
+        if (mascota == null) {
+            aplicacion.FachadaAplicacion.muestraError("Selecciona una mascota primero", this);
+            return;
+        }
+        Editar_Perfil_Mascota va = new Editar_Perfil_Mascota(this, true, fa, mascota);
+        va.pack();
+        setLocationRelativeTo(null);
+        va.setVisible(true);
+        Buscar();
     }//GEN-LAST:event_PerfilActionPerformed
 
     private void EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EliminarActionPerformed
-        // TODO add your handling code here:
+        if (mascota == null) {
+        aplicacion.FachadaAplicacion.muestraError("Selecciona una mascota primero", this);
+        return;
+        }
+        if (fa.eliminarMascota(mascota.getID())) {
+            aplicacion.FachadaAplicacion.muestraError("Mascota eliminada correctamente", this);
+            mascota = null;
+            Buscar();
+        }    
     }//GEN-LAST:event_EliminarActionPerformed
 
     private void SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalirActionPerformed
@@ -313,7 +334,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Buscar() {
         ModeloTablaPrincipalEmpleados mt;
         mt = (ModeloTablaPrincipalEmpleados)Tabla.getModel();
-        mt.setFilas(fa.BuscarMascotas());
-        Tabla.setRowSelectionInterval(0, 0);
+        java.util.List<aplicacion.Mascotas> lista = fa.buscarMascotas(Nombre_B.getText().trim(),Raza_B.getText().trim(),Tipo_B.getText().trim(),ID_B.getText().trim());
+        mt.setFilas(lista);
     }
 }

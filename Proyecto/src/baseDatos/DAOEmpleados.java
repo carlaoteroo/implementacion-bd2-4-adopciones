@@ -40,4 +40,78 @@ public class DAOEmpleados extends AbstractDAO {
         this.setConexion(conexion);
         this.setFachadaAplicacion(fa);
     }
+    
+    public aplicacion.Usuario autenticarUsuario(String dni, String clave, aplicacion.Tipo_Usuario rol) {
+        Connection con = this.getConexion();
+        String sql = "";
+
+        switch(rol) {
+            case Empleado:
+            case Gerente:
+                sql = "SELECT DNI, nombre, apellido1, apellido2, correo, direccion, telefono, fechaNacimiento, sueldo, contrasena, gerente FROM Empleados WHERE DNI = ? AND contrasena = ?";
+                break;
+            case Adoptante:
+                sql = "SELECT DNI, nombre, apellido1, apellido2, correo, direccion, telefono, fechaNacimiento, contrasena FROM Adoptantes WHERE DNI = ? AND contrasena = ?";
+                break;
+            case Voluntario:
+                sql = "SELECT DNI, nombre, apellido1, apellido2, correo, direccion, telefono, fechaNacimiento, contrasena FROM Voluntarios WHERE DNI = ? AND contrasena = ?";
+                break;
+            default:
+                return null;
+        }
+
+        try (PreparedStatement stm = con.prepareStatement(sql)) {
+            stm.setString(1, dni);
+            stm.setString(2, clave);
+            try (ResultSet rs = stm.executeQuery()) {
+                if (rs.next()) {
+                    switch(rol) {
+                        case Empleado:
+                        case Gerente:
+                            boolean esGerente = rs.getBoolean("gerente");
+                            return new aplicacion.Empleados(
+                                rs.getString("DNI"),
+                                rs.getString("contrasena"),
+                                rs.getString("nombre"),
+                                rs.getString("apellido1"),
+                                rs.getString("apellido2"),
+                                rs.getString("correo"),
+                                rs.getString("direccion"),
+                                rs.getString("telefono"),
+                                rs.getString("fechaNacimiento"),
+                                rs.getInt("sueldo"),
+                                esGerente
+                            );
+                        case Adoptante:
+                            return new aplicacion.Adoptante(
+                                rs.getString("DNI"),
+                                rs.getString("contrasena"),
+                                rs.getString("nombre"),
+                                rs.getString("apellido1"),
+                                rs.getString("apellido2"),
+                                rs.getString("correo"),
+                                rs.getString("direccion"),
+                                rs.getString("telefono"),
+                                rs.getString("fechaNacimiento")
+                            );
+                        case Voluntario:
+                            return new aplicacion.Voluntario(
+                                rs.getString("DNI"),
+                                rs.getString("contrasena"),
+                                rs.getString("nombre"),
+                                rs.getString("apellido1"),
+                                rs.getString("apellido2"),
+                                rs.getString("correo"),
+                                rs.getString("direccion"),
+                                rs.getString("telefono"),
+                                rs.getString("fechaNacimiento")
+                            );
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            aplicacion.FachadaAplicacion.muestraError(e.getMessage(), null);
+        }
+        return null;
+    }
 }
