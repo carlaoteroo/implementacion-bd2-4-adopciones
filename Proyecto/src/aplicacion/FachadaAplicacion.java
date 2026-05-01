@@ -157,8 +157,28 @@ public class FachadaAplicacion {
     public boolean comprobarAutenticacion(String dni, String clave) {
         return fbd.validarUsuario(dni, clave);
     }
-}
+
     
+
+    public void SolicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
+        // Verificar que el usuario autenticado es un adoptante
+        if (usuario == null || usuario.getTipo() != Tipo_Usuario.Adoptante) {
+            muestraExcepcion("Debe iniciar sesión como adoptante para solicitar una adopción");
+            return;
+        }
+    
+        // Verificar que la mascota existe
+        if (mascota == null) {
+            muestraExcepcion("Mascota no válida");
+            return;
+        }
+    
+        fbd.InsertarSolicitudAdopcion(adoptante, mascota);
+    }
+
+    public boolean MascotaTieneSolicitudActiva(Mascotas mascota) {
+        return fbd.tieneSolicitudActiva(mascota);
+    }
     
 }
 
