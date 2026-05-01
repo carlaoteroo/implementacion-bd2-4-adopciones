@@ -243,8 +243,6 @@ public class FachadaAplicacion {
         fbd.RegistrarVacunacion(vacuna,mascota,dosis,Ventana);
     }
 
-    
-    
     public boolean comprobarAutenticacion(String dni, String clave) {
         return fbd.validarUsuario(dni, clave);
     }
@@ -266,7 +264,7 @@ public class FachadaAplicacion {
             return false;
         }
     }
-    public boolean esEntero(String str,javax.swing.JDialog  Ventana) {
+    public boolean esEntero(String str) {
         if (str == null || str.isEmpty()) return false;
 
         try {
