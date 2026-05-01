@@ -21,7 +21,7 @@ import java.util.List;
  */
 public class FachadaBaseDatos {
     private java.sql.Connection conexion;
-
+    private aplicacion.FachadaAplicacion fa;
     private DAOUsuarios daoUsuarios; // 1. Declarar el DAO
     private DAONuevoUsuario daoNuevoUsuario; // 1. Declarar el DAO
     private javax.swing.JDialog  Ventana;
@@ -47,12 +47,12 @@ public class FachadaBaseDatos {
             usuario.setProperty("user", configuracion.getProperty("usuario"));
             usuario.setProperty("password", configuracion.getProperty("clave"));
             
-            //System.out.println("jdbc:"+gestor+"://"+
+            System.out.println("jdbc:"+gestor+"://"+
                     configuracion.getProperty("servidor")+":"+
                     configuracion.getProperty("puerto")+"/"+
                     configuracion.getProperty("baseDatos"));
             
-            //System.out.println(usuario);
+            System.out.println(usuario);
             
             this.conexion=java.sql.DriverManager.getConnection("jdbc:"+gestor+"://"+
                     configuracion.getProperty("servidor")+":"+

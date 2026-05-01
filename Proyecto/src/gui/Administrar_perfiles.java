@@ -13,7 +13,7 @@ public class Administrar_perfiles extends javax.swing.JDialog {
     /**
      * Creates new customizer Administrar_perfiles
      */
-    public Administrar_perfiles() {
+    public Administrar_perfiles(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
         initComponents();
     }
 

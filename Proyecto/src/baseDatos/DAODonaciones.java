@@ -40,7 +40,7 @@ public class DAODonaciones extends AbstractDAO {
             
         } catch (SQLException e) {
             System.out.println("Error al registrar donación económica: " + e.getMessage());
-            getFachadaAplicacion().muestraExcepcion("Error al registrar donación: " + e.getMessage());
+            getFachadaAplicacion().muestraError("Error al registrar donación: " + e.getMessage(),null);
         }
     }
     
@@ -66,7 +66,7 @@ public class DAODonaciones extends AbstractDAO {
             
         } catch (SQLException e) {
             System.out.println("Error al registrar donación de suministro: " + e.getMessage());
-            getFachadaAplicacion().muestraExcepcion("Error al registrar donación: " + e.getMessage());
+            getFachadaAplicacion().muestraError("Error al registrar donación: " + e.getMessage(),null);
         }
     }
     

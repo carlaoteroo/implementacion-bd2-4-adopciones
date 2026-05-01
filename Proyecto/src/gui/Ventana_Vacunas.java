@@ -16,7 +16,7 @@ public class Ventana_Vacunas extends javax.swing.JDialog {
     /**
      * Creates new customizer Ventana_Vacunas
      */
-    public Ventana_Vacunas(java.awt.Frame parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+    public Ventana_Vacunas(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
         super(parent, modal);
         this.fa=fa;
         this.vacuna = null;

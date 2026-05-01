@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Beans/Customizer.java to edit this template
  */
 package gui;
+import aplicacion.*;
 
 /**
  *
@@ -10,12 +11,17 @@ package gui;
  */
 public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     
-
+    private aplicacion.FachadaAplicacion fa;
+    private Mascotas mascota;
     /**
      * Creates new customizer Principal_empleados
      */
-    public Ventana_Principal_empleados() {
+    public Ventana_Principal_empleados(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+        super(parent, modal);
+        this.fa=fa;
+        this.mascota = null;
         initComponents();
+        setTitle("Centro de Adopción Portela Davila");
     }
     
     
@@ -28,10 +34,283 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setLayout(new java.awt.BorderLayout());
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        Buscar = new javax.swing.JButton();
+        Nombre_B = new javax.swing.JTextField();
+        Raza_B = new javax.swing.JTextField();
+        ID_B = new javax.swing.JTextField();
+        Fecha_B = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        Tabla = new javax.swing.JTable();
+        Anadir = new javax.swing.JButton();
+        Perfil = new javax.swing.JButton();
+        Eliminar = new javax.swing.JButton();
+        Salir = new javax.swing.JButton();
+        Tipo_B = new javax.swing.JTextField();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        Donacion_M = new javax.swing.JMenuItem();
+        Turnos_M = new javax.swing.JMenuItem();
+        Vacunas_M = new javax.swing.JMenuItem();
+        Solicitudes_M = new javax.swing.JMenuItem();
+        Perfil_M = new javax.swing.JMenuItem();
+        Administrar_M = new javax.swing.JMenuItem();
+
+        jLabel1.setText("Nombre:");
+
+        jLabel2.setText("Raza:");
+
+        jLabel3.setText("ID:");
+
+        jLabel4.setText("Tipo:");
+
+        jLabel5.setText("FechaNac:");
+
+        Buscar.setText("Buscar");
+        Buscar.addActionListener(this::BuscarActionPerformed);
+
+        Fecha_B.setText("dd/mm/aaaa");
+
+        Tabla.setModel(new ModeloTablaPrincipalEmpleados());
+        Tabla.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                TablaMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(Tabla);
+
+        Anadir.setText("Añadir");
+        Anadir.addActionListener(this::AnadirActionPerformed);
+
+        Perfil.setText("Perfil");
+        Perfil.addActionListener(this::PerfilActionPerformed);
+
+        Eliminar.setText("Eliminar");
+        Eliminar.addActionListener(this::EliminarActionPerformed);
+
+        Salir.setText("Salir");
+        Salir.addActionListener(this::SalirActionPerformed);
+
+        jMenu1.setText("Administrar");
+
+        Donacion_M.setText("Nueva Donacion");
+        Donacion_M.addActionListener(this::Donacion_MActionPerformed);
+        jMenu1.add(Donacion_M);
+
+        Turnos_M.setText("Asignar Turnos");
+        Turnos_M.addActionListener(this::Turnos_MActionPerformed);
+        jMenu1.add(Turnos_M);
+
+        Vacunas_M.setText("Vacunas");
+        Vacunas_M.addActionListener(this::Vacunas_MActionPerformed);
+        jMenu1.add(Vacunas_M);
+
+        Solicitudes_M.setText("Solicitudes de Adopcion");
+        Solicitudes_M.addActionListener(this::Solicitudes_MActionPerformed);
+        jMenu1.add(Solicitudes_M);
+
+        Perfil_M.setText("Perfil");
+        Perfil_M.addActionListener(this::Perfil_MActionPerformed);
+        jMenu1.add(Perfil_M);
+
+        Administrar_M.setText("Administrar Perfiles");
+        Administrar_M.addActionListener(this::Administrar_MActionPerformed);
+        jMenu1.add(Administrar_M);
+
+        jMenuBar1.add(jMenu1);
+
+        setJMenuBar(jMenuBar1);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(Raza_B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(Nombre_B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel3)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(ID_B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jLabel5))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel4)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(Tipo_B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(Buscar)
+                                .addGap(20, 20, 20))
+                            .addGroup(layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(Fecha_B, javax.swing.GroupLayout.PREFERRED_SIZE, 98, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(Anadir)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(Perfil)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(Eliminar)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(Salir))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 421, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 13, Short.MAX_VALUE))))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel5)
+                    .addComponent(Nombre_B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(ID_B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Fecha_B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel4)
+                    .addComponent(Buscar)
+                    .addComponent(Raza_B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Tipo_B, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Anadir)
+                    .addComponent(Perfil)
+                    .addComponent(Eliminar)
+                    .addComponent(Salir))
+                .addContainerGap(16, Short.MAX_VALUE))
+        );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void Donacion_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Donacion_MActionPerformed
+        // TODO add your handling code here:
+       Nueva_donacion va;
+       va = new Nueva_donacion(this, true, fa);
+       va.setVisible(true);
+    }//GEN-LAST:event_Donacion_MActionPerformed
+
+    private void Turnos_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Turnos_MActionPerformed
+        // TODO add your handling code here:
+       Asignar_turno va;
+       va = new Asignar_turno(this, true, fa);
+       va.setVisible(true);
+    }//GEN-LAST:event_Turnos_MActionPerformed
+
+    private void Vacunas_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Vacunas_MActionPerformed
+        // TODO add your handling code here:
+       Ventana_Vacunas va;
+       va = new Ventana_Vacunas(this, true, fa);
+       va.setVisible(true);
+    }//GEN-LAST:event_Vacunas_MActionPerformed
+
+    private void Solicitudes_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Solicitudes_MActionPerformed
+        // TODO add your handling code here:
+       Gestionar_Adopciones va;
+       va = new Gestionar_Adopciones(this, true, fa);
+       va.setVisible(true);
+    }//GEN-LAST:event_Solicitudes_MActionPerformed
+
+    private void Perfil_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Perfil_MActionPerformed
+        // TODO add your handling code here:
+       Perfil va;
+       va = new Perfil(this, true, fa);
+       va.setVisible(true);
+    }//GEN-LAST:event_Perfil_MActionPerformed
+
+    private void Administrar_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Administrar_MActionPerformed
+        // TODO add your handling code here:
+        Administrar_perfiles va;
+       va = new Administrar_perfiles(this, true, fa);
+       va.setVisible(true);
+    }//GEN-LAST:event_Administrar_MActionPerformed
+
+    private void BuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BuscarActionPerformed
+        // TODO add your handling code here:
+        Buscar();
+    }//GEN-LAST:event_BuscarActionPerformed
+
+    private void AnadirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AnadirActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_AnadirActionPerformed
+
+    private void PerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PerfilActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_PerfilActionPerformed
+
+    private void EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EliminarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_EliminarActionPerformed
+
+    private void SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalirActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_SalirActionPerformed
+
+    private void TablaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_TablaMouseClicked
+        // TODO add your handling code here:
+        ModeloTablaPrincipalEmpleados mt;
+        mt = (ModeloTablaPrincipalEmpleados)Tabla.getModel();
+        mascota = mt.obtenerMascota(Tabla.getSelectedRow());
+    }//GEN-LAST:event_TablaMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem Administrar_M;
+    private javax.swing.JButton Anadir;
+    private javax.swing.JButton Buscar;
+    private javax.swing.JMenuItem Donacion_M;
+    private javax.swing.JButton Eliminar;
+    private javax.swing.JTextField Fecha_B;
+    private javax.swing.JTextField ID_B;
+    private javax.swing.JTextField Nombre_B;
+    private javax.swing.JButton Perfil;
+    private javax.swing.JMenuItem Perfil_M;
+    private javax.swing.JTextField Raza_B;
+    private javax.swing.JButton Salir;
+    private javax.swing.JMenuItem Solicitudes_M;
+    private javax.swing.JTable Tabla;
+    private javax.swing.JTextField Tipo_B;
+    private javax.swing.JMenuItem Turnos_M;
+    private javax.swing.JMenuItem Vacunas_M;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
+
+    private void Buscar() {
+        ModeloTablaPrincipalEmpleados mt;
+        mt = (ModeloTablaPrincipalEmpleados)Tabla.getModel();
+        mt.setFilas(fa.BuscarMascotas(,this));
+        Tabla.setRowSelectionInterval(0, 0);
+    }
 }

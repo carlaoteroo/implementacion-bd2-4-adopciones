@@ -23,15 +23,11 @@ public class FachadaAplicacion {
     
     public FachadaAplicacion(){
         fgui=new gui.FachadaGui(this);
-        fbd= new baseDatos.FachadaBaseDatos(this);
-    }
-    public void muestraExcepcion(String e){
-        fgui.muestraExcepcion(e);
-
         fbd= new baseDatos.FachadaBaseDatos(this,null);
         this.usuario = null;
         this.mascota = null;
     }
+    
 
     public static void main(String[] args) {
         FachadaAplicacion fa = new FachadaAplicacion();
@@ -77,13 +73,13 @@ public class FachadaAplicacion {
     public void SolicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
         // Verificar que el usuario autenticado es un adoptante
         if (usuario == null || usuario.getTipo() != Tipo_Usuario.Adoptante) {
-            muestraExcepcion("Debe iniciar sesión como adoptante para solicitar una adopción");
+            muestraError("Debe iniciar sesión como adoptante para solicitar una adopción",null);
             return;
         }
     
         // Verificar que la mascota existe
         if (mascota == null) {
-            muestraExcepcion("Mascota no válida");
+            muestraError("Mascota no válida",null);
             return;
         }
     
@@ -163,7 +159,7 @@ public class FachadaAplicacion {
     }
 
     public List<Vacunas> BuscarVacunas(String Vacunas, javax.swing.JDialog  Ventana) {
-        
+        return null;
     }
 
     public void CrearVacuna(String nombre, String Comp, String Dosis_n, String Dosis_a, javax.swing.JDialog  Ventana) {
@@ -186,12 +182,17 @@ public class FachadaAplicacion {
         return fbd.validarUsuario(dni, clave);
     }
 
-    
-
-    
-
-    
-    
+    public boolean Editar_Vacuna(Vacunas vacuna,String Comp, String Dosis_n, String Dosis_a, javax.swing.JDialog  Ventana) {
+        return true;
+    }
 }
+
+    
+
+    
+
+    
+    
+
 
 
