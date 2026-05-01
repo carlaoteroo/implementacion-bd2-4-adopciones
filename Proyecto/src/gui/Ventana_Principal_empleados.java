@@ -234,7 +234,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Solicitudes_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Solicitudes_MActionPerformed
         // TODO add your handling code here:
        Gestionar_Adopciones va;
-       va = new Gestionar_Adopciones(this, true, fa);
+       va = new Gestionar_Adopciones(null, true, fa);
        va.setVisible(true);
     }//GEN-LAST:event_Solicitudes_MActionPerformed
 
@@ -313,7 +313,6 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Buscar() {
         ModeloTablaPrincipalEmpleados mt;
         mt = (ModeloTablaPrincipalEmpleados)Tabla.getModel();
-        mt.setFilas(fa.BuscarMascotas());
-        Tabla.setRowSelectionInterval(0, 0);
+        mt.setFilas(fa.buscarMascotas(Nombre_B.getText().trim(),Raza_B.getText().trim(),Tipo_B.getText().trim(),ID_B.getText().trim()));
     }
 }

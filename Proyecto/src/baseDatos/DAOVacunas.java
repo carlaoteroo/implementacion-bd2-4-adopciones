@@ -192,14 +192,25 @@ public class DAOVacunas extends AbstractDAO {
         }
     }
 
-    public List<Vacunas> BuscarVacunas(String Vacunas, JDialog Ventana) {
-        java.util.List<Vacunas> resultado = new java.util.ArrayList<>();
-        Connection con;
-        PreparedStatement stmUsuario=null;
-        ResultSet rsUsuario;
-
-        con=this.getConexion();
-        String consulta = "";
+    public List<Vacunas> BuscarVacunas(String nombre, JDialog Ventana) {
+        java.util.List<aplicacion.Vacunas> resultado = new java.util.ArrayList<>();
+        String consulta = "SELECT nombre, composicion, dosisNecesarias, dosisAlmacenadas "
+                        + "FROM Vacunas WHERE LOWER(nombre) LIKE LOWER(?)";
+        try (PreparedStatement stm = this.getConexion().prepareStatement(consulta)) {
+            stm.setString(1, "%" + nombre + "%");
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                resultado.add(new aplicacion.Vacunas(
+                    rs.getString("nombre"),
+                    rs.getString("composicion"),
+                    rs.getInt("dosisNecesarias"),
+                    rs.getInt("dosisAlmacenadas")
+                ));
+            }
+        } catch (SQLException e) {
+            FachadaAplicacion.muestraError(e.getMessage(), Ventana);
+        }
+        return resultado;
     }
 
     public void RegistrarVacunacion(String vacuna, String mascota, String dosis, JDialog Ventana) {

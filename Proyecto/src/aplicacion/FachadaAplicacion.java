@@ -241,7 +241,31 @@ public class FachadaAplicacion {
     // Aquí irás añadiendo métodos que la GUI llamará. 
     // Por ejemplo, para validar el login:
     
+    // Métodos de mascotas
+    public boolean insertarMascota(Mascotas m) {
+        return fbd.insertarMascota(m);
+    }
 
+    public boolean eliminarMascota(int id) {
+        return fbd.eliminarMascota(id);
+    }
+
+    public boolean actualizarMascota(Mascotas m) {
+        return fbd.actualizarMascota(m);
+    }
+
+    public Mascotas obtenerMascotaPorID(int id) {
+        return fbd.obtenerMascotaPorID(id);
+    }
+
+    public List<Mascotas> buscarMascotas(String nombre, String raza, String tipo, String id) {
+        return fbd.buscarMascotas(nombre, raza, tipo, id);
+    }
+
+    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
+        return fbd.buscarMascotasDisponibles(nombre, raza, tipo);
+    }
+    
     public boolean CambiarContraseña(String Cont, String nueva, javax.swing.JDialog  Ventana) {
         return fbd.CambiarContraseña(Cont,nueva,usuario,Ventana);
     }
