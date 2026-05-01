@@ -4,22 +4,104 @@
  */
 package gui;
 
+import aplicacion.*;
+import javax.swing.*;
+
 /**
  *
  * @author alumnogreibd
  */
 public class Nueva_donacion extends javax.swing.JDialog  {
     
+    private aplicacion.FachadaAplicacion fa;
+    private boolean esEconomica = true;
 
     /**
      * Creates new customizer Donacion
      */
-    public Nueva_donacion() {
+    public Nueva_donacion(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+        super(parent, modal);
+        this.fa = fa;
         initComponents();
+        setTitle("Nueva Donación");
+        setLocationRelativeTo(null);
+        actualizarVisibilidadCampos();
     }
     
+    /**
+     * Actualiza la visibilidad de los campos según el tipo de donación seleccionado
+     */
+    private void actualizarVisibilidadCampos() {
+        String seleccion = desplegable_tipo.getSelectedItem().toString();
+        esEconomica = seleccion.equals("Economica");
+        
+        // Mostrar/ocultar campo producto según el tipo
+        Producto.setVisible(!esEconomica);
+        campo_producto.setVisible(!esEconomica);
+        
+        // Cambiar texto de cantidad según tipo
+        if (esEconomica) {
+            Cantidad.setText("Cantidad (€):");
+        } else {
+            Cantidad.setText("Cantidad (unidades):");
+        }
+        
+        // Limpiar campos al cambiar tipo
+        campo_cantidad.setText("");
+        campo_producto.setText("");
+    }
     
-
+    /**
+     * Limpia todos los campos del formulario
+     */
+    private void limpiarCampos() {
+        campo_donante.setText("");
+        campo_cantidad.setText("");
+        campo_producto.setText("");
+        desplegable_tipo.setSelectedIndex(1); // Seleccionar "Economica" por defecto (índice 1 porque el 0 es "...")
+    }
+    
+    /**
+     * Valida que los campos estén correctamente rellenados
+     */
+    private boolean validarCampos() {
+        // Validar donante
+        if (campo_donante.getText().trim().isEmpty()) {
+            fa.muestraError("Debe introducir el nombre del donante", this);
+            campo_donante.requestFocus();
+            return false;
+        }
+        
+        // Validar cantidad
+        if (campo_cantidad.getText().trim().isEmpty()) {
+            fa.muestraError("Debe introducir una cantidad", this);
+            campo_cantidad.requestFocus();
+            return false;
+        }
+        
+        try {
+            double cantidad = Double.parseDouble(campo_cantidad.getText().trim());
+            if (cantidad <= 0) {
+                fa.muestraError("La cantidad debe ser mayor que 0", this);
+                campo_cantidad.requestFocus();
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            fa.muestraError("La cantidad debe ser un número válido", this);
+            campo_cantidad.requestFocus();
+            return false;
+        }
+        
+        // Validar producto (solo para donaciones de suministro)
+        if (!esEconomica && campo_producto.getText().trim().isEmpty()) {
+            fa.muestraError("Debe introducir el nombre del producto", this);
+            campo_producto.requestFocus();
+            return false;
+        }
+        
+        return true;
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -113,20 +195,71 @@ public class Nueva_donacion extends javax.swing.JDialog  {
         boton_aceptar.getAccessibleContext().setAccessibleName("Aceptar");
     }// </editor-fold>//GEN-END:initComponents
 
+    
+     private void boton_aceptarActionPerformed(java.awt.event.ActionEvent evt) {
+        if (!validarCampos()) {
+            return;
+        }
+        
+        String donante = campo_donante.getText().trim();
+        double cantidad = Double.parseDouble(campo_cantidad.getText().trim());
+        
+        if (esEconomica) {
+            // Registrar donación económica
+            fa.registrarDonacionEconomica(donante, cantidad);
+            
+            JOptionPane.showMessageDialog(this, 
+                "✓ Donación económica registrada correctamente\n\n" +
+                "Donante: " + donante + "\n" +
+                "Cantidad: " + String.format("%.2f", cantidad) + " €",
+                "Donación Registrada",
+                JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            // Registrar donación de suministro
+            String producto = campo_producto.getText().trim();
+            fa.registrarDonacionSuministro(donante, producto, (int) cantidad);
+            
+            JOptionPane.showMessageDialog(this, 
+                "✓ Donación de suministro registrada correctamente\n\n" +
+                "Donante: " + donante + "\n" +
+                "Producto: " + producto + "\n" +
+                "Cantidad: " + (int) cantidad + " unidades",
+                "Donación Registrada",
+                JOptionPane.INFORMATION_MESSAGE);
+        }
+        
+        limpiarCampos();
+        dispose();
+    }
+
+    
     private void campo_cantidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campo_cantidadActionPerformed
-        // TODO add your handling code here:
+        // Si el usuario pulsa Enter en cantidad, validar y pasar al siguiente campo
+        if (esEconomica) {
+            boton_aceptar.requestFocus();
+        } else {
+            campo_producto.requestFocus();
+        }
     }//GEN-LAST:event_campo_cantidadActionPerformed
 
     private void campo_productoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_campo_productoActionPerformed
-        // TODO add your handling code here:
+        boton_aceptar.requestFocus();
     }//GEN-LAST:event_campo_productoActionPerformed
 
     private void boton_cancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boton_cancelarActionPerformed
-        // TODO add your handling code here:
+        int confirm = JOptionPane.showConfirmDialog(this,
+            "¿Está seguro de que desea cancelar? Los datos no se guardarán.",
+            "Confirmar cancelación",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE);
+            
+        if (confirm == JOptionPane.YES_OPTION) {
+            dispose();
+        }
     }//GEN-LAST:event_boton_cancelarActionPerformed
 
     private void desplegable_tipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_desplegable_tipoActionPerformed
-        // TODO add your handling code here:
+        actualizarVisibilidadCampos();
     }//GEN-LAST:event_desplegable_tipoActionPerformed
 
 

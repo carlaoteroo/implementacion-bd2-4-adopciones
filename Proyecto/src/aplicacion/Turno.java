@@ -12,7 +12,7 @@ public class Turno {
     private String fecha;
     private String actividad;
     private float hora;
-    private Usuario_Voluntario voluntario;
+    private Voluntario voluntario;
 
     public String getFecha() {
         return fecha;
@@ -38,11 +38,11 @@ public class Turno {
         this.hora = hora;
     }
 
-    public Usuario_Voluntario getVoluntario() {
+    public Voluntario getVoluntario() {
         return voluntario;
     }
 
-    public void setVoluntario(Usuario_Voluntario voluntario) {
+    public void setVoluntario(Voluntario voluntario) {
         this.voluntario = voluntario;
     }
     
@@ -53,7 +53,7 @@ public class Turno {
         this.voluntario = null;
     }
     
-    public Turno(String fecha, String actividad, float hora, Usuario_Voluntario voluntario){
+    public Turno(String fecha, String actividad, float hora, Voluntario voluntario){
         this.fecha = fecha;
         this.actividad= actividad;
         this.hora= hora;

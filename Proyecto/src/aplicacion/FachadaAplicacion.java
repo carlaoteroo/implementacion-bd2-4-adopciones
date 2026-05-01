@@ -8,6 +8,10 @@ package aplicacion;
 import gui.*;
 import baseDatos.*;
 import java.util.List;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
+import java.time.format.DateTimeParseException;
 
 
 /**
@@ -23,15 +27,11 @@ public class FachadaAplicacion {
     
     public FachadaAplicacion(){
         fgui=new gui.FachadaGui(this);
-        fbd= new baseDatos.FachadaBaseDatos(this);
-    }
-    public void muestraExcepcion(String e){
-        fgui.muestraExcepcion(e);
-
         fbd= new baseDatos.FachadaBaseDatos(this,null);
         this.usuario = null;
         this.mascota = null;
     }
+    
 
     public static void main(String[] args) {
         FachadaAplicacion fa = new FachadaAplicacion();
@@ -54,15 +54,31 @@ public class FachadaAplicacion {
         this.mascota = mas;
     }
     
-    public void muestraError(String e, javax.swing.JDialog  Ventana){
-        fgui.muestraError(e,Ventana);
+    public static void muestraError(String e, javax.swing.JDialog  Ventana){
+        FachadaGui.muestraError(e,Ventana);
     }
 
     /*Necesitamos:
     1. Autenticación
     2.Dar de alta mascota
-    3.Solicitar adopción
-    4.Registrar adoptante*/
+    3.Solicitar adopción*/
+    public void SolicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
+        // Verificar que el usuario autenticado es un adoptante
+        if (usuario == null || usuario.getTipo() != Tipo_Usuario.Adoptante) {
+            muestraError("Debe iniciar sesión como adoptante para solicitar una adopción",null);
+            return;
+        }
+    
+        // Verificar que la mascota existe
+        if (mascota == null) {
+            muestraError("Mascota no válida",null);
+            return;
+        }
+    
+        fbd.insertarSolicitudAdopcion(adoptante, mascota);
+    }
+    
+    /*4.Registrar adoptante*/
     public void RegistrarAdoptante(Adoptante a){
         fbd.InsertarAdoptante(a);
     }
@@ -74,21 +90,68 @@ public class FachadaAplicacion {
     }
     
     /*7.registrar doiaciones*/
-    public void SolicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
-        // Verificar que el usuario autenticado es un adoptante
-        if (usuario == null || usuario.getTipo() != Tipo_Usuario.Adoptante) {
-            muestraExcepcion("Debe iniciar sesión como adoptante para solicitar una adopción");
+    public void registrarDonacionEconomica(String donante, double cantidad) {
+        // Verificar que el usuario autenticado es empleado o gerente
+        if (usuario == null) {
+            muestraError("Debe iniciar sesión para registrar donaciones", null);
             return;
         }
-    
-        // Verificar que la mascota existe
-        if (mascota == null) {
-            muestraExcepcion("Mascota no válida");
+
+        if (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente) {
+            muestraError("Solo los empleados pueden registrar donaciones", null);
             return;
         }
-    
-        fbd.InsertarSolicitudAdopcion(adoptante, mascota);
+
+        // Validar datos
+        if (donante == null || donante.trim().isEmpty()) {
+            muestraError("El nombre del donante no puede estar vacío", null);
+            return;
+        }
+
+        if (cantidad <= 0) {
+            muestraError("La cantidad debe ser mayor que 0", null);
+            return;
+        }
+
+        // Crear y registrar la donación
+        Donacion_Economica donacion = new Donacion_Economica(0, null, donante, cantidad);
+        fbd.registrarDonacionEconomica(donacion);
     }
+
+    public void registrarDonacionSuministro(String donante, String producto, int cantidad) {
+        // Verificar que el usuario autenticado es empleado o gerente
+        if (usuario == null) {
+            muestraError("Debe iniciar sesión para registrar donaciones", null);
+            return;
+        }
+
+        if (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente) {
+            muestraError("Solo los empleados pueden registrar donaciones", null);
+            return;
+        }
+
+        // Validar datos
+        if (donante == null || donante.trim().isEmpty()) {
+            muestraError("El nombre del donante no puede estar vacío", null);
+            return;
+        }
+
+        if (producto == null || producto.trim().isEmpty()) {
+            muestraError("El nombre del producto no puede estar vacío", null);
+            return;
+        }
+
+        if (cantidad <= 0) {
+            muestraError("La cantidad debe ser mayor que 0", null);
+            return;
+        }
+
+        // Crear y registrar la donación
+        Donacion_Suministro donacion = new Donacion_Suministro(0, null, donante, cantidad, producto);
+        fbd.registrarDonacionSuministro(donacion);
+    }
+    
+    
     /*8.VIsualizar mascotas
     9.Asignación de voluntarios a turnos
     10-Registrar empleado*/
@@ -100,19 +163,6 @@ public class FachadaAplicacion {
     }
     public boolean MascotaTieneSolicitudActiva(Mascotas mascota) {
         return fbd.tieneSolicitudActiva(mascota);
-    }
-    // Añadir estos métodos para la ventana
-
-    public List<Solicitudes> obtenerSolicitudesPendientes() {
-        return fbd.obtenerSolicitudesPendientes();
-    }
-
-    public Solicitudes obtenerSolicitudPorId(int id) {
-        return fbd.obtenerSolicitudPorId(id);
-    }
-
-    public void resolverAdopcion(Solicitudes solicitud, boolean aceptada, Empleados empleado) {
-        fbd.resolverAdopcion(solicitud, aceptada, empleado);
     }
     
     /*11.Editar voluntario
@@ -132,8 +182,48 @@ public class FachadaAplicacion {
     15.Eliminar adoptante
     16.Eliminar empleado
     17.Eliminar mascota
-    18.Resolver adopción
-    19.Vacunar
+    18.Resolver adopción*/
+    /**
+     * Obtiene todas las solicitudes de adopción pendientes
+     */
+    public List<Solicitudes> obtenerSolicitudesPendientes() {
+        return fbd.getSolicitudesPendientes();
+    }
+
+    /**
+     * Obtiene una solicitud por su ID con todos los datos
+     */
+    public Solicitudes obtenerSolicitudPorId(int id) {
+        return fbd.getSolicitudPorId(id);
+    }
+
+    /**
+     * Acepta una solicitud de adopción
+     * @param idSolicitud ID de la solicitud
+     */
+    public void aceptarAdopcion(int idSolicitud) {
+        if (usuario == null || (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente)) {
+            muestraError("Solo los empleados pueden resolver adopciones", null);
+            return;
+        }
+
+        fbd.resolverAdopcion(idSolicitud, true, usuario.getDni());
+    }
+
+    /**
+     * Rechaza una solicitud de adopción
+     * @param idSolicitud ID de la solicitud
+     */
+    public void rechazarAdopcion(int idSolicitud) {
+        if (usuario == null || (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente)) {
+            muestraError("Solo los empleados pueden resolver adopciones", null);
+            return;
+        }
+
+        fbd.resolverAdopcion(idSolicitud, false, usuario.getDni());
+    }
+    
+    /*19.Vacunar
     20-Anhadir vacuna
     21.Modificar vacunas
     22.Eliminar vacunas
@@ -147,7 +237,9 @@ public class FachadaAplicacion {
     30.Editar perfil
     
     */
-
+    // --- MÉTODOS DE COMUNICACIÓN ---
+    // Aquí irás añadiendo métodos que la GUI llamará. 
+    // Por ejemplo, para validar el login:
     
 
     public boolean CambiarContraseña(String Cont, String nueva, javax.swing.JDialog  Ventana) {
@@ -163,35 +255,60 @@ public class FachadaAplicacion {
     }
 
     public List<Vacunas> BuscarVacunas(String Vacunas, javax.swing.JDialog  Ventana) {
-        
+        return fbd.BuscarVacunas(Vacunas,Ventana);
     }
 
     public void CrearVacuna(String nombre, String Comp, String Dosis_n, String Dosis_a, javax.swing.JDialog  Ventana) {
-        
+        fbd.CrearVacuna(nombre,Comp,Dosis_n,Dosis_a,Ventana);
     }
 
     public void EliminarVacuna(Vacunas vacuna, javax.swing.JDialog  Ventana) {
-        
+        fbd.EliminarVacuna(vacuna,Ventana);
     }
 
     public void RegistrarVacunacion(String vacuna, String mascota, String dosis, javax.swing.JDialog  Ventana) {
-        
+        fbd.RegistrarVacunacion(vacuna,mascota,dosis,Ventana);
     }
 
-     // --- MÉTODOS DE COMUNICACIÓN ---
-    // Aquí irás añadiendo métodos que la GUI llamará. 
-    // Por ejemplo, para validar el login:
-    
     public boolean comprobarAutenticacion(String dni, String clave) {
         return fbd.validarUsuario(dni, clave);
     }
 
+    public boolean Editar_Vacuna(Vacunas vacuna, String Comp, String Dnec, String Dalm, javax.swing.JDialog  Ventana) {
+        return fbd.Editar_Vacuna(vacuna,Comp,Dnec,Dalm,Ventana);
+    }
     
+    public boolean esFechaValida(String fecha,javax.swing.JDialog  Ventana) {
+        DateTimeFormatter formatter = DateTimeFormatter
+                .ofPattern("dd/MM/uuuu")
+                .withResolverStyle(ResolverStyle.STRICT);
 
-    
+        try {
+            LocalDate.parse(fecha, formatter);
+            return true;
+        } catch (DateTimeParseException e) {
+            muestraError("El formato de fecha es invalido o no existe la fecha " + fecha + ".\n Comprueba que la fecha sigue el esquema dd/mm/aaaa o selecciona una fecha existente.",Ventana);
+            return false;
+        }
+    }
+    public boolean esEntero(String str) {
+        if (str == null || str.isEmpty()) return false;
 
-    
-    
+        try {
+            int a = Integer.parseInt(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
 }
+
+    
+
+    
+
+    
+    
+
 
 

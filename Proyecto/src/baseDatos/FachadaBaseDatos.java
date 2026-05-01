@@ -12,6 +12,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Properties;
 import java.util.List;
+import javax.swing.JDialog;
 
 
 
@@ -21,13 +22,15 @@ import java.util.List;
  */
 public class FachadaBaseDatos {
     private java.sql.Connection conexion;
-
+    private aplicacion.FachadaAplicacion fa;
     private DAOUsuarios daoUsuarios; // 1. Declarar el DAO
     private DAONuevoUsuario daoNuevoUsuario; // 1. Declarar el DAO
     private javax.swing.JDialog  Ventana;
     private DAOEmpleados daoEmpleados;
     private DAOMascotas daoMascotas;
     private DAOSolicitudes daoSolicitudes;
+    private DAOVacunas daovacunas;
+    private DAODonaciones daoDonaciones;
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
@@ -47,12 +50,12 @@ public class FachadaBaseDatos {
             usuario.setProperty("user", configuracion.getProperty("usuario"));
             usuario.setProperty("password", configuracion.getProperty("clave"));
             
-            //System.out.println("jdbc:"+gestor+"://"+
+            System.out.println("jdbc:"+gestor+"://"+
                     configuracion.getProperty("servidor")+":"+
                     configuracion.getProperty("puerto")+"/"+
                     configuracion.getProperty("baseDatos"));
             
-            //System.out.println(usuario);
+            System.out.println(usuario);
             
             this.conexion=java.sql.DriverManager.getConnection("jdbc:"+gestor+"://"+
                     configuracion.getProperty("servidor")+":"+
@@ -66,17 +69,19 @@ public class FachadaBaseDatos {
             this.daoUsuarios = new DAOUsuarios(conexion, fa);
             this.daoNuevoUsuario = new DAONuevoUsuario(conexion, fa);
             this.daoSolicitudes = new DAOSolicitudes(conexion, fa);
+            this.daovacunas = new DAOVacunas(conexion, fa);
+            this.daoDonaciones = new DAODonaciones(conexion, fa);
 
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
-            fa.muestraError(f.getMessage(),Ventana);
+            FachadaAplicacion.muestraError(f.getMessage(),Ventana);
         } catch (IOException i){
             System.out.println(i.getMessage());
-            fa.muestraError(i.getMessage(),Ventana);
+            FachadaAplicacion.muestraError(i.getMessage(),Ventana);
         } 
         catch (java.sql.SQLException e){
             System.out.println(e.getMessage());
-            fa.muestraError(e.getMessage(),Ventana);
+            FachadaAplicacion.muestraError(e.getMessage(),Ventana);
             System.out.println("ERROR");
             System.out.flush();
         }
@@ -105,23 +110,58 @@ public class FachadaBaseDatos {
         return daoUsuarios.CambiarContraseña(Cont, nueva, us,  Ventana);
     }
     
-    //Método T3
-    public void InsertarSolicitudAdopcion(Adoptante adoptante, Mascotas mascota) {
+
+    // Métodos T3 (solicitar adopción)
+    public void insertarSolicitudAdopcion(Adoptante adoptante, Mascotas mascota) {
         daoSolicitudes.insertarSolicitud(adoptante, mascota);
     }
 
     public boolean tieneSolicitudActiva(Mascotas mascota) {
         return daoSolicitudes.tieneSolicitudActiva(mascota);
     }
-    public List<Solicitudes> obtenerSolicitudesPendientes() {
+    
+    public boolean Editar_Vacuna(Vacunas vacuna, String Comp, String Dnec, String Dalm, JDialog Ventana) {
+        return daovacunas.Editar_Vacuna(vacuna,Comp,Dnec,Dalm,Ventana);
+    }
+    
+    public void RegistrarVacunacion(String vacuna, String mascota, String dosis, JDialog Ventana) {
+        daovacunas.RegistrarVacunacion(vacuna,mascota,dosis,Ventana);
+    }
+
+    public void EliminarVacuna(Vacunas vacuna, JDialog Ventana) {
+        daovacunas.EliminarVacuna(vacuna,Ventana);
+    }
+
+    public void CrearVacuna(String nombre, String Comp, String Dosis_n, String Dosis_a, JDialog Ventana) {
+        daovacunas.CrearVacuna(nombre,Comp,Dosis_n,Dosis_a,Ventana);
+    }
+
+    public List<Vacunas> BuscarVacunas(String Vacunas, JDialog Ventana) {
+        return daovacunas.BuscarVacunas(Vacunas,Ventana);
+    }
+    
+    //Métodos T7
+    // Registra una donación económica en la base de datos
+    public void registrarDonacionEconomica(Donacion_Economica donacion) {
+        daoDonaciones.registrarDonacionEconomica(donacion);
+    }
+
+    //Registra una donación de suministro en la base de datos
+    public void registrarDonacionSuministro(Donacion_Suministro donacion) {
+        daoDonaciones.registrarDonacionSuministro(donacion);
+    }
+
+    //Métodos T18
+    public List<Solicitudes> getSolicitudesPendientes() {
         return daoSolicitudes.getSolicitudesPendientes();
     }
 
-    public Solicitudes obtenerSolicitudPorId(int id) {
+    public Solicitudes getSolicitudPorId(int id) {
         return daoSolicitudes.getSolicitudPorId(id);
     }
 
-    public void resolverAdopcion(Solicitudes solicitud, boolean aceptada, Empleados empleado) {
-        daoSolicitudes.resolverAdopcion(solicitud, aceptada, empleado);
+    public void resolverAdopcion(int idSolicitud, boolean aceptada, String dniEmpleado) {
+        daoSolicitudes.resolverAdopcion(idSolicitud, aceptada, dniEmpleado);
     }
+    
 }

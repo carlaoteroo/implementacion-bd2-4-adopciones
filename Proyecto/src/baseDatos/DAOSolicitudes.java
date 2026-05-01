@@ -1,33 +1,164 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+// baseDatos/DAOSolicitudes.java
 package baseDatos;
 
-import aplicacion.Adoptante;
-import aplicacion.Empleados;
-import aplicacion.Mascotas;
-import aplicacion.Solicitudes;
+import aplicacion.*;
 import java.sql.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- *
- * @author alumnogreibd
- */
 public class DAOSolicitudes extends AbstractDAO {
+    
+    private DAOUsuarios daoUsuarios;
+    private DAOMascotas daoMascotas;
     
     public DAOSolicitudes(Connection conexion, aplicacion.FachadaAplicacion fa) {
         super.setConexion(conexion);
         super.setFachadaAplicacion(fa);
+        
+        this.daoUsuarios = new DAOUsuarios(conexion, fa);
+        this.daoMascotas = new DAOMascotas(conexion, fa);
     }
     
-    // Verificar si una mascota tiene solicitud activa
+    /**
+     * Obtiene todas las solicitudes de adopción pendientes (aceptada IS NULL)
+     */
+    public List<Solicitudes> getSolicitudesPendientes() {
+        List<Solicitudes> lista = new ArrayList<>();
+        Connection con = this.getConexion();
+        String sql = "SELECT * FROM SolicitarAdopcion WHERE aceptada IS NULL ORDER BY fecha ASC";
+        
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                // Crear solicitud con datos básicos (sin cargar aún adoptante y mascota)
+                Solicitudes s = new Solicitudes(
+                    rs.getString("fecha"),
+                    rs.getInt("ID"),
+                    null,
+                    null,
+                    null,
+                    null
+                );
+                lista.add(s);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener solicitudes pendientes: " + e.getMessage());
+            getFachadaAplicacion().muestraError("Error al obtener solicitudes: " + e.getMessage(), null);
+        }
+        return lista;
+    }
+    
+    /**
+     * Obtiene una solicitud por su ID con todos los datos cargados
+     */
+    public Solicitudes getSolicitudPorId(int id) {
+        Connection con = this.getConexion();
+        String sql = "SELECT * FROM SolicitarAdopcion WHERE ID = ?";
+        
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                // Cargar adoptante usando DAOUsuarios
+                Adoptante adoptante = (Adoptante) daoUsuarios.cargarUsuarioPorDni(rs.getString("adoptante"));
+                // Cargar mascota usando DAOMascotas
+                Mascotas mascota = daoMascotas.cargarMascotaPorId(rs.getInt("mascota"));
+                
+                // Determinar si aceptada es null o tiene valor
+                Boolean aceptada = null;
+                try {
+                    aceptada = rs.getBoolean("aceptada");
+                    if (rs.wasNull()) {
+                        aceptada = null;
+                    }
+                } catch (Exception e) {
+                    aceptada = null;
+                }
+                
+                return new Solicitudes(
+                    rs.getString("fecha"),
+                    rs.getInt("ID"),
+                    aceptada,
+                    adoptante,
+                    mascota,
+                    null
+                );
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener solicitud por ID: " + e.getMessage());
+            getFachadaAplicacion().muestraError("Error al obtener solicitud: " + e.getMessage(), null);
+        }
+        return null;
+    }
+    
+    /**
+     * Resuelve una adopción (aceptar o rechazar)
+     */
+    public void resolverAdopcion(int idSolicitud, boolean aceptada, String dniEmpleado) {
+        Connection con = this.getConexion();
+        String sql = "UPDATE SolicitarAdopcion SET aceptada = ?, empleado = ? WHERE ID = ?";
+        
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setBoolean(1, aceptada);
+            stmt.setString(2, dniEmpleado);
+            stmt.setInt(3, idSolicitud);
+            stmt.executeUpdate();
+            
+            String resultado = aceptada ? "ACEPTADA" : "RECHAZADA";
+            System.out.println("Solicitud " + idSolicitud + " " + resultado);
+            
+        } catch (SQLException e) {
+            System.out.println("Error al resolver adopción: " + e.getMessage());
+            getFachadaAplicacion().muestraError("Error al resolver la adopción: " + e.getMessage(), null);
+        }
+    }
+    
+    /**
+     * Inserta una nueva solicitud de adopción (para T3)
+     */
+    public void insertarSolicitud(Adoptante adoptante, Mascotas mascota) {
+        // Verificar si ya tiene solicitud activa
+        if (tieneSolicitudActiva(mascota)) {
+            getFachadaAplicacion().muestraError("Esta mascota ya tiene una solicitud de adopción pendiente", null);
+            return;
+        }
+        
+        Connection con = this.getConexion();
+        String sql = "INSERT INTO SolicitarAdopcion (fecha, ID, aceptada, adoptante, mascota, empleado) "
+                   + "VALUES (?, ?, ?, ?, ?, ?)";
+        
+        int nuevoId = generarNuevoId();
+        String fechaActual = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE);
+        
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, fechaActual);
+            stmt.setInt(2, nuevoId);
+            stmt.setNull(3, java.sql.Types.BOOLEAN);
+            stmt.setString(4, adoptante.getDni());
+            stmt.setInt(5, mascota.getID());
+            stmt.setNull(6, java.sql.Types.VARCHAR);
+            
+            stmt.executeUpdate();
+            System.out.println("Solicitud de adopción creada. ID: " + nuevoId);
+            
+        } catch (SQLException e) {
+            System.out.println("Error al insertar solicitud: " + e.getMessage());
+            getFachadaAplicacion().muestraError("Error al registrar la solicitud: " + e.getMessage(), null);
+
+        }
+    }
+    
+    /**
+     * Verifica si una mascota tiene solicitud activa
+     */
     public boolean tieneSolicitudActiva(Mascotas mascota) {
+        Connection con = this.getConexion();
         String sql = "SELECT COUNT(*) FROM SolicitarAdopcion WHERE mascota = ? AND aceptada IS NULL";
         
-        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setInt(1, mascota.getID());
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
@@ -39,42 +170,14 @@ public class DAOSolicitudes extends AbstractDAO {
         return false;
     }
     
-    // Insertar nueva solicitud de adopción
-    public void insertarSolicitud(Adoptante adoptante, Mascotas mascota) {
-        // Primero verificar que no haya solicitud activa
-        if (tieneSolicitudActiva(mascota)) {
-            getFachadaAplicacion().muestraExcepcion("Esta mascota ya tiene una solicitud de adopción pendiente");
-            return;
-        }
-        
-        String sql = "INSERT INTO SolicitarAdopcion (fecha, ID, aceptada, adoptante, mascota, empleado) "
-                   + "VALUES (?, ?, ?, ?, ?, ?)";
-        
-        // Generar ID único para la solicitud
-        int nuevoId = generarNuevoId();
-        String fechaActual = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE);
-        
-        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
-            stmt.setString(1, fechaActual);
-            stmt.setInt(2, nuevoId);
-            stmt.setNull(3, java.sql.Types.BOOLEAN); // aceptada = NULL (pendiente)
-            stmt.setString(4, adoptante.getDni());
-            stmt.setInt(5, mascota.getID());
-            stmt.setNull(6, java.sql.Types.VARCHAR); // empleado = NULL (sin resolver aún)
-            
-            stmt.executeUpdate();
-            System.out.println("Solicitud de adopción registrada correctamente. ID: " + nuevoId);
-            
-        } catch (SQLException e) {
-            System.out.println("Error al insertar solicitud: " + e.getMessage());
-            getFachadaAplicacion().muestraExcepcion("Error al registrar la solicitud: " + e.getMessage());
-        }
-    }
-    
-    // Generar nuevo ID para la solicitud
+    /**
+     * Genera un nuevo ID para una solicitud
+     */
     private int generarNuevoId() {
+        Connection con = this.getConexion();
         String sql = "SELECT MAX(ID) FROM SolicitarAdopcion";
-        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
+        
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
                 return rs.getInt(1) + 1;
@@ -84,66 +187,4 @@ public class DAOSolicitudes extends AbstractDAO {
         }
         return 1;
     }
-    
-    // Obtener solicitudes pendientes (para T18 - Resolver adopción)
-    public java.util.List<Solicitudes> getSolicitudesPendientes() {
-        java.util.List<Solicitudes> lista = new java.util.ArrayList<>();
-        String sql = "SELECT * FROM SolicitarAdopcion WHERE aceptada IS NULL";
-        
-        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
-            ResultSet rs = stmt.executeQuery();
-            while (rs.next()) {
-                Solicitudes s = new Solicitudes(
-                    rs.getString("fecha"),
-                    rs.getInt("ID"),
-                    null, // aceptada = null
-                    null, // adoptante (habría que cargarlo)
-                    null, // mascota (habría que cargarla)
-                    null  // empleado
-                );
-                lista.add(s);
-            }
-        } catch (SQLException e) {
-            System.out.println("Error al obtener solicitudes: " + e.getMessage());
-        }
-        return lista;
-    }
-    
-    public Solicitudes getSolicitudPorId(int id) {
-        String sql = "SELECT * FROM SolicitarAdopcion WHERE ID = ?";
-        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
-            stmt.setInt(1, id);
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                // Cargar adoptante y mascota desde la BD
-                Adoptante adoptante = cargarAdoptante(rs.getString("adoptante"));
-                Mascotas mascota = cargarMascota(rs.getInt("mascota"));
-
-                return new Solicitudes(
-                    rs.getString("fecha"),
-                    rs.getInt("ID"),
-                    null,
-                    adoptante,
-                    mascota,
-                    null
-                );
-            }
-        } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-        return null;
-    }
-
-    public void resolverAdopcion(Solicitudes solicitud, boolean aceptada, Empleados empleado) {
-        String sql = "UPDATE SolicitarAdopcion SET aceptada = ?, empleado = ? WHERE ID = ?";
-        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
-            stmt.setBoolean(1, aceptada);
-            stmt.setString(2, empleado.getDni());
-            stmt.setInt(3, solicitud.getID());
-            stmt.executeUpdate();
-        } catch (SQLException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
-    }
-
 }

@@ -20,6 +20,7 @@ public class Adoptante extends Usuario{
                      String correo, String direccion, String telefono, String fecha){
         super(dni, contrasena, nombre, apellido1, apellido2, 
               correo, direccion, telefono, fecha);
+
     }
     
     @Override

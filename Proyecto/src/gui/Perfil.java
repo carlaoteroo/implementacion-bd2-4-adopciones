@@ -14,7 +14,7 @@ public class Perfil extends javax.swing.JDialog  {
     /**
      * Creates new customizer Perfil
      */
-    public Perfil() {
+    public Perfil(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
         initComponents();
     }
     

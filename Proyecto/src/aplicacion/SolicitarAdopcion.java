@@ -14,9 +14,9 @@ public class SolicitarAdopcion {
     private Date fecha;
     private int ID;
     private Boolean aceptada;
-    private Usuario_Adoptante adoptante;
-    private Mascota mascota;
-    private Usuario_Empleado empleado;
+    private Adoptante adoptante;
+    private Mascotas mascota;
+    private Empleados empleado;
 
     public Date getFecha() {
         return fecha;
@@ -42,27 +42,27 @@ public class SolicitarAdopcion {
         this.aceptada = aceptada;
     }
 
-    public Usuario_Adoptante getAdoptante() {
+    public Adoptante getAdoptante() {
         return adoptante;
     }
 
-    public void setAdoptante(Usuario_Adoptante adoptante) {
+    public void setAdoptante(Adoptante adoptante) {
         this.adoptante = adoptante;
     }
 
-    public Mascota getMascota() {
+    public Mascotas getMascota() {
         return mascota;
     }
 
-    public void setMascota(Mascota mascota) {
+    public void setMascota(Mascotas mascota) {
         this.mascota = mascota;
     }
 
-    public Usuario_Empleado getEmpleado() {
+    public Empleados getEmpleado() {
         return empleado;
     }
 
-    public void setEmpleado(Usuario_Empleado empleado) {
+    public void setEmpleado(Empleados empleado) {
         this.empleado = empleado;
     }
     
@@ -75,7 +75,7 @@ public class SolicitarAdopcion {
         this.empleado = null;
     }
     
-    public SolicitarAdopcion(Date fecha, int ID, Boolean aceptada, Usuario_Adoptante adoptante, Mascota mascota, Usuario_Empleado empleado){
+    public SolicitarAdopcion(Date fecha, int ID, Boolean aceptada, Adoptante adoptante, Mascotas mascota, Empleados empleado){
         this.fecha = fecha;
         this.ID = ID;
         this.aceptada = aceptada;

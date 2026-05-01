@@ -35,4 +35,16 @@ public class Vacunas {
     public int getDosisAlmacenadas() {
         return dosisalmacenadas;
     }
+    
+    public void setComposicion(String composicion) {
+        this.composicion = composicion;
+    }
+
+    public void setDosisNecesarias(int dosisnecesarias) {
+        this.dosisnecesarias = dosisnecesarias;
+    }
+
+    public void setDosisAlmacenadas(int dosisalmacenadas) {
+        this.dosisalmacenadas = dosisalmacenadas;
+    }
 }
