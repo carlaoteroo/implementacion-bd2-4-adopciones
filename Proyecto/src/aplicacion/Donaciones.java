@@ -19,15 +19,13 @@ public class Donaciones {
         this.donante = Donante;
     }
     
-    public int getId(){
-        return id;
-    }
+
+    public int getId() { return id; }
+    public String getFecha() { return fecha; }
+    public String getDonante() { return donante; }
     
-    public String getFecha(){
-        return fecha;
-    }
-    
-    public String getDonante(){
-        return donante;
-    }
+    public void setId(int id) { this.id = id; }
+    public void setFecha(String fecha) { this.fecha = fecha; }
+    public void setDonante(String donante) { this.donante = donante; }
+}
 }
