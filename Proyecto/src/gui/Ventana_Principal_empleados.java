@@ -258,15 +258,31 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     }//GEN-LAST:event_BuscarActionPerformed
 
     private void AnadirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AnadirActionPerformed
-        // TODO add your handling code here:
+        Anhadir_mascota va = new Anhadir_mascota(this, true, fa);
+        va.setVisible(true);
+        Buscar(); // refresca la tabla al volver
     }//GEN-LAST:event_AnadirActionPerformed
 
     private void PerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_PerfilActionPerformed
-        // TODO add your handling code here:
+        if (mascota == null) {
+        aplicacion.FachadaAplicacion.muestraError("Selecciona una mascota primero", this);
+        return;
+        }
+        Editar_Perfil_Mascota va = new Editar_Perfil_Mascota(this, true, fa, mascota);
+        va.setVisible(true);
+        Buscar();
     }//GEN-LAST:event_PerfilActionPerformed
 
     private void EliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EliminarActionPerformed
-        // TODO add your handling code here:
+        if (mascota == null) {
+        aplicacion.FachadaAplicacion.muestraError("Selecciona una mascota primero", this);
+        return;
+        }
+        if (fa.eliminarMascota(mascota.getID())) {
+            aplicacion.FachadaAplicacion.muestraError("Mascota eliminada correctamente", this);
+            mascota = null;
+            Buscar();
+        }    
     }//GEN-LAST:event_EliminarActionPerformed
 
     private void SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalirActionPerformed
