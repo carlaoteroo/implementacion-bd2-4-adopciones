@@ -30,6 +30,7 @@ public class FachadaBaseDatos {
     private DAOMascotas daoMascotas;
     private DAOSolicitudes daoSolicitudes;
     private DAOVacunas daovacunas;
+    private DAODonaciones daoDonaciones;
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
@@ -69,17 +70,18 @@ public class FachadaBaseDatos {
             this.daoNuevoUsuario = new DAONuevoUsuario(conexion, fa);
             this.daoSolicitudes = new DAOSolicitudes(conexion, fa);
             this.daovacunas = new DAOVacunas(conexion, fa);
+            this.daoDonaciones = new DAODonaciones(conexion, fa);
 
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
-            fa.muestraError(f.getMessage(),Ventana);
+            FachadaAplicacion.muestraError(f.getMessage(),Ventana);
         } catch (IOException i){
             System.out.println(i.getMessage());
-            fa.muestraError(i.getMessage(),Ventana);
+            FachadaAplicacion.muestraError(i.getMessage(),Ventana);
         } 
         catch (java.sql.SQLException e){
             System.out.println(e.getMessage());
-            fa.muestraError(e.getMessage(),Ventana);
+            FachadaAplicacion.muestraError(e.getMessage(),Ventana);
             System.out.println("ERROR");
             System.out.flush();
         }
@@ -108,7 +110,7 @@ public class FachadaBaseDatos {
         return daoUsuarios.CambiarContraseña(Cont, nueva, us,  Ventana);
     }
     
-    //Método T3
+    //Métodos T3
     public void InsertarSolicitudAdopcion(Adoptante adoptante, Mascotas mascota) {
         daoSolicitudes.insertarSolicitud(adoptante, mascota);
     }
@@ -146,5 +148,16 @@ public class FachadaBaseDatos {
 
     public List<Vacunas> BuscarVacunas(String Vacunas, JDialog Ventana) {
         return daovacunas.BuscarVacunas(Vacunas,Ventana);
+    }
+    
+    //Métodos T7
+    // Registra una donación económica en la base de datos
+    public void registrarDonacionEconomica(Donacion_Economica donacion) {
+        daoDonaciones.registrarDonacionEconomica(donacion);
+    }
+
+    //Registra una donación de suministro en la base de datos
+    public void registrarDonacionSuministro(Donacion_Suministro donacion) {
+        daoDonaciones.registrarDonacionSuministro(donacion);
     }
 }

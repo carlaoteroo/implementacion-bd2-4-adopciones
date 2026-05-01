@@ -61,19 +61,7 @@ public class FachadaAplicacion {
     /*Necesitamos:
     1. Autenticación
     2.Dar de alta mascota
-    3.Solicitar adopción
-    4.Registrar adoptante*/
-    public void RegistrarAdoptante(Adoptante a){
-        fbd.InsertarAdoptante(a);
-    }
-    
-    /*5.Editar mascota
-    6.Registrar voluntario*/
-    public void RegistrarVoluntario(Voluntario v){
-        fbd.InsertarVoluntario(v);
-    }
-    
-    /*7.registrar doiaciones*/
+    3.Solicitar adopción*/
     public void SolicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
         // Verificar que el usuario autenticado es un adoptante
         if (usuario == null || usuario.getTipo() != Tipo_Usuario.Adoptante) {
@@ -89,6 +77,81 @@ public class FachadaAplicacion {
     
         fbd.InsertarSolicitudAdopcion(adoptante, mascota);
     }
+    
+    /*4.Registrar adoptante*/
+    public void RegistrarAdoptante(Adoptante a){
+        fbd.InsertarAdoptante(a);
+    }
+    
+    /*5.Editar mascota
+    6.Registrar voluntario*/
+    public void RegistrarVoluntario(Voluntario v){
+        fbd.InsertarVoluntario(v);
+    }
+    
+    /*7.registrar doiaciones*/
+    public void registrarDonacionEconomica(String donante, double cantidad) {
+        // Verificar que el usuario autenticado es empleado o gerente
+        if (usuario == null) {
+            muestraError("Debe iniciar sesión para registrar donaciones", null);
+            return;
+        }
+
+        if (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente) {
+            muestraError("Solo los empleados pueden registrar donaciones", null);
+            return;
+        }
+
+        // Validar datos
+        if (donante == null || donante.trim().isEmpty()) {
+            muestraError("El nombre del donante no puede estar vacío", null);
+            return;
+        }
+
+        if (cantidad <= 0) {
+            muestraError("La cantidad debe ser mayor que 0", null);
+            return;
+        }
+
+        // Crear y registrar la donación
+        Donacion_Economica donacion = new Donacion_Economica(0, null, donante, cantidad);
+        fbd.registrarDonacionEconomica(donacion);
+    }
+
+    public void registrarDonacionSuministro(String donante, String producto, int cantidad) {
+        // Verificar que el usuario autenticado es empleado o gerente
+        if (usuario == null) {
+            muestraError("Debe iniciar sesión para registrar donaciones", null);
+            return;
+        }
+
+        if (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente) {
+            muestraError("Solo los empleados pueden registrar donaciones", null);
+            return;
+        }
+
+        // Validar datos
+        if (donante == null || donante.trim().isEmpty()) {
+            muestraError("El nombre del donante no puede estar vacío", null);
+            return;
+        }
+
+        if (producto == null || producto.trim().isEmpty()) {
+            muestraError("El nombre del producto no puede estar vacío", null);
+            return;
+        }
+
+        if (cantidad <= 0) {
+            muestraError("La cantidad debe ser mayor que 0", null);
+            return;
+        }
+
+        // Crear y registrar la donación
+        Donacion_Suministro donacion = new Donacion_Suministro(0, null, donante, cantidad, producto);
+        fbd.registrarDonacionSuministro(donacion);
+    }
+    
+    
     /*8.VIsualizar mascotas
     9.Asignación de voluntarios a turnos
     10-Registrar empleado*/
