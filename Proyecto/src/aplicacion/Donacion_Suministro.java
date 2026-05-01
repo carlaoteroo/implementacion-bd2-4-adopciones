@@ -11,6 +11,12 @@ package aplicacion;
 public class Donacion_Suministro extends Donacion{
     private int cantidad;
     private String producto;
+    
+    public Donacion_Suministro(int id, String fecha, String donante, int cantidad, String producto){
+        super(id, fecha, donante);
+        this.cantidad = cantidad;
+        this.producto = producto;
+    }
 
     public int getCantidad() {
         return cantidad;
@@ -25,12 +31,6 @@ public class Donacion_Suministro extends Donacion{
     }
 
     public void setProducto(String producto) {
-        this.producto = producto;
-    }
-    
-    public Donacion_Suministro(int id, String fecha, String donante, int cantidad, String producto){
-        super(id, fecha, donante);
-        this.cantidad = cantidad;
         this.producto = producto;
     }
 }
