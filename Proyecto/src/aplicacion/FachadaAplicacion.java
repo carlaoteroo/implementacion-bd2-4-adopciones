@@ -75,7 +75,7 @@ public class FachadaAplicacion {
             return;
         }
     
-        fbd.InsertarSolicitudAdopcion(adoptante, mascota);
+        fbd.insertarSolicitudAdopcion(adoptante, mascota);
     }
     
     /*4.Registrar adoptante*/
@@ -164,19 +164,6 @@ public class FachadaAplicacion {
     public boolean MascotaTieneSolicitudActiva(Mascotas mascota) {
         return fbd.tieneSolicitudActiva(mascota);
     }
-    // Añadir estos métodos para la ventana
-
-    public List<Solicitudes> obtenerSolicitudesPendientes() {
-        return fbd.obtenerSolicitudesPendientes();
-    }
-
-    public Solicitudes obtenerSolicitudPorId(int id) {
-        return fbd.obtenerSolicitudPorId(id);
-    }
-
-    public void resolverAdopcion(Solicitudes solicitud, boolean aceptada, Empleados empleado) {
-        fbd.resolverAdopcion(solicitud, aceptada, empleado);
-    }
     
     /*11.Editar voluntario
 
@@ -195,8 +182,48 @@ public class FachadaAplicacion {
     15.Eliminar adoptante
     16.Eliminar empleado
     17.Eliminar mascota
-    18.Resolver adopción
-    19.Vacunar
+    18.Resolver adopción*/
+    /**
+     * Obtiene todas las solicitudes de adopción pendientes
+     */
+    public List<Solicitudes> obtenerSolicitudesPendientes() {
+        return fbd.getSolicitudesPendientes();
+    }
+
+    /**
+     * Obtiene una solicitud por su ID con todos los datos
+     */
+    public Solicitudes obtenerSolicitudPorId(int id) {
+        return fbd.getSolicitudPorId(id);
+    }
+
+    /**
+     * Acepta una solicitud de adopción
+     * @param idSolicitud ID de la solicitud
+     */
+    public void aceptarAdopcion(int idSolicitud) {
+        if (usuario == null || (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente)) {
+            muestraError("Solo los empleados pueden resolver adopciones", null);
+            return;
+        }
+
+        fbd.resolverAdopcion(idSolicitud, true, usuario.getDni());
+    }
+
+    /**
+     * Rechaza una solicitud de adopción
+     * @param idSolicitud ID de la solicitud
+     */
+    public void rechazarAdopcion(int idSolicitud) {
+        if (usuario == null || (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente)) {
+            muestraError("Solo los empleados pueden resolver adopciones", null);
+            return;
+        }
+
+        fbd.resolverAdopcion(idSolicitud, false, usuario.getDni());
+    }
+    
+    /*19.Vacunar
     20-Anhadir vacuna
     21.Modificar vacunas
     22.Eliminar vacunas

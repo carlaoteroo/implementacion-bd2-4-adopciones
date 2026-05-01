@@ -110,24 +110,14 @@ public class FachadaBaseDatos {
         return daoUsuarios.CambiarContraseña(Cont, nueva, us,  Ventana);
     }
     
-    //Métodos T3
-    public void InsertarSolicitudAdopcion(Adoptante adoptante, Mascotas mascota) {
+
+    // Métodos T3 (solicitar adopción)
+    public void insertarSolicitudAdopcion(Adoptante adoptante, Mascotas mascota) {
         daoSolicitudes.insertarSolicitud(adoptante, mascota);
     }
 
     public boolean tieneSolicitudActiva(Mascotas mascota) {
         return daoSolicitudes.tieneSolicitudActiva(mascota);
-    }
-    public List<Solicitudes> obtenerSolicitudesPendientes() {
-        return daoSolicitudes.getSolicitudesPendientes();
-    }
-
-    public Solicitudes obtenerSolicitudPorId(int id) {
-        return daoSolicitudes.getSolicitudPorId(id);
-    }
-
-    public void resolverAdopcion(Solicitudes solicitud, boolean aceptada, Empleados empleado) {
-        daoSolicitudes.resolverAdopcion(solicitud, aceptada, empleado);
     }
     
     public boolean Editar_Vacuna(Vacunas vacuna, String Comp, String Dnec, String Dalm, JDialog Ventana) {
@@ -160,4 +150,18 @@ public class FachadaBaseDatos {
     public void registrarDonacionSuministro(Donacion_Suministro donacion) {
         daoDonaciones.registrarDonacionSuministro(donacion);
     }
+
+    //Métodos T18
+    public List<Solicitudes> getSolicitudesPendientes() {
+        return daoSolicitudes.getSolicitudesPendientes();
+    }
+
+    public Solicitudes getSolicitudPorId(int id) {
+        return daoSolicitudes.getSolicitudPorId(id);
+    }
+
+    public void resolverAdopcion(int idSolicitud, boolean aceptada, String dniEmpleado) {
+        daoSolicitudes.resolverAdopcion(idSolicitud, aceptada, dniEmpleado);
+    }
+    
 }
