@@ -4,7 +4,7 @@
  */
 package baseDatos;
 
-import aplicacion.Mascota;
+import aplicacion.*;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,8 +15,8 @@ import java.util.List;
  */
 public class DAOMascotas extends AbstractDAO {
     // Por ahora lo dejamos vacío o con un método básico para que no de error
-    public List<Mascota> obtenerMascotas() {
-        List<Mascota> resultado = new ArrayList<>();
+    public List<Mascotas> obtenerMascotas() {
+        List<Mascotas> resultado = new ArrayList<>();
         Connection con = this.getConexion();
         // Aquí irá el SQL más adelante
         return resultado;
@@ -30,7 +30,7 @@ public class DAOMascotas extends AbstractDAO {
     /**
      * Carga una mascota por su ID
      */
-    public Mascota cargarMascotaPorId(int id) {
+    public Mascotas cargarMascotaPorId(int id) {
         String sql = "SELECT * FROM Mascotas WHERE ID = ?";
         
         try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
@@ -38,11 +38,11 @@ public class DAOMascotas extends AbstractDAO {
             ResultSet rs = stmt.executeQuery();
             
             if (rs.next()) {
-                return new Mascota(
+                return new Mascotas(
                     rs.getInt("ID"),
                     rs.getString("nombre"),
                     rs.getString("cuidado"),
-                    rs.getDate("fechaNacimiento"),
+                    rs.getString("fechaNacimiento"),
                     rs.getString("tipo"),
                     rs.getString("raza"),
                     rs.getString("historialMedico")

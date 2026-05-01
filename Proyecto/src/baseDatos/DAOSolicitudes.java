@@ -65,7 +65,7 @@ public class DAOSolicitudes extends AbstractDAO {
                 // Cargar adoptante usando DAOUsuarios
                 Adoptante adoptante = (Adoptante) daoUsuarios.cargarUsuarioPorDni(rs.getString("adoptante"));
                 // Cargar mascota usando DAOMascotas
-                Mascota mascota = daoMascotas.cargarMascotaPorId(rs.getInt("mascota"));
+                Mascotas mascota = daoMascotas.cargarMascotaPorId(rs.getInt("mascota"));
                 
                 // Determinar si aceptada es null o tiene valor
                 Boolean aceptada = null;

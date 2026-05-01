@@ -75,7 +75,7 @@ public class FachadaAplicacion {
             return;
         }
     
-        fbd.InsertarSolicitudAdopcion(adoptante, mascota);
+        fbd.insertarSolicitudAdopcion(adoptante, mascota);
     }
     
     /*4.Registrar adoptante*/
