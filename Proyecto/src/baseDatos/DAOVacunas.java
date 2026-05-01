@@ -149,9 +149,47 @@ public class DAOVacunas extends AbstractDAO {
         Connection con;
         PreparedStatement stmUsuario=null;
         ResultSet rsUsuario;
-
+        
         con=this.getConexion();
-        String consulta =  "";
+        String consulta = "SELECT nombre, composicion, dosisNecesarias, dosisAlmacenadas FROM Vacunas WHERE nombre = ?";
+        try  {
+         stmUsuario=con.prepareStatement(consulta);
+         stmUsuario.setString(1, vacuna.getNombre());
+         rsUsuario=stmUsuario.executeQuery();
+         boolean a = true;
+        while (rsUsuario.next())
+        {
+            a = false;
+        }
+        if(a){
+            FachadaAplicacion.muestraError("No existe la vacuna selecionada para la eliminacion.", Ventana);
+            return ;
+        }
+        } catch (SQLException e){
+            System.out.println(e.getMessage());
+            FachadaAplicacion.muestraError(e.getMessage(),Ventana);
+        }finally{
+            try {stmUsuario.close();} catch (SQLException e){System.out.println("Imposible cerrar cursores");}
+        }
+        String deleteSQL = "DELETE FROM Vacunas WHERE nombre = ?";
+        PreparedStatement stmDelete = null;
+        
+        try  {
+            stmDelete = con.prepareStatement(deleteSQL);
+            stmDelete.setString(1, vacuna.getNombre());
+            
+            int filas = stmDelete.executeUpdate();
+            if(filas > 0){
+                
+            } else {
+                FachadaAplicacion.muestraError("No se encontró la vacuna.", Ventana);
+            }
+        } catch (SQLException e){
+            System.out.println(e.getMessage());
+            FachadaAplicacion.muestraError(e.getMessage(),Ventana);
+        }finally {
+            try { if(stmDelete != null) stmDelete.close(); } catch(SQLException e){ System.out.println("Imposible cerrar cursores"); }
+        }
     }
 
     public List<Vacunas> BuscarVacunas(String Vacunas, JDialog Ventana) {
