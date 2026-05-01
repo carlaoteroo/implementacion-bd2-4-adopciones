@@ -11,6 +11,7 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Properties;
+import java.util.List;
 
 
 
@@ -111,5 +112,16 @@ public class FachadaBaseDatos {
 
     public boolean tieneSolicitudActiva(Mascotas mascota) {
         return daoSolicitudes.tieneSolicitudActiva(mascota);
+    }
+    public List<Solicitudes> obtenerSolicitudesPendientes() {
+        return daoSolicitudes.getSolicitudesPendientes();
+    }
+
+    public Solicitudes obtenerSolicitudPorId(int id) {
+        return daoSolicitudes.getSolicitudPorId(id);
+    }
+
+    public void resolverAdopcion(Solicitudes solicitud, boolean aceptada, Empleados empleado) {
+        daoSolicitudes.resolverAdopcion(solicitud, aceptada, empleado);
     }
 }

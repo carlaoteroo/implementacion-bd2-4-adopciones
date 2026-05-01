@@ -5,6 +5,7 @@
 package baseDatos;
 
 import aplicacion.Adoptante;
+import aplicacion.Empleados;
 import aplicacion.Mascotas;
 import aplicacion.Solicitudes;
 import java.sql.*;
@@ -107,4 +108,42 @@ public class DAOSolicitudes extends AbstractDAO {
         }
         return lista;
     }
+    
+    public Solicitudes getSolicitudPorId(int id) {
+        String sql = "SELECT * FROM SolicitarAdopcion WHERE ID = ?";
+        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                // Cargar adoptante y mascota desde la BD
+                Adoptante adoptante = cargarAdoptante(rs.getString("adoptante"));
+                Mascotas mascota = cargarMascota(rs.getInt("mascota"));
+
+                return new Solicitudes(
+                    rs.getString("fecha"),
+                    rs.getInt("ID"),
+                    null,
+                    adoptante,
+                    mascota,
+                    null
+                );
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        return null;
+    }
+
+    public void resolverAdopcion(Solicitudes solicitud, boolean aceptada, Empleados empleado) {
+        String sql = "UPDATE SolicitarAdopcion SET aceptada = ?, empleado = ? WHERE ID = ?";
+        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
+            stmt.setBoolean(1, aceptada);
+            stmt.setString(2, empleado.getDni());
+            stmt.setInt(3, solicitud.getID());
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
 }
