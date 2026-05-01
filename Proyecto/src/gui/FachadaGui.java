@@ -4,7 +4,7 @@
  */
 package gui;
 
-import aplicacion.Empleados;
+import aplicacion.*;
 
 /**
  *
@@ -12,7 +12,7 @@ import aplicacion.Empleados;
  */
 public class FachadaGui {
    aplicacion.FachadaAplicacion fa;
-   
+   private VAutenticacion vAutenticacion;
     
    public FachadaGui(aplicacion.FachadaAplicacion fa){
      this.fa=fa;
@@ -28,7 +28,13 @@ public class FachadaGui {
         fa.RegistrarEmpleado(e);
     }
    
-   
+   public void visualizarLogin() {
+        // Si no existe la ventana, la creamos
+        if (vAutenticacion == null) {
+            vAutenticacion = new VAutenticacion(fa);
+        }
+        vAutenticacion.setVisible(true);
+    }
    
    
    public void muestraExcepcion(String txtExcepcion){
