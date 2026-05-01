@@ -182,6 +182,11 @@ public class FachadaAplicacion {
         return fbd.validarUsuario(dni, clave);
     }
 
+    public boolean Editar_Vacuna(Vacunas vacuna,String Comp, String Dosis_n, String Dosis_a, javax.swing.JDialog  Ventana) {
+        return true;
+    }
+}
+
     
 
     

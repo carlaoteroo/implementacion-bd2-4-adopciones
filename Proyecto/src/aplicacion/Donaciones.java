@@ -28,4 +28,4 @@ public class Donaciones {
     public void setFecha(String fecha) { this.fecha = fecha; }
     public void setDonante(String donante) { this.donante = donante; }
 }
-}
+
