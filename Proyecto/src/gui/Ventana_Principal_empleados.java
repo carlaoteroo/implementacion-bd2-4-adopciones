@@ -313,7 +313,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Buscar() {
         ModeloTablaPrincipalEmpleados mt;
         mt = (ModeloTablaPrincipalEmpleados)Tabla.getModel();
-        mt.setFilas(fa.BuscarMascotas(,this));
+        mt.setFilas(fa.BuscarMascotas());
         Tabla.setRowSelectionInterval(0, 0);
     }
 }
