@@ -13,12 +13,8 @@ package aplicacion;
 public class FachadaAplicacion {
     private gui.FachadaGui fgui;
     private baseDatos.FachadaBaseDatos fbd;
-    private Usuario usuario;
-<<<<<<< HEAD
-    private Mascota mascota;
-=======
+    private Usuario usuario; //Usuario que se autenfificó en la base de datos
     private Mascotas mascota;
->>>>>>> 843263188652a0e5f981b4bbf927c93ac675815a
     
     public FachadaAplicacion(){
         fgui=new gui.FachadaGui(this);
@@ -32,14 +28,29 @@ public class FachadaAplicacion {
     1. Autenticación
     2.Dar de alta mascota
     3.Solicitar adopción
-    4.Registrar adoptante
-    5.Editar mascota
-    6.Registrar voluntario
-    7.registrar doiaciones
+    4.Registrar adoptante*/
+    public void RegistrarAdoptante(Adoptante a){
+        fbd.InsertarAdoptante(a);
+    }
+    
+    /*5.Editar mascota
+    6.Registrar voluntario*/
+    public void RegistrarVoluntario(Voluntario v){
+        fbd.InsertarVoluntario(v);
+    }
+    
+    /*7.registrar doiaciones
     8.VIsualizar mascotas
     9.Asignación de voluntarios a turnos
-    10-Registrar empleado
-    11.Editar voluntario
+    10-Registrar empleado*/
+    public void RegistrarEmpleado(Empleados e){
+        if(usuario.getTipo()==Tipo_Usuario.Gerente){
+            fbd.InsertarEmpleado(e);
+        }
+        
+    }
+    
+    /*11.Editar voluntario
     12.Editar adoptante
     13.Editar empleado
     14.Eliminar voluntario

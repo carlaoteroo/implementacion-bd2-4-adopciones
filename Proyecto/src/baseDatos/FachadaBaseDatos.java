@@ -9,6 +9,9 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Properties;
+import aplicacion.Adoptante;
+import aplicacion.Voluntario;
+import aplicacion.Empleados;
 
 
 
@@ -18,6 +21,8 @@ import java.util.Properties;
  */
 public class FachadaBaseDatos {
     private java.sql.Connection conexion;
+    private DAOUsuarios daoUsuarios; // 1. Declarar el DAO
+    private DAONuevoUsuario daoNuevoUsuario; // 1. Declarar el DAO
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa){
         
@@ -50,10 +55,10 @@ public class FachadaBaseDatos {
                     configuracion.getProperty("baseDatos"),
                     usuario);
             
-            
-
-
-
+            // 2. INICIALIZACIÓN: Creas el DAO y le pasas la conexión
+            this.daoUsuarios = new DAOUsuarios(conexion, fa);
+            this.daoNuevoUsuario = new DAONuevoUsuario(conexion, fa);
+                   
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
             fa.muestraExcepcion(f.getMessage());
@@ -67,8 +72,19 @@ public class FachadaBaseDatos {
             System.out.println("ERROR");
             System.out.flush();
         }
-        
-        
-        
+    }
+    
+    // 3. Método para que el resto de la App pueda usar el DAO
+    public java.util.List<aplicacion.Usuario> consultarUsuarios() {
+        return daoUsuarios.consultarUsuarios();
+    }
+    public void InsertarEmpleado(Empleados e){
+        daoNuevoUsuario.InsertarEmpleado(e);
+    }
+    public void InsertarVoluntario(Voluntario v){
+        daoNuevoUsuario.InsertarVoluntario(v);
+    }
+    public void InsertarAdoptante(Adoptante a){
+        daoNuevoUsuario.InsertarAdoptante(a);
     }
 }
