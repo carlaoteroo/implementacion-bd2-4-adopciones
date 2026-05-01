@@ -43,7 +43,66 @@ public class DAOUsuarios extends AbstractDAO {
         
         return true;
     }
-    
+
+    /**
+     * Carga un usuario por su DNI (para adoptantes, empleados, voluntarios)
+     */
+    public Usuario cargarUsuarioPorDni(String dni) {
+        Connection con = this.getConexion();
+        String sql = "SELECT * FROM Usuarios WHERE DNI = ?";
+
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, dni);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                // Determinar el tipo de usuario por los discriminantes
+                if (rs.getBoolean("es_adoptante")) {
+                    return new Adoptante(
+                        rs.getString("DNI"),
+                        rs.getString("contrasena"),
+                        rs.getString("nombre"),
+                        rs.getString("apellido1"),
+                        rs.getString("apellido2"),
+                        rs.getString("correo"),
+                        rs.getString("direccion"),
+                        rs.getString("telefono"),
+                        rs.getString("fechaNacimiento")
+                    );
+                } else if (rs.getBoolean("es_voluntario")) {
+                    return new Voluntario(
+                        rs.getString("DNI"),
+                        rs.getString("contrasena"),
+                        rs.getString("nombre"),
+                        rs.getString("apellido1"),
+                        rs.getString("apellido2"),
+                        rs.getString("correo"),
+                        rs.getString("direccion"),
+                        rs.getString("telefono"),
+                        rs.getString("fechaNacimiento")
+                    );
+                } else if (rs.getBoolean("es_empleado")) {
+                    return new Empleados(
+                        rs.getString("DNI"),
+                        rs.getString("contrasena"),
+                        rs.getString("nombre"),
+                        rs.getString("apellido1"),
+                        rs.getString("apellido2"),
+                        rs.getString("correo"),
+                        rs.getString("direccion"),
+                        rs.getString("telefono"),
+                        rs.getString("fechaNacimiento"),
+                        rs.getInt("sueldo"),
+                        rs.getBoolean("gerente")
+                    );
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al cargar usuario por DNI: " + e.getMessage());
+            getFachadaAplicacion().muestraExcepcion("Error al cargar usuario: " + e.getMessage());
+        }
+        return null;
+    }
     
 }
 

@@ -26,4 +26,33 @@ public class DAOMascotas extends AbstractDAO {
         this.setConexion(conexion);
         this.setFachadaAplicacion(fa);
     }
+    
+    /**
+     * Carga una mascota por su ID
+     */
+    public Mascota cargarMascotaPorId(int id) {
+        String sql = "SELECT * FROM Mascotas WHERE ID = ?";
+        
+        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            ResultSet rs = stmt.executeQuery();
+            
+            if (rs.next()) {
+                return new Mascota(
+                    rs.getInt("ID"),
+                    rs.getString("nombre"),
+                    rs.getString("cuidado"),
+                    rs.getDate("fechaNacimiento"),
+                    rs.getString("tipo"),
+                    rs.getString("raza"),
+                    rs.getString("historialMedico")
+                );
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al cargar mascota: " + e.getMessage());
+        }
+        return null;
+    }
+    
+    
 }
