@@ -73,8 +73,11 @@ public class FachadaAplicacion {
         fbd.InsertarVoluntario(v);
     }
     
-    /*7.registrar doiaciones
-    8.VIsualizar mascotas
+    /*7.registrar doiaciones*/
+    public void SolicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
+        fbd.InsertarSolicitudAdopcion(adoptante, mascota);
+    }
+    /*8.VIsualizar mascotas
     9.Asignación de voluntarios a turnos
     10-Registrar empleado*/
     public void RegistrarEmpleado(Empleados e){
