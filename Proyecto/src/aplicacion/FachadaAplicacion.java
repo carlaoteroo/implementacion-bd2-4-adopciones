@@ -32,6 +32,15 @@ public class FachadaAplicacion {
         this.usuario = null;
         this.mascota = null;
     }
+
+    public static void main(String[] args) {
+        FachadaAplicacion fa = new FachadaAplicacion();
+        fa.iniciarInterfaz();
+    }
+
+    public void iniciarInterfaz() {
+        fgui.visualizarLogin();
+    }
     
     public void setUsuario(Usuario us){
         this.usuario = us;
@@ -137,7 +146,17 @@ public class FachadaAplicacion {
     public void RegistrarVacunacion(String vacuna, String mascota, String dosis, javax.swing.JDialog  Ventana) {
         
     }
-     
+
+     // --- MÉTODOS DE COMUNICACIÓN ---
+    // Aquí irás añadiendo métodos que la GUI llamará. 
+    // Por ejemplo, para validar el login:
+    
+    public boolean comprobarAutenticacion(String dni, String clave) {
+        return fbd.validarUsuario(dni, clave);
+    }
+}
+    
+    
 }
 
 
