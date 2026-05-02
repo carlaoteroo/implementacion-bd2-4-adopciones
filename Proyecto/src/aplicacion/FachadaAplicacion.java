@@ -22,7 +22,7 @@ public class FachadaAplicacion {
     private gui.FachadaGui fgui;
     private baseDatos.FachadaBaseDatos fbd;
 
-    private Usuario usuario; //Usuario que se autenfificó en la base de datos
+    private Usuarios usuario; //Usuario que se autenfificó en la base de datos
     private Mascotas mascota;
     
     public FachadaAplicacion(){
@@ -42,11 +42,11 @@ public class FachadaAplicacion {
         fgui.visualizarLogin();
     }
     
-    public void setUsuario(Usuario us){
+    public void setUsuario(Usuarios us){
         this.usuario = us;
     }
     
-    public Usuario getUsuario(){
+    public Usuarios getUsuario(){
         return usuario;
     }
     
@@ -66,9 +66,9 @@ public class FachadaAplicacion {
     1. Autenticación
     2.Dar de alta mascota
     3.Solicitar adopción*/
-    public void SolicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
+    public void SolicitarAdopcion(Adoptantes adoptante, Mascotas mascota) {
         // Verificar que el usuario autenticado es un adoptante
-        if (usuario == null || usuario.getTipo() != Tipo_Usuario.Adoptante) {
+        if (usuario == null || usuario.getTipo() != TipoUsuario.Adoptante) {
             muestraError("Debe iniciar sesión como adoptante para solicitar una adopción",null);
             return;
         }
@@ -83,13 +83,13 @@ public class FachadaAplicacion {
     }
     
     /*4.Registrar adoptante*/
-    public void RegistrarAdoptante(Adoptante a){
+    public void RegistrarAdoptante(Adoptantes a){
         fbd.InsertarAdoptante(a);
     }
     
     /*5.Editar mascota
     6.Registrar voluntario*/
-    public void RegistrarVoluntario(Voluntario v){
+    public void RegistrarVoluntario(Voluntarios v){
         fbd.InsertarVoluntario(v);
     }
     
@@ -101,7 +101,7 @@ public class FachadaAplicacion {
             return;
         }
 
-        if (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente) {
+        if (usuario.getTipo() != TipoUsuario.Empleado && usuario.getTipo() != TipoUsuario.Gerente) {
             muestraError("Solo los empleados pueden registrar donaciones", null);
             return;
         }
@@ -118,7 +118,7 @@ public class FachadaAplicacion {
         }
 
         // Crear y registrar la donación
-        Donacion_Economica donacion = new Donacion_Economica(0, null, donante, cantidad);
+        DonacionesEconomicas donacion = new DonacionesEconomicas(0, null, donante, cantidad);
         fbd.registrarDonacionEconomica(donacion);
     }
 
@@ -129,7 +129,7 @@ public class FachadaAplicacion {
             return;
         }
 
-        if (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente) {
+        if (usuario.getTipo() != TipoUsuario.Empleado && usuario.getTipo() != TipoUsuario.Gerente) {
             muestraError("Solo los empleados pueden registrar donaciones", null);
             return;
         }
@@ -151,7 +151,7 @@ public class FachadaAplicacion {
         }
 
         // Crear y registrar la donación
-        Donacion_Suministro donacion = new Donacion_Suministro(0, null, donante, cantidad, producto);
+        DonacionesSuministros donacion = new DonacionesSuministros(0, null, donante, cantidad, producto);
         fbd.registrarDonacionSuministro(donacion);
     }
     
@@ -160,7 +160,7 @@ public class FachadaAplicacion {
     9.Asignación de voluntarios a turnos
     10-Registrar empleado*/
     public void RegistrarEmpleado(Empleados e){
-        if(usuario.getTipo()==Tipo_Usuario.Gerente){
+        if(usuario.getTipo()==TipoUsuario.Gerente){
             fbd.InsertarEmpleado(e);
         }
         
@@ -206,7 +206,7 @@ public class FachadaAplicacion {
      * @param idSolicitud ID de la solicitud
      */
     public void aceptarAdopcion(int idSolicitud) {
-        if (usuario == null || (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente)) {
+        if (usuario == null || (usuario.getTipo() != TipoUsuario.Empleado && usuario.getTipo() != TipoUsuario.Gerente)) {
             muestraError("Solo los empleados pueden resolver adopciones", null);
             return;
         }
@@ -219,7 +219,7 @@ public class FachadaAplicacion {
      * @param idSolicitud ID de la solicitud
      */
     public void rechazarAdopcion(int idSolicitud) {
-        if (usuario == null || (usuario.getTipo() != Tipo_Usuario.Empleado && usuario.getTipo() != Tipo_Usuario.Gerente)) {
+        if (usuario == null || (usuario.getTipo() != TipoUsuario.Empleado && usuario.getTipo() != TipoUsuario.Gerente)) {
             muestraError("Solo los empleados pueden resolver adopciones", null);
             return;
         }
@@ -274,12 +274,12 @@ public class FachadaAplicacion {
         return fbd.CambiarContraseña(Cont,nueva,usuario,Ventana);
     }
 
-    public boolean CrearUsuario(String nombre, String primerapellido, String segundoapellido, String correo, String fechanac, String dni, String telefono, String direccion, String contrasena,Tipo_Usuario rol, javax.swing.JDialog  Ventana) {
+    public boolean CrearUsuario(String nombre, String primerapellido, String segundoapellido, String correo, String fechanac, String dni, String telefono, String direccion, String contrasena,TipoUsuario rol, javax.swing.JDialog  Ventana) {
         return true;
     }
 
-    public boolean AutentificarUsuario(String DNI, String Contrasena, Tipo_Usuario rol, javax.swing.JDialog Ventana) {
-        Usuario us = fbd.autenticarUsuario(DNI, Contrasena, rol);
+    public boolean AutentificarUsuario(String DNI, String Contrasena, TipoUsuario rol, javax.swing.JDialog Ventana) {
+        Usuarios us = fbd.autenticarUsuario(DNI, Contrasena, rol);
         if (us != null) {
             this.usuario = us;
             return true;

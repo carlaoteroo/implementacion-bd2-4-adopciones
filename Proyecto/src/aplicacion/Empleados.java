@@ -11,7 +11,7 @@ import gui.FachadaGui;
  *
  * @author alumnogreibd
  */
-public class Empleados extends Usuario{
+public class Empleados extends Usuarios{
     
     private int sueldo;
     private boolean gerente;

@@ -41,7 +41,7 @@ public class DAOEmpleados extends AbstractDAO {
         this.setFachadaAplicacion(fa);
     }
     
-    public aplicacion.Usuario autenticarUsuario(String dni, String clave, aplicacion.Tipo_Usuario rol) {
+    public aplicacion.Usuarios autenticarUsuario(String dni, String clave, aplicacion.Tipo_Usuario rol) {
         Connection con = this.getConexion();
         String sql = "";
 
@@ -83,7 +83,7 @@ public class DAOEmpleados extends AbstractDAO {
                                 esGerente
                             );
                         case Adoptante:
-                            return new aplicacion.Adoptante(
+                            return new aplicacion.Adoptantes(
                                 rs.getString("DNI"),
                                 rs.getString("contrasena"),
                                 rs.getString("nombre"),
@@ -95,7 +95,7 @@ public class DAOEmpleados extends AbstractDAO {
                                 rs.getString("fechaNacimiento")
                             );
                         case Voluntario:
-                            return new aplicacion.Voluntario(
+                            return new aplicacion.Voluntarios(
                                 rs.getString("DNI"),
                                 rs.getString("contrasena"),
                                 rs.getString("nombre"),

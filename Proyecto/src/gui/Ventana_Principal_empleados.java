@@ -23,7 +23,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
         initComponents();
         Tabla.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         setTitle("Centro de Adopción Portela Davila");
-        if(fgui.getUsuarioActual().getTipo()!=Tipo_Usuario.Gerente){
+        if(fgui.getUsuarioActual().getTipo()!=TipoUsuario.Gerente){
             Administrar_M.setVisible(false);
         }
     }

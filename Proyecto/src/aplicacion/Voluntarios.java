@@ -11,11 +11,11 @@ import gui.FachadaGui;
  *
  * @author alumnogreibd
  */
-public class Voluntario extends Usuario{
+public class Voluntarios extends Usuarios{
     private FachadaGui fgui;
     private FachadaBaseDatos fbd;
     
-    public Voluntario(String dni, String contrasena, String nombre, String apellido1, String apellido2,String correo, String direccion, String telefono, String fecha){
+    public Voluntarios(String dni, String contrasena, String nombre, String apellido1, String apellido2,String correo, String direccion, String telefono, String fecha){
         super(dni,contrasena,nombre, apellido1, apellido2,correo,direccion,telefono,fecha);
     }
     

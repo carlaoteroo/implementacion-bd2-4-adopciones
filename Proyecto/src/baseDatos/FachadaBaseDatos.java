@@ -88,16 +88,16 @@ public class FachadaBaseDatos {
     }
     
     // 3. Método para que el resto de la App pueda usar el DAO
-    public java.util.List<aplicacion.Usuario> consultarUsuarios() {
+    public java.util.List<aplicacion.Usuarios> consultarUsuarios() {
         return daoUsuarios.consultarUsuarios();
     }
     public void InsertarEmpleado(Empleados e){
         daoNuevoUsuario.InsertarEmpleado(e);
     }
-    public void InsertarVoluntario(Voluntario v){
+    public void InsertarVoluntario(Voluntarios v){
         daoNuevoUsuario.InsertarVoluntario(v);
     }
-    public void InsertarAdoptante(Adoptante a){
+    public void InsertarAdoptante(Adoptantes a){
         daoNuevoUsuario.InsertarAdoptante(a);
     }
 
@@ -106,13 +106,13 @@ public class FachadaBaseDatos {
         return daoEmpleados.comprobarAutenticacion(idUsuario, clave);
     }
 
-    public boolean CambiarContraseña(String Cont, String nueva, Usuario us, javax.swing.JDialog  Ventana) {
+    public boolean CambiarContraseña(String Cont, String nueva, Usuarios us, javax.swing.JDialog  Ventana) {
         return daoUsuarios.CambiarContraseña(Cont, nueva, us,  Ventana);
     }
     
 
     // Métodos T3 (solicitar adopción)
-    public void insertarSolicitudAdopcion(Adoptante adoptante, Mascotas mascota) {
+    public void insertarSolicitudAdopcion(Adoptantes adoptante, Mascotas mascota) {
         daoSolicitudes.insertarSolicitud(adoptante, mascota);
     }
 
@@ -142,12 +142,12 @@ public class FachadaBaseDatos {
     
     //Métodos T7
     // Registra una donación económica en la base de datos
-    public void registrarDonacionEconomica(Donacion_Economica donacion) {
+    public void registrarDonacionEconomica(DonacionesEconomicas donacion) {
         daoDonaciones.registrarDonacionEconomica(donacion);
     }
 
     //Registra una donación de suministro en la base de datos
-    public void registrarDonacionSuministro(Donacion_Suministro donacion) {
+    public void registrarDonacionSuministro(DonacionesSuministros donacion) {
         daoDonaciones.registrarDonacionSuministro(donacion);
     }
 
@@ -189,7 +189,7 @@ public class FachadaBaseDatos {
         return daoMascotas.buscarMascotasDisponibles(nombre, raza, tipo);
     }
     
-    public aplicacion.Usuario autenticarUsuario(String dni, String clave, aplicacion.Tipo_Usuario rol) {
+    public aplicacion.Usuarios autenticarUsuario(String dni, String clave, aplicacion.Tipo_Usuario rol) {
         return daoEmpleados.autenticarUsuario(dni, clave, rol);
     }
     

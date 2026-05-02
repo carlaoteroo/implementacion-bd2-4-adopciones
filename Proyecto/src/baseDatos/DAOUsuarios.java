@@ -20,9 +20,9 @@ public class DAOUsuarios extends AbstractDAO {
         super.setFachadaAplicacion(fa);
     }
 
-    public ArrayList<aplicacion.Usuario> consultarUsuarios() {
+    public ArrayList<aplicacion.Usuarios> consultarUsuarios() {
         
-        ArrayList<aplicacion.Usuario> lista = new ArrayList<>();
+        ArrayList<aplicacion.Usuarios> lista = new ArrayList<>();
         
         Connection con = this.getConexion(); 
         
@@ -37,7 +37,7 @@ public class DAOUsuarios extends AbstractDAO {
         return lista;
     }
 
-    boolean CambiarContraseña(String Cont, String nueva, Usuario us, JDialog Ventana) {
+    boolean CambiarContraseña(String Cont, String nueva, Usuarios us, JDialog Ventana) {
         //Confirmar contraseña actual  -->  implementar fallo de contraseña (Ventana de error y devolver false (fallo))
         //Cambiar contraseña
         
@@ -47,62 +47,42 @@ public class DAOUsuarios extends AbstractDAO {
     /**
      * Carga un usuario por su DNI (para adoptantes, empleados, voluntarios)
      */
-    public Usuario cargarUsuarioPorDni(String dni) {
-        Connection con = this.getConexion();
-        String sql = "SELECT * FROM Usuarios WHERE DNI = ?";
+    public Usuarios cargarUsuarioPorDNI(String dni) {
+    Connection con = this.getConexion();
+    String sql = "SELECT * FROM usuarios WHERE DNI = ?";
 
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
-            stmt.setString(1, dni);
-            ResultSet rs = stmt.executeQuery();
+    try (PreparedStatement stmt = con.prepareStatement(sql)) {
+        stmt.setString(1, dni);
+        ResultSet rs = stmt.executeQuery();
 
-            if (rs.next()) {
-                // Determinar el tipo de usuario por los discriminantes
-                if (rs.getBoolean("es_adoptante")) {
-                    return new Adoptante(
-                        rs.getString("DNI"),
-                        rs.getString("contrasena"),
-                        rs.getString("nombre"),
-                        rs.getString("apellido1"),
-                        rs.getString("apellido2"),
-                        rs.getString("correo"),
-                        rs.getString("direccion"),
-                        rs.getString("telefono"),
-                        rs.getString("fechaNacimiento")
-                    );
-                } else if (rs.getBoolean("es_voluntario")) {
-                    return new Voluntario(
-                        rs.getString("DNI"),
-                        rs.getString("contrasena"),
-                        rs.getString("nombre"),
-                        rs.getString("apellido1"),
-                        rs.getString("apellido2"),
-                        rs.getString("correo"),
-                        rs.getString("direccion"),
-                        rs.getString("telefono"),
-                        rs.getString("fechaNacimiento")
-                    );
-                } else if (rs.getBoolean("es_empleado")) {
-                    return new Empleados(
-                        rs.getString("DNI"),
-                        rs.getString("contrasena"),
-                        rs.getString("nombre"),
-                        rs.getString("apellido1"),
-                        rs.getString("apellido2"),
-                        rs.getString("correo"),
-                        rs.getString("direccion"),
-                        rs.getString("telefono"),
-                        rs.getString("fechaNacimiento"),
-                        rs.getInt("sueldo"),
-                        rs.getBoolean("gerente")
-                    );
-                }
+        if (rs.next()) {
+            // Sacamos los datos comunes
+            String d = rs.getString("DNI");
+            String clave = rs.getString("contrasena");
+            String nom = rs.getString("nombre");
+            String ap1 = rs.getString("apellido1");
+            String ap2 = rs.getString("apellido2");
+            String mail = rs.getString("correo");
+            String dir = rs.getString("direccion");
+            String telf = rs.getString("telefono");
+            String fec = rs.getString("fechaNacimiento");
+
+            // Comprobamos qué tipo de usuario es para usar su constructor específico
+            if (rs.getBoolean("es_adoptante")) {
+                return new Adoptantes(d, clave, nom, ap1, ap2, mail, dir, telf, fec);
+            } else if (rs.getBoolean("es_voluntario")) {
+                return new Voluntarios(d, clave, nom, ap1, ap2, mail, dir, telf, fec);
+            } else if (rs.getBoolean("es_empleado")) {
+                int sueldo = rs.getInt("sueldo");
+                boolean gerente = rs.getBoolean("gerente");
+                return new Empleados(d, clave, nom, ap1, ap2, mail, dir, telf, fec, sueldo, gerente);
             }
-        } catch (SQLException e) {
-            System.out.println("Error al cargar usuario por DNI: " + e.getMessage());
-            getFachadaAplicacion().muestraError("Error al cargar usuario: " + e.getMessage(), null);
         }
-        return null;
+    } catch (SQLException e) {
+        System.out.println("Error al cargar usuario: " + e.getMessage());
     }
+    return null;
+}
     
 }
 

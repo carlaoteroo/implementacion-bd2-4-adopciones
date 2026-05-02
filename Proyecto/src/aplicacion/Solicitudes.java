@@ -13,7 +13,7 @@ public class Solicitudes {
     private String fecha;
     private int ID;
     private Boolean aceptada;
-    private Adoptante adoptante;
+    private Adoptantes adoptante;
     private Mascotas mascota;
     private Empleados empleado;
     
@@ -26,7 +26,7 @@ public class Solicitudes {
         this.empleado=null;
     }
     
-    public Solicitudes(String fecha, int ID, Boolean aceptada, Adoptante adoptante, Mascotas mascota, Empleados empleado){
+    public Solicitudes(String fecha, int ID, Boolean aceptada, Adoptantes adoptante, Mascotas mascota, Empleados empleado){
         this.fecha= fecha;
         this.ID= ID;
         this.aceptada= aceptada;
@@ -45,7 +45,7 @@ public class Solicitudes {
     public Boolean getAceptada(){
         return this.aceptada;
     }
-    public Adoptante getAdoptante(){
+    public Adoptantes getAdoptante(){
         return this.adoptante;
     }
     public Mascotas getMascota(){
@@ -63,7 +63,7 @@ public class Solicitudes {
     public void setAceptada(Boolean aceptada){
         this.aceptada= aceptada;
     }
-    public void setAdoptante(Adoptante adoptante){
+    public void setAdoptante(Adoptantes adoptante){
         this.adoptante= adoptante;
     }
     public void setMascota(Mascotas mascota){

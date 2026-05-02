@@ -370,7 +370,7 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
 }
 
     private void Entrar() {
-        Usuario us = fgui.getUsuarioActual();
+        Usuarios us = fgui.getUsuarioActual();
         switch(us.getTipo()) {
             case Empleado:
             case Gerente:

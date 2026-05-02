@@ -8,11 +8,11 @@ package aplicacion;
  *
  * @author alumnogreibd
  */
-public class Donacion_Suministro extends Donacion{
+public class DonacionesSuministros extends Donaciones{
     private int cantidad;
     private String producto;
     
-    public Donacion_Suministro(int id, String fecha, String donante, int cantidad, String producto){
+    public DonacionesSuministros(int id, String fecha, String donante, int cantidad, String producto){
         super(id, fecha, donante);
         this.cantidad = cantidad;
         this.producto = producto;

@@ -63,7 +63,7 @@ public class DAOSolicitudes extends AbstractDAO {
             
             if (rs.next()) {
                 // Cargar adoptante usando DAOUsuarios
-                Adoptante adoptante = (Adoptante) daoUsuarios.cargarUsuarioPorDni(rs.getString("adoptante"));
+                Adoptantes adoptante = (Adoptantes) daoUsuarios.cargarUsuarioPorDni(rs.getString("adoptante"));
                 // Cargar mascota usando DAOMascotas
                 Mascotas mascota = daoMascotas.cargarMascotaPorId(rs.getInt("mascota"));
                 
@@ -119,7 +119,7 @@ public class DAOSolicitudes extends AbstractDAO {
     /**
      * Inserta una nueva solicitud de adopción (para T3)
      */
-    public void insertarSolicitud(Adoptante adoptante, Mascotas mascota) {
+    public void insertarSolicitud(Adoptantes adoptante, Mascotas mascota) {
         // Verificar si ya tiene solicitud activa
         if (tieneSolicitudActiva(mascota)) {
             getFachadaAplicacion().muestraError("Esta mascota ya tiene una solicitud de adopción pendiente", null);

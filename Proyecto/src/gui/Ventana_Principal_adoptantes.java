@@ -145,8 +145,8 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
             return;
         }
         
-        Usuario usuarioActual = fgui.getUsuarioActual();
-        if (usuarioActual == null || usuarioActual.getTipo() != Tipo_Usuario.Adoptante) {
+        Usuarios usuarioActual = fgui.getUsuarioActual();
+        if (usuarioActual == null || usuarioActual.getTipo() != TipoUsuario.Adoptante) {
             JOptionPane.showMessageDialog(this, 
                 "Debe iniciar sesión como adoptante",
                 "Error",
@@ -177,7 +177,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
         
         if (confirm == JOptionPane.YES_OPTION) {
             try {
-                fgui.solicitarAdopcion((Adoptante) usuarioActual, mascotaSeleccionada);
+                fgui.solicitarAdopcion((Adoptantes) usuarioActual, mascotaSeleccionada);
                 JOptionPane.showMessageDialog(this,
                     "✓ Solicitud de adopción registrada correctamente\n\n" +
                     "La mascota " + mascotaSeleccionada.getNombre() + " está en proceso de adopción.\n" +

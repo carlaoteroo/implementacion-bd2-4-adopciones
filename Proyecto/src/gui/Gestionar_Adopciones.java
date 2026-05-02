@@ -78,7 +78,7 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
             Solicitudes solicitudCompleta = fgui.obtenerSolicitudPorId(s.getID());
 
             if (solicitudCompleta != null && solicitudCompleta.getAdoptante() != null && solicitudCompleta.getMascota() != null) {
-                Adoptante a = solicitudCompleta.getAdoptante();
+                Adoptantes a = solicitudCompleta.getAdoptante();
                 Mascotas m = solicitudCompleta.getMascota();
 
                 model.addRow(new Object[]{
@@ -120,7 +120,7 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
             return;
         }
         
-        Adoptante adoptante = solicitudSeleccionada.getAdoptante();
+        Adoptantes adoptante = solicitudSeleccionada.getAdoptante();
         Mascotas mascota = solicitudSeleccionada.getMascota();
         
         // Mostrar información
@@ -140,7 +140,7 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
     /**
      * Actualiza la fila seleccionada con los datos completos
      */
-    private void actualizarFilaTabla(int idSolicitud, Adoptante adoptante, Mascotas mascota) {
+    private void actualizarFilaTabla(int idSolicitud, Adoptantes adoptante, Mascotas mascota) {
         DefaultTableModel model = (DefaultTableModel) tabla_adopciones.getModel();
         for (int i = 0; i < model.getRowCount(); i++) {
             if ((int) model.getValueAt(i, 0) == idSolicitud) {

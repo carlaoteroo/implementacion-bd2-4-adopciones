@@ -6,8 +6,8 @@ package baseDatos;
 
 import java.sql.*;
 import aplicacion.Empleados;
-import aplicacion.Adoptante;
-import aplicacion.Voluntario;
+import aplicacion.Adoptantes;
+import aplicacion.Voluntarios;
 import aplicacion.Tipo_Usuario;
 
 /**
@@ -62,7 +62,7 @@ public class DAONuevoUsuario extends AbstractDAO {
         
     }
     
-    public void InsertarVoluntario(Voluntario v){
+    public void InsertarVoluntario(Voluntarios v){
         String sql = "INSERT INTO Voluntarios"
                 + "(DNI, nombre, apellido1, apellido2, correo, direccion, telefono, fechaNacimiento, contrasena)"
                 + "VALUES (?,?,?,?,?,?,?,?,?)";
@@ -87,7 +87,7 @@ public class DAONuevoUsuario extends AbstractDAO {
         }
         
     }
-    public void InsertarAdoptante(Adoptante a){
+    public void InsertarAdoptante(Adoptantes a){
         String sql = "INSERT INTO Adoptantes"
                 + "(DNI, nombre, apellido1, apellido2, correo, direccion, telefono, fechaNacimiento, contrasena)"
                 + "VALUES (?,?,?,?,?,?,?,?,?)";

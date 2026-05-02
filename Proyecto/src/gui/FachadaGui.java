@@ -64,7 +64,7 @@ public class FachadaGui {
      * @param parent Ventana padre
      * @param usuario Usuario actual (puede ser Adoptante, Empleados, etc.)
      */
-    public void abrirPerfil(javax.swing.JDialog parent, Usuario usuario) {
+    public void abrirPerfil(javax.swing.JDialog parent, Usuarios usuario) {
         try {
             Perfil ventanaPerfil = new Perfil((javax.swing.JDialog)null, true, fa);
             ventanaPerfil.setVisible(true);
@@ -119,14 +119,14 @@ public class FachadaGui {
    /**
     * Solicita una adopción
     */
-   public void solicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
+   public void solicitarAdopcion(Adoptantes adoptante, Mascotas mascota) {
         fa.SolicitarAdopcion(adoptante, mascota);
    }
    
    /**
     * Obtiene el usuario actual
     */
-   public Usuario getUsuarioActual() {
+   public Usuarios getUsuarioActual() {
         return fa.getUsuario();
    }
    

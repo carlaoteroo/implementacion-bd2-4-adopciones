@@ -8,7 +8,7 @@ package aplicacion;
  *
  * @author alumnogreibd
  */
-public enum Tipo_Usuario {
+public enum TipoUsuario {
 
     Adoptante,
     Voluntario,

@@ -24,7 +24,7 @@ public class DAODonaciones extends AbstractDAO {
     }
     
     // Registrar donación económica
-    public void registrarDonacionEconomica(Donacion_Economica donacion) {
+    public void registrarDonacionEconomica(DonacionesEconomicas donacion) {
         String sql = "INSERT INTO DonacionesEconomicas (ID, fecha, donante, cantidad) VALUES (?, ?, ?, ?)";
         int nuevoId = generarNuevoId();
         String fechaActual = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE);
@@ -45,7 +45,7 @@ public class DAODonaciones extends AbstractDAO {
     }
     
     // Registrar donación de suministro
-    public void registrarDonacionSuministro(Donacion_Suministro donacion) {
+    public void registrarDonacionSuministro(DonacionesSuministros donacion) {
         String sql = "INSERT INTO DonacionesSuministros (ID, fecha, donante, cantidad, producto) VALUES (?, ?, ?, ?, ?)";
         int nuevoId = generarNuevoId();
         String fechaActual = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE);
@@ -106,14 +106,14 @@ public class DAODonaciones extends AbstractDAO {
     }
     
     // Obtener todas las donaciones económicas
-    public List<Donacion_Economica> getDonacionesEconomicas() {
-        List<Donacion_Economica> lista = new ArrayList<>();
+    public List<DonacionesEconomicas> getDonacionesEconomicas() {
+        List<DonacionesEconomicas> lista = new ArrayList<>();
         String sql = "SELECT * FROM DonacionesEconomicas";
         
         try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
-                Donacion_Economica d = new Donacion_Economica(
+                DonacionesEconomicas d = new DonacionesEconomicas(
                     rs.getInt("ID"),
                     rs.getString("fecha"),
                     rs.getString("donante"),
@@ -128,14 +128,14 @@ public class DAODonaciones extends AbstractDAO {
     }
     
     // Obtener todas las donaciones de suministro
-    public List<Donacion_Suministro> getDonacionesSuministro() {
-        List<Donacion_Suministro> lista = new ArrayList<>();
+    public List<DonacionesSuministros> getDonacionesSuministro() {
+        List<DonacionesSuministros> lista = new ArrayList<>();
         String sql = "SELECT * FROM DonacionesSuministros";
         
         try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
-                Donacion_Suministro d = new Donacion_Suministro(
+                DonacionesSuministros d = new DonacionesSuministros(
                     rs.getInt("ID"),
                     rs.getString("fecha"),
                     rs.getString("donante"),

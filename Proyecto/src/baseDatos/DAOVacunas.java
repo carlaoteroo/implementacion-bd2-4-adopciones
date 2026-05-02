@@ -5,7 +5,7 @@
 package baseDatos;
 
 import aplicacion.FachadaAplicacion;
-import aplicacion.Usuario;
+import aplicacion.Usuarios;
 import aplicacion.Vacunas;
 import java.sql.Connection;
 import java.sql.PreparedStatement;

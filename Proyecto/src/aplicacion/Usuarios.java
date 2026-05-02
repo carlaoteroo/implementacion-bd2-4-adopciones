@@ -9,7 +9,7 @@ package aplicacion;
  * @author alumnogreibd
  */
 
-public abstract class Usuario {
+public abstract class Usuarios {
     private String dni;
     private String contrasena;
     private String nombre;
@@ -21,7 +21,7 @@ public abstract class Usuario {
     private String apellido2;
     
      // Constructor
-    public Usuario(String dni, String contrasena, String nombre, 
+    public Usuarios(String dni, String contrasena, String nombre, 
                    String apellido1, String apellido2,
                    String correo, String direccion, String telefono, String fecha){
         this.dni = dni;
@@ -44,7 +44,7 @@ public abstract class Usuario {
     public String getDireccion() {return direccion;}
     public String getTelefono() {return telefono;}
     public String getFecha() {return fecha;}
-    public Tipo_Usuario getTipo(){return Tipo_Usuario.Usuario;}
+    public TipoUsuario getTipo(){return TipoUsuario.Usuario;}
     
     //Setters
     
