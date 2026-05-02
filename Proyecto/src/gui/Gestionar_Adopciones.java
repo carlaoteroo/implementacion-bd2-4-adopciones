@@ -70,20 +70,37 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
     private void cargarSolicitudesPendientes() {
         DefaultTableModel model = (DefaultTableModel) tabla_adopciones.getModel();
         model.setRowCount(0);
-        
+
         List<Solicitudes> solicitudes = fa.obtenerSolicitudesPendientes();
-        
+
         for (Solicitudes s : solicitudes) {
-            model.addRow(new Object[]{
-                s.getID(),
-                s.getFecha(),
-                "Seleccione para cargar...",
-                "Seleccione para cargar...",
-                "Seleccione para cargar...",
-                s.getMascota() != null ? s.getMascota().getID() : ""
-            });
+            // Cargar la solicitud completa para obtener todos los datos
+            Solicitudes solicitudCompleta = fa.obtenerSolicitudPorId(s.getID());
+
+            if (solicitudCompleta != null && solicitudCompleta.getAdoptante() != null && solicitudCompleta.getMascota() != null) {
+                Adoptante a = solicitudCompleta.getAdoptante();
+                Mascotas m = solicitudCompleta.getMascota();
+
+                model.addRow(new Object[]{
+                    s.getID(),
+                    s.getFecha(),
+                    a.getNombre() + " " + a.getApellido1(),
+                    a.getDni(),
+                    m.getNombre(),
+                    m.getID()
+                });
+            } else {
+                model.addRow(new Object[]{
+                    s.getID(),
+                    s.getFecha(),
+                    "Cargando...",
+                    "Cargando...",
+                    "Cargando...",
+                    ""
+                });
+            }
         }
-        
+
         if (solicitudes.isEmpty()) {
             JOptionPane.showMessageDialog(this, 
                 "No hay solicitudes de adopción pendientes",

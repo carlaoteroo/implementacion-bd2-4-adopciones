@@ -36,6 +36,8 @@ public class FachadaGui {
         vAutenticacion.setVisible(true);
     }
    
+   
+   
     /**
      *
      * @param MensajeError
