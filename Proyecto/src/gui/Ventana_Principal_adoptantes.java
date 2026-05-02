@@ -14,15 +14,15 @@ import java.util.List;
  * @author alumnogreibd
  */
 public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
-    private aplicacion.FachadaAplicacion fa;
+    private FachadaGui fgui;
     private Mascotas mascotaSeleccionada;
 
     /**
      * Creates new customizer Principal_adoptantes
      */
-    public Ventana_Principal_adoptantes(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+    public Ventana_Principal_adoptantes(javax.swing.JDialog parent, boolean modal, FachadaGui fgui) {
         super(parent, modal);
-        this.fa = fa;
+        this.fgui = fgui;
         initComponents();
         
         // Configurar la tabla
@@ -65,7 +65,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
      * Carga las mascotas disponibles (sin solicitud activa)
      */
     private void cargarMascotasDisponibles() {
-        cargarMascotas(fa.buscarMascotasDisponibles(null, null, null));
+        cargarMascotas(fgui.buscarMascotasDisponibles(null, null, null));
     }
     
     /**
@@ -82,7 +82,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
         nombre = nombre.isEmpty() ? null : nombre;
         raza = raza.isEmpty() ? null : raza;
         
-        List<Mascotas> mascotas = fa.buscarMascotasDisponibles(nombre, raza, tipo);
+        List<Mascotas> mascotas = fgui.buscarMascotasDisponibles(nombre, raza, tipo);
         cargarMascotas(mascotas);
         
         if (mascotas.isEmpty()) {
@@ -121,7 +121,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
         String tipo = (String) tabla.getValueAt(row, 2);
         
         // Buscar la mascota completa por nombre, raza y tipo
-        List<Mascotas> mascotas = fa.buscarMascotasDisponibles(nombre, raza, tipo);
+        List<Mascotas> mascotas = fgui.buscarMascotasDisponibles(nombre, raza, tipo);
         
         for (Mascotas m : mascotas) {
             if (m.getNombre().equals(nombre) && 
@@ -145,7 +145,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
             return;
         }
         
-        Usuario usuarioActual = fa.getUsuario();
+        Usuario usuarioActual = fgui.getUsuarioActual();
         if (usuarioActual == null || usuarioActual.getTipo() != Tipo_Usuario.Adoptante) {
             JOptionPane.showMessageDialog(this, 
                 "Debe iniciar sesión como adoptante",
@@ -155,9 +155,9 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
         }
         
         // Verificar si la mascota ya tiene una solicitud pendiente
-        if (fa.MascotaTieneSolicitudActiva(mascotaSeleccionada)) {
+        if (fgui.mascotaTieneSolicitudActiva(mascotaSeleccionada)) {
             JOptionPane.showMessageDialog(this,
-                "❌ Esta mascota ya tiene una solicitud de adopción pendiente.\n" +
+                "Esta mascota ya tiene una solicitud de adopción pendiente.\n" +
                 "No se puede solicitar otra hasta que sea resuelta.",
                 "Solicitud No Disponible",
                 JOptionPane.WARNING_MESSAGE);
@@ -177,7 +177,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
         
         if (confirm == JOptionPane.YES_OPTION) {
             try {
-                fa.SolicitarAdopcion((Adoptante) usuarioActual, mascotaSeleccionada);
+                fgui.solicitarAdopcion((Adoptante) usuarioActual, mascotaSeleccionada);
                 JOptionPane.showMessageDialog(this,
                     "✓ Solicitud de adopción registrada correctamente\n\n" +
                     "La mascota " + mascotaSeleccionada.getNombre() + " está en proceso de adopción.\n" +
@@ -368,7 +368,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
     private void boton_perfilActionPerformed(java.awt.event.ActionEvent evt) {
         // Aquí puedes abrir la ventana de perfil del adoptante
         JOptionPane.showMessageDialog(this, 
-            "Perfil de " + fa.getUsuario().getNombre(),
+            "Perfil de " + fgui.getUsuarioActual().getNombre(),
             "Perfil",
             JOptionPane.INFORMATION_MESSAGE);
     }

@@ -15,11 +15,12 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
     
  
     private aplicacion.FachadaAplicacion fa;
+    private FachadaGui fgiu;
     
     /**
      * Creates new customizer Auntentificacion
      */
-    public Auntentificacion_de_Usuario(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+    public Auntentificacion_de_Usuario(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa, FachadaGui fgiu) {
         super(parent, modal);
         this.fa=fa;
         initComponents();
@@ -381,7 +382,7 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
                 va.setVisible(true);
                 break;
             case Adoptante:
-                Ventana_Principal_adoptantes vad = new Ventana_Principal_adoptantes(this, true, fa);
+                Ventana_Principal_adoptantes vad = new Ventana_Principal_adoptantes(this, true, fgiu);
                 vad.pack();
                 vad.setLocationRelativeTo(null);
                 vad.setVisible(true);

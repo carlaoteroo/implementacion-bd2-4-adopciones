@@ -17,15 +17,15 @@ import java.util.List;
 
 public class Gestionar_Adopciones extends javax.swing.JDialog  {
     
-    private aplicacion.FachadaAplicacion fa;
+    private FachadaGui fgui;
     private Solicitudes solicitudSeleccionada;
 
     /**
      * Creates new customizer Adopciones
     */
-     public Gestionar_Adopciones(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+     public Gestionar_Adopciones(javax.swing.JDialog parent, boolean modal, FachadaGui fgui) {
         super(parent, modal);
-        this.fa = fa;
+        this.fgui = fgui;
         initComponents();
         setTitle("Gestionar Adopciones - Solicitudes Pendientes");
         setLocationRelativeTo(null);
@@ -71,11 +71,11 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
         DefaultTableModel model = (DefaultTableModel) tabla_adopciones.getModel();
         model.setRowCount(0);
 
-        List<Solicitudes> solicitudes = fa.obtenerSolicitudesPendientes();
+        List<Solicitudes> solicitudes = fgui.obtenerSolicitudesPendientes();
 
         for (Solicitudes s : solicitudes) {
             // Cargar la solicitud completa para obtener todos los datos
-            Solicitudes solicitudCompleta = fa.obtenerSolicitudPorId(s.getID());
+            Solicitudes solicitudCompleta = fgui.obtenerSolicitudPorId(s.getID());
 
             if (solicitudCompleta != null && solicitudCompleta.getAdoptante() != null && solicitudCompleta.getMascota() != null) {
                 Adoptante a = solicitudCompleta.getAdoptante();
@@ -113,10 +113,10 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
      * Carga los datos completos de la solicitud seleccionada
      */
     private void cargarDetalleSolicitud(int idSolicitud) {
-        solicitudSeleccionada = fa.obtenerSolicitudPorId(idSolicitud);
+        solicitudSeleccionada = fgui.obtenerSolicitudPorId(idSolicitud);
         
         if (solicitudSeleccionada == null) {
-            fa.muestraError("No se pudo cargar la solicitud", this);
+            fgui.muestraError("No se pudo cargar la solicitud", this);
             return;
         }
         
@@ -282,7 +282,7 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
 
     private void boton_rechazarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boton_rechazarActionPerformed
          if (solicitudSeleccionada == null) {
-            fa.muestraError("Debe seleccionar una solicitud", this);
+            fgui.muestraError("Debe seleccionar una solicitud", this);
             return;
         }
         
@@ -295,7 +295,7 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
             JOptionPane.WARNING_MESSAGE);
             
         if (confirm == JOptionPane.YES_OPTION) {
-            fa.rechazarAdopcion(solicitudSeleccionada.getID());
+            fgui.rechazarAdopcion(solicitudSeleccionada.getID());
             JOptionPane.showMessageDialog(this, 
                 "✗ Adopción rechazada",
                 "Adopción Rechazada",
@@ -306,7 +306,7 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
 
     private void boton_aceptarActionPerformed(java.awt.event.ActionEvent evt) {
         if (solicitudSeleccionada == null) {
-            fa.muestraError("Debe seleccionar una solicitud", this);
+            fgui.muestraError("Debe seleccionar una solicitud", this);
             return;
         }
         
@@ -319,7 +319,7 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
             JOptionPane.QUESTION_MESSAGE);
             
         if (confirm == JOptionPane.YES_OPTION) {
-            fa.aceptarAdopcion(solicitudSeleccionada.getID());
+            fgui.aceptarAdopcion(solicitudSeleccionada.getID());
             JOptionPane.showMessageDialog(this, 
                 "✓ Adopción aceptada correctamente",
                 "Adopción Aceptada",

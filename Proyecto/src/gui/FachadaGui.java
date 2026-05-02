@@ -5,6 +5,7 @@
 package gui;
 
 import aplicacion.*;
+import java.util.List;
 
 /**
  *
@@ -13,6 +14,7 @@ import aplicacion.*;
 public class FachadaGui {
    private aplicacion.FachadaAplicacion fa;
    private Auntentificacion_de_Usuario vAutenticacion;
+   private Ventana_Principal_adoptantes vPrincipalAdoptantes;
     
    public FachadaGui(aplicacion.FachadaAplicacion fa){
      this.fa=fa;
@@ -31,11 +33,106 @@ public class FachadaGui {
    public void visualizarLogin() {
         // Si no existe la ventana, la creamos
         if (vAutenticacion == null) {
-            vAutenticacion = new Auntentificacion_de_Usuario((javax.swing.JDialog)null,true,fa);
+            vAutenticacion = new Auntentificacion_de_Usuario((javax.swing.JDialog)null,true,fa, this);
         }
         vAutenticacion.setVisible(true);
     }
    
+   
+   // ========== NUEVOS MÉTODOS PARA T3 (SOLICITAR ADOPCIÓN) ==========
+   
+   /**
+    * Muestra la ventana principal del adoptante
+    */
+   public void visualizarVentanaAdoptante() {
+        if (vPrincipalAdoptantes == null) {
+            vPrincipalAdoptantes = new Ventana_Principal_adoptantes((javax.swing.JDialog)null, true, this);
+        }
+        vPrincipalAdoptantes.setVisible(true);
+   }
+   
+   /**
+    * Cierra la ventana principal del adoptante
+    */
+   public void cerrarVentanaAdoptante() {
+        if (vPrincipalAdoptantes != null) {
+            vPrincipalAdoptantes.dispose();
+            vPrincipalAdoptantes = null;
+        }
+   }
+   
+   /**
+    * Busca mascotas disponibles para adopción
+    */
+   public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
+        return fa.buscarMascotasDisponibles(nombre, raza, tipo);
+   }
+   
+   /**
+    * Obtiene una mascota por su ID
+    */
+   public Mascotas obtenerMascotaPorID(int id) {
+        return fa.obtenerMascotaPorID(id);
+   }
+   
+   /**
+    * Verifica si una mascota tiene solicitud activa
+    */
+   public boolean mascotaTieneSolicitudActiva(Mascotas mascota) {
+        return fa.MascotaTieneSolicitudActiva(mascota);
+   }
+   
+   /**
+    * Solicita una adopción
+    */
+   public void solicitarAdopcion(Adoptante adoptante, Mascotas mascota) {
+        fa.SolicitarAdopcion(adoptante, mascota);
+   }
+   
+   /**
+    * Obtiene el usuario actual
+    */
+   public Usuario getUsuarioActual() {
+        return fa.getUsuario();
+   }
+   
+   // ========== MÉTODOS PARA T18 (RESOLVER ADOPCIÓN) ==========
+   
+   /**
+    * Muestra la ventana de gestión de adopciones para empleados
+    */
+   public void visualizarGestionarAdopciones(javax.swing.JDialog parent) {
+        Gestionar_Adopciones ventana = new Gestionar_Adopciones(parent, true, this);
+        ventana.setVisible(true);
+   }
+   
+   /**
+    * Obtiene todas las solicitudes pendientes
+    */
+   public List<Solicitudes> obtenerSolicitudesPendientes() {
+        return fa.obtenerSolicitudesPendientes();
+   }
+   
+   /**
+    * Obtiene una solicitud por su ID
+    */
+   public Solicitudes obtenerSolicitudPorId(int id) {
+        return fa.obtenerSolicitudPorId(id);
+   }
+   
+   /**
+    * Acepta una adopción
+    */
+   public void aceptarAdopcion(int idSolicitud) {
+        fa.aceptarAdopcion(idSolicitud);
+   }
+   
+   /**
+    * Rechaza una adopción
+    */
+   public void rechazarAdopcion(int idSolicitud) {
+        fa.rechazarAdopcion(idSolicitud);
+   }
    
    
     /**
