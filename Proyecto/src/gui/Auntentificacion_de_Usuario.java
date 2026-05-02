@@ -13,16 +13,14 @@ import aplicacion.*;
  */
 public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
     
- 
-    private aplicacion.FachadaAplicacion fa;
-    private FachadaGui fgiu;
+    private FachadaGui fgui;
     
     /**
      * Creates new customizer Auntentificacion
      */
-    public Auntentificacion_de_Usuario(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa, FachadaGui fgiu) {
+    public Auntentificacion_de_Usuario(javax.swing.JDialog parent, boolean modal, FachadaGui fgui) {
         super(parent, modal);
-        this.fa=fa;
+        this.fgui=fgui;
         initComponents();
         Rol_Unirse.addActionListener(e -> {
             Object seleccionado = Rol_Unirse.getSelectedItem();
@@ -280,7 +278,7 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
 
     private void Aceptar_UnirseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Aceptar_UnirseActionPerformed
         // TODO add your handling code here:
-        if(fa.AutentificarUsuario(Id_Usuario.getText(), Contrasena.getText(), Tipo_Usuario.valueOf(Rol_Unirse.getSelectedItem().toString()), this)){
+        if(fgui.autentificarUsuario(Id_Usuario.getText(), Contrasena.getText(), Tipo_Usuario.valueOf(Rol_Unirse.getSelectedItem().toString()), this)){
             Entrar();
         }
         else{
@@ -297,8 +295,8 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
 
     private void CrearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CrearActionPerformed
         // TODO add your handling code here:
-        if(fa.CrearUsuario(Crear_Nombre.getText(),Crear_PrimerApellido.getText(),Crear_SegundoApellido.getText(),Crear_Correo.getText(),Crear_FechaNac.getText(),Crear_DNI.getText(),Crear_Telefono.getText(),Crear_Direccion.getText(),Crear_Contrasena.getText(),Tipo_Usuario.valueOf(Crear_Rol.toString()),this)){
-            if(fa.AutentificarUsuario(Crear_DNI.getText(),Crear_Contrasena.getText(),Tipo_Usuario.valueOf(Crear_Rol.toString()),this)){
+        if(fgui.crearUsuario(Crear_Nombre.getText(),Crear_PrimerApellido.getText(),Crear_SegundoApellido.getText(),Crear_Correo.getText(),Crear_FechaNac.getText(),Crear_DNI.getText(),Crear_Telefono.getText(),Crear_Direccion.getText(),Crear_Contrasena.getText(),Tipo_Usuario.valueOf(Crear_Rol.toString()),this)){
+            if(fgui.autentificarUsuario(Crear_DNI.getText(),Crear_Contrasena.getText(),Tipo_Usuario.valueOf(Crear_Rol.toString()),this)){
                 Entrar();
             }
             else{
@@ -372,29 +370,29 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
 }
 
     private void Entrar() {
-        Usuario us = fa.getUsuario();
+        Usuario us = fgui.getUsuarioActual();
         switch(us.getTipo()) {
             case Empleado:
             case Gerente:
-                Ventana_Principal_empleados va = new Ventana_Principal_empleados(this, true, fa);
+                Ventana_Principal_empleados va = new Ventana_Principal_empleados(this, true, fgui);
                 va.pack();
                 va.setLocationRelativeTo(null);
                 va.setVisible(true);
                 break;
             case Adoptante:
-                Ventana_Principal_adoptantes vad = new Ventana_Principal_adoptantes(this, true, fgiu);
+                Ventana_Principal_adoptantes vad = new Ventana_Principal_adoptantes(this, true, fgui);
                 vad.pack();
                 vad.setLocationRelativeTo(null);
                 vad.setVisible(true);
                 break;
             case Voluntario:
-                Ventana_Principal_voluntarios vvol = new Ventana_Principal_voluntarios(this, true, fa);
+                Ventana_Principal_voluntarios vvol = new Ventana_Principal_voluntarios(this, true, fgui);
                 vvol.pack();
                 vvol.setLocationRelativeTo(null);
                 vvol.setVisible(true);
                 break;
             default:
-                fa.muestraError("No se ha podido acceder", this);
+                fgui.muestraError("No se ha podido acceder", this);
                 Limpiar();
         }
     }

@@ -33,14 +33,32 @@ public class FachadaGui {
    public void visualizarLogin() {
         // Si no existe la ventana, la creamos
         if (vAutenticacion == null) {
-            vAutenticacion = new Auntentificacion_de_Usuario((javax.swing.JDialog)null,true,fa, this);
+            vAutenticacion = new Auntentificacion_de_Usuario((javax.swing.JDialog)null,true, this);
         }
         vAutenticacion.setVisible(true);
     }
+    
+    // Obtener la fachada de aplicación (para casos necesarios)
+    public aplicacion.FachadaAplicacion getFachadaAplicacion() {
+        return fa;
+    }
+    
+    // Autenticar usuario
+    public boolean autentificarUsuario(String dni, String contrasena, Tipo_Usuario rol, javax.swing.JDialog ventana) {
+        return fa.AutentificarUsuario(dni, contrasena, rol, ventana);
+    }
+    
+    // Crear usuario
+    public boolean crearUsuario(String nombre, String primerApellido, String segundoApellido,
+                                String correo, String fechaNac, String dni, String telefono,
+                                String direccion, String contrasena, Tipo_Usuario rol, 
+                                javax.swing.JDialog ventana) {
+        return fa.CrearUsuario(nombre, primerApellido, segundoApellido, correo, fechaNac,
+                               dni, telefono, direccion, contrasena, rol, ventana);
+    }
    
-   
+    
    // ========== NUEVOS MÉTODOS PARA T3 (SOLICITAR ADOPCIÓN) ==========
-   
    /**
     * Muestra la ventana principal del adoptante
     */

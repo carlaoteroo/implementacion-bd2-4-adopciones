@@ -11,19 +11,19 @@ import aplicacion.*;
  */
 public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     
-    private aplicacion.FachadaAplicacion fa;
+    private FachadaGui fgui;
     private Mascotas mascota;
     /**
      * Creates new customizer Principal_empleados
      */
-    public Ventana_Principal_empleados(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+    public Ventana_Principal_empleados(javax.swing.JDialog parent, boolean modal, FachadaGui fgui) {
         super(parent, modal);
-        this.fa=fa;
+        this.fgui=fgui;
         this.mascota = null;
         initComponents();
         Tabla.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         setTitle("Centro de Adopción Portela Davila");
-        if(fa.getUsuario().getTipo()!=Tipo_Usuario.Gerente){
+        if(fgui.getUsuarioActual().getTipo()!=Tipo_Usuario.Gerente){
             Administrar_M.setVisible(false);
         }
     }
@@ -214,42 +214,42 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Donacion_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Donacion_MActionPerformed
         // TODO add your handling code here:
        Nueva_donacion va;
-       va = new Nueva_donacion(this, true, fa.getFGui());
+       va = new Nueva_donacion(this, true, fgui);
        va.setVisible(true);
     }//GEN-LAST:event_Donacion_MActionPerformed
 
     private void Turnos_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Turnos_MActionPerformed
         // TODO add your handling code here:
        Asignar_turno va;
-       va = new Asignar_turno(this, true, fa);
+       va = new Asignar_turno(this, true, fgui.getFachadaAplicacion());
        va.setVisible(true);
     }//GEN-LAST:event_Turnos_MActionPerformed
 
     private void Vacunas_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Vacunas_MActionPerformed
         // TODO add your handling code here:
        Ventana_Vacunas va;
-       va = new Ventana_Vacunas(this, true, fa);
+       va = new Ventana_Vacunas(this, true, fgui.getFachadaAplicacion());
        va.setVisible(true);
     }//GEN-LAST:event_Vacunas_MActionPerformed
 
     private void Solicitudes_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Solicitudes_MActionPerformed
         // TODO add your handling code here:
        Gestionar_Adopciones va;
-       va = new Gestionar_Adopciones(null, true, fa.getFGui());
+       va = new Gestionar_Adopciones(null, true, fgui);
        va.setVisible(true);
     }//GEN-LAST:event_Solicitudes_MActionPerformed
 
     private void Perfil_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Perfil_MActionPerformed
         // TODO add your handling code here:
        Perfil va;
-       va = new Perfil(this, true, fa);
+       va = new Perfil(this, true, fgui.getFachadaAplicacion());
        va.setVisible(true);
     }//GEN-LAST:event_Perfil_MActionPerformed
 
     private void Administrar_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Administrar_MActionPerformed
         // TODO add your handling code here:
         Administrar_perfiles va;
-       va = new Administrar_perfiles(this, true, fa);
+       va = new Administrar_perfiles(this, true, fgui.getFachadaAplicacion());
        va.setVisible(true);
     }//GEN-LAST:event_Administrar_MActionPerformed
 
@@ -259,7 +259,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     }//GEN-LAST:event_BuscarActionPerformed
 
     private void AnadirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AnadirActionPerformed
-        Anhadir_mascota va = new Anhadir_mascota(this, true, fa);
+        Anhadir_mascota va = new Anhadir_mascota(this, true, fgui.getFachadaAplicacion());
         va.pack();
         va.setLocationRelativeTo(null);
         va.setVisible(true);
@@ -271,7 +271,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
             aplicacion.FachadaAplicacion.muestraError("Selecciona una mascota primero", this);
             return;
         }
-        Editar_Perfil_Mascota va = new Editar_Perfil_Mascota(this, true, fa, mascota);
+        Editar_Perfil_Mascota va = new Editar_Perfil_Mascota(this, true, fgui.getFachadaAplicacion(), mascota);
         va.pack();
         setLocationRelativeTo(null);
         va.setVisible(true);
@@ -283,7 +283,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
         aplicacion.FachadaAplicacion.muestraError("Selecciona una mascota primero", this);
         return;
         }
-        if (fa.eliminarMascota(mascota.getID())) {
+        if (fgui.getFachadaAplicacion().eliminarMascota(mascota.getID())) {
             aplicacion.FachadaAplicacion.muestraError("Mascota eliminada correctamente", this);
             mascota = null;
             Buscar();
@@ -334,7 +334,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Buscar() {
         ModeloTablaPrincipalEmpleados mt;
         mt = (ModeloTablaPrincipalEmpleados)Tabla.getModel();
-        java.util.List<aplicacion.Mascotas> lista = fa.buscarMascotas(Nombre_B.getText().trim(),Raza_B.getText().trim(),Tipo_B.getText().trim(),ID_B.getText().trim());
+        java.util.List<aplicacion.Mascotas> lista = fgui.getFachadaAplicacion().buscarMascotas(Nombre_B.getText().trim(),Raza_B.getText().trim(),Tipo_B.getText().trim(),ID_B.getText().trim());
         mt.setFilas(lista);
     }
 }
