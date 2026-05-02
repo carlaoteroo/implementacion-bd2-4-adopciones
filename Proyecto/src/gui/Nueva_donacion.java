@@ -13,15 +13,15 @@ import javax.swing.*;
  */
 public class Nueva_donacion extends javax.swing.JDialog  {
     
-    private aplicacion.FachadaAplicacion fa;
+    private FachadaGui fgui;
     private boolean esEconomica = true;
 
     /**
      * Creates new customizer Donacion
      */
-    public Nueva_donacion(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+    public Nueva_donacion(javax.swing.JDialog parent, boolean modal, FachadaGui fgui) {
         super(parent, modal);
-        this.fa = fa;
+        this.fgui = fgui;
         initComponents();
         setTitle("Nueva Donación");
         setLocationRelativeTo(null);
@@ -67,14 +67,14 @@ public class Nueva_donacion extends javax.swing.JDialog  {
     private boolean validarCampos() {
         // Validar donante
         if (campo_donante.getText().trim().isEmpty()) {
-            fa.muestraError("Debe introducir el nombre del donante", this);
+            fgui.muestraError("Debe introducir el nombre del donante", this);
             campo_donante.requestFocus();
             return false;
         }
         
         // Validar cantidad
         if (campo_cantidad.getText().trim().isEmpty()) {
-            fa.muestraError("Debe introducir una cantidad", this);
+            fgui.muestraError("Debe introducir una cantidad", this);
             campo_cantidad.requestFocus();
             return false;
         }
@@ -82,19 +82,19 @@ public class Nueva_donacion extends javax.swing.JDialog  {
         try {
             double cantidad = Double.parseDouble(campo_cantidad.getText().trim());
             if (cantidad <= 0) {
-                fa.muestraError("La cantidad debe ser mayor que 0", this);
+                fgui.muestraError("La cantidad debe ser mayor que 0", this);
                 campo_cantidad.requestFocus();
                 return false;
             }
         } catch (NumberFormatException e) {
-            fa.muestraError("La cantidad debe ser un número válido", this);
+            fgui.muestraError("La cantidad debe ser un número válido", this);
             campo_cantidad.requestFocus();
             return false;
         }
         
         // Validar producto (solo para donaciones de suministro)
         if (!esEconomica && campo_producto.getText().trim().isEmpty()) {
-            fa.muestraError("Debe introducir el nombre del producto", this);
+            fgui.muestraError("Debe introducir el nombre del producto", this);
             campo_producto.requestFocus();
             return false;
         }
@@ -206,7 +206,7 @@ public class Nueva_donacion extends javax.swing.JDialog  {
         
         if (esEconomica) {
             // Registrar donación económica
-            fa.registrarDonacionEconomica(donante, cantidad);
+            fgui.registrarDonacionEconomica(donante, cantidad);
             
             JOptionPane.showMessageDialog(this, 
                 "✓ Donación económica registrada correctamente\n\n" +
@@ -217,7 +217,7 @@ public class Nueva_donacion extends javax.swing.JDialog  {
         } else {
             // Registrar donación de suministro
             String producto = campo_producto.getText().trim();
-            fa.registrarDonacionSuministro(donante, producto, (int) cantidad);
+            fgui.registrarDonacionSuministro(donante, producto, (int) cantidad);
             
             JOptionPane.showMessageDialog(this, 
                 "✓ Donación de suministro registrada correctamente\n\n" +

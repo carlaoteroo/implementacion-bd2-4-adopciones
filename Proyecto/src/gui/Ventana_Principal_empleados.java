@@ -214,7 +214,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Donacion_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Donacion_MActionPerformed
         // TODO add your handling code here:
        Nueva_donacion va;
-       va = new Nueva_donacion(this, true, fa);
+       va = new Nueva_donacion(this, true, fa.getFGui());
        va.setVisible(true);
     }//GEN-LAST:event_Donacion_MActionPerformed
 

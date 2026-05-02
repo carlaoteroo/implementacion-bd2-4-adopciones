@@ -134,6 +134,23 @@ public class FachadaGui {
         fa.rechazarAdopcion(idSolicitud);
    }
    
+   // ========== MÉTODOS PARA T7 (Registrar donaciones) ==========
+
+    /**
+     * Registra una donación económica
+     */
+    public void registrarDonacionEconomica(String donante, double cantidad) {
+        fa.registrarDonacionEconomica(donante, cantidad);
+    }
+
+    /**
+     * Registra una donación de suministro
+     */
+    public void registrarDonacionSuministro(String donante, String producto, int cantidad) {
+        fa.registrarDonacionSuministro(donante, producto, cantidad);
+    }
+   
+   
    
     /**
      *
