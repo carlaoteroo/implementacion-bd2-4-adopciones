@@ -367,10 +367,8 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
     
     private void boton_perfilActionPerformed(java.awt.event.ActionEvent evt) {
         // Aquí puedes abrir la ventana de perfil del adoptante
-        JOptionPane.showMessageDialog(this, 
-            "Perfil de " + fgui.getUsuarioActual().getNombre(),
-            "Perfil",
-            JOptionPane.INFORMATION_MESSAGE);
+        fgui.abrirPerfil(this, fgui.getUsuarioActual());
+
     }
     
     private void boton_salirActionPerformed(java.awt.event.ActionEvent evt) {

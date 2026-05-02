@@ -56,9 +56,25 @@ public class FachadaGui {
         return fa.CrearUsuario(nombre, primerApellido, segundoApellido, correo, fechaNac,
                                dni, telefono, direccion, contrasena, rol, ventana);
     }
-   
     
-   // ========== NUEVOS MÉTODOS PARA T3 (SOLICITAR ADOPCIÓN) ==========
+    // ========== MÉTODO PARA GESTIÓN DE PERFIL (T30) ==========
+
+    /**
+     * Abre la ventana de perfil para cualquier tipo de usuario
+     * @param parent Ventana padre
+     * @param usuario Usuario actual (puede ser Adoptante, Empleados, etc.)
+     */
+    public void abrirPerfil(javax.swing.JDialog parent, Usuario usuario) {
+        try {
+            Perfil ventanaPerfil = new Perfil((javax.swing.JDialog)null, true, fa);
+            ventanaPerfil.setVisible(true);
+        } catch (Exception e) {
+            muestraError("Error al abrir el perfil: " + e.getMessage(), parent);
+        }
+    }
+
+    
+   // ========== MÉTODOS PARA T3 (SOLICITAR ADOPCIÓN) ==========
    /**
     * Muestra la ventana principal del adoptante
     */
