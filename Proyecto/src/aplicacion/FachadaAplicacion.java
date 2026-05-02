@@ -50,6 +50,10 @@ public class FachadaAplicacion {
         return usuario;
     }
     
+    public FachadaGui getFGui(){
+        return this.fgui;
+    }
+    
     public void setMascota(Mascotas mas){
         this.mascota = mas;
     }

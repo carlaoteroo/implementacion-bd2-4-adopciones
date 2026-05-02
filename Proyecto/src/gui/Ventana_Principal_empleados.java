@@ -235,7 +235,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Solicitudes_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Solicitudes_MActionPerformed
         // TODO add your handling code here:
        Gestionar_Adopciones va;
-       va = new Gestionar_Adopciones(null, true, fa);
+       va = new Gestionar_Adopciones(null, true, fa.getFGui());
        va.setVisible(true);
     }//GEN-LAST:event_Solicitudes_MActionPerformed
 
