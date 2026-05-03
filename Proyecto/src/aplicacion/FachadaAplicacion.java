@@ -242,8 +242,6 @@ public class FachadaAplicacion {
     
     */
     // --- MÉTODOS DE COMUNICACIÓN ---
-    // Aquí irás añadiendo métodos que la GUI llamará. 
-    // Por ejemplo, para validar el login:
     
     // Métodos de mascotas
     public boolean insertarMascota(Mascotas m) {
