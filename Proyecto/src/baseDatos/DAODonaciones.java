@@ -41,6 +41,7 @@ public class DAODonaciones extends AbstractDAO {
         } catch (SQLException e) {
             System.out.println("Error al registrar donación económica: " + e.getMessage());
             FachadaAplicacion.muestraError("Error al registrar donación: " + e.getMessage(),null);
+
         }
     }
     
@@ -58,13 +59,10 @@ public class DAODonaciones extends AbstractDAO {
             stmt.setString(5, donacion.getProducto());
             
             stmt.executeUpdate();
-            
-            // Actualizar inventario (sumar al producto existente)
-            actualizarInventario(donacion.getProducto(), donacion.getCantidad());
-            
             System.out.println("Donación de suministro registrada. ID: " + nuevoId);
             
         } catch (SQLException e) {
+
             System.out.println("Error al registrar donación de suministro: " + e.getMessage());
             FachadaAplicacion.muestraError("Error al registrar donación: " + e.getMessage(),null);
         }
@@ -179,6 +177,7 @@ public class DAODonaciones extends AbstractDAO {
             }
         } catch (SQLException e) {
             System.out.println("Error al obtener inventario: " + e.getMessage());
+            FachadaAplicacion.muestraError("Error al obtener inventario: " + e.getMessage(),null);
         }
         return inventario;
     }
@@ -210,26 +209,4 @@ public class DAODonaciones extends AbstractDAO {
         return maxId + 1;
     }
     
-    public void registrarDonacionEconomica(String donante, double cantidad) {
-        String sql = "INSERT INTO DonacionesEconomicas (donante, cantidad, fecha) VALUES (?, ?, CURRENT_DATE)";
-        try (PreparedStatement stm = this.getConexion().prepareStatement(sql)) {
-            stm.setString(1, donante);
-            stm.setDouble(2, cantidad);
-            stm.executeUpdate();
-        } catch (SQLException e) { 
-            aplicacion.FachadaAplicacion.muestraError(e.getMessage(), null); 
-        }
-    }
-
-    public void registrarDonacionSuministros(String donante, int cantidad, String producto) {
-        String sql = "INSERT INTO DonacionesSuministros (donante, cantidad, producto, fecha) VALUES (?, ?, ?, CURRENT_DATE)";
-        try (PreparedStatement stm = this.getConexion().prepareStatement(sql)) {
-            stm.setString(1, donante);
-            stm.setInt(2, cantidad);
-            stm.setString(3, producto);
-            stm.executeUpdate();
-        } catch (SQLException e) { 
-            aplicacion.FachadaAplicacion.muestraError(e.getMessage(), null); 
-        }
-    }
 }

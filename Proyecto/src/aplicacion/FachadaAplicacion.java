@@ -8,6 +8,7 @@ package aplicacion;
 import gui.*;
 import baseDatos.*;
 import java.util.List;
+import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -170,16 +171,29 @@ public class FachadaAplicacion {
         return fbd.tieneSolicitudActiva(mascota);
     }
     
+    /**
+     * Obtiene todos los usuarios de la base de datos
+     */
+    public List<Usuarios> obtenerTodosLosUsuarios() {
+        if (usuario == null || usuario.getTipo() != TipoUsuario.Gerente) {
+            muestraError("Solo los gerentes pueden ver la lista de usuarios", null);
+            return new ArrayList<>();
+        }
+        return fbd.consultarUsuarios();
+    }
+    
+    /**
+     * Edita un usuario existente
+     */
+    public void editarUsuario(Usuarios usuarioActualizado) {
+        if (usuario == null || usuario.getTipo() != TipoUsuario.Gerente) {
+            muestraError("Solo los gerentes pueden editar usuarios", null);
+            return;
+        }
+        fbd.actualizarUsuario(usuarioActualizado);
+    }
+    
     /*11.Editar voluntario
-
-    4.Registrar adoptante
-    5.Editar mascota
-    6.Registrar voluntario
-    7.registrar doiaciones
-    8.VIsualizar mascotas
-    9.Asignación de voluntarios a turnos
-    10-Registrar empleado
-    11.Editar voluntario
 
     12.Editar adoptante
     13.Editar empleado
@@ -243,8 +257,6 @@ public class FachadaAplicacion {
     
     */
     // --- MÉTODOS DE COMUNICACIÓN ---
-    // Aquí irás añadiendo métodos que la GUI llamará. 
-    // Por ejemplo, para validar el login:
     
     // Métodos de mascotas
     public boolean insertarMascota(Mascotas m) {
@@ -267,8 +279,8 @@ public class FachadaAplicacion {
         return fbd.buscarMascotas(nombre, raza, tipo, id);
     }
 
-    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
-        return fbd.buscarMascotasDisponibles(nombre, raza, tipo);
+    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo, String fechaNac) {
+        return fbd.buscarMascotasDisponibles(nombre, raza, tipo, fechaNac);
     }
     
     public boolean CambiarContraseña(String Cont, String nueva, javax.swing.JDialog  Ventana) {
@@ -377,9 +389,6 @@ public class FachadaAplicacion {
         }
     }
     
-    public void asignarVoluntarioTurno(String Voluntario, String Actividad, String fecha, String hora, javax.swing.JDialog  Ventana) {
-        fbd.asignarVoluntarioTurno(Voluntario,Actividad,fecha,hora,Ventana);
-    }
     public void eliminarUsuario(String dni) {
         if (this.usuario == null) {
             muestraError("No hay sesión activa", null);
@@ -393,15 +402,28 @@ public class FachadaAplicacion {
         }
     }
 
-    public void editarTurno(Turnos org,String Voluntario, String Actividad, String fecha, String hora, javax.swing.JDialog  Ventana) {
-        fbd.editarTurno(org,Voluntario,Actividad,fecha,hora,Ventana);
-    }
-
     public void cancelarTurno(String Voluntario, String fecha, String hora, javax.swing.JDialog  Ventana){
         fbd.cancelarTurno(Voluntario,fecha,hora,Ventana);
     }
+    
+    public java.util.List<Mascotas> obtenerMascotas() {
+        return fbd.obtenerMascotas();
+    }
+    
+    public void asignarTurno(String dni, String fecha, String hora, String actividad) {
+        fbd.asignarTurno(dni, fecha, hora, actividad);
+    }
 
-    public List<Turnos> obtenerTurnos() {
-        return fbd.listarTurnos();
+    public java.util.List<String[]> obtenerTurnosVoluntario(String dni) {
+        return fbd.obtenerTurnosVoluntario(dni);
+
+    }
+
+    public List<String[]> obtenerTurnos() {
+        return fbd.obtenerTurnos();
+    }
+
+    public void editarTurno(String[] turno, String fecha, String hora, String actividad, javax.swing.JDialog  Ventana) {
+        fbd.editarTurno(turno,fecha,hora,actividad,Ventana);
     }
 }

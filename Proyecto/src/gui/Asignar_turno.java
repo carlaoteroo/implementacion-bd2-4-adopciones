@@ -5,6 +5,7 @@
 package gui;
 
 import aplicacion.FachadaAplicacion;
+import aplicacion.Mascotas;
 import aplicacion.Turnos;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
@@ -15,7 +16,7 @@ import javax.swing.table.DefaultTableModel;
  */
 public class Asignar_turno extends javax.swing.JDialog {
     private aplicacion.FachadaAplicacion fa;
-
+    private String[] turno;
 
     /**
      * Creates new customizer Añadir_turno
@@ -23,6 +24,7 @@ public class Asignar_turno extends javax.swing.JDialog {
     public Asignar_turno(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
         super(parent, modal);
         this.fa=fa;
+        this.turno = new String[3];
         initComponents();
         Editar.setVisible(false);
         Cancelar.setVisible(false);
@@ -209,7 +211,7 @@ public class Asignar_turno extends javax.swing.JDialog {
         if(! fa.esHoraValida(Hora.getText(), this)){
             return;
         }
-        fa.asignarVoluntarioTurno(Voluntario.getText(),Actividad.getText(),Fecha.getText(),Hora.getText(),this);
+        fa.asignarTurno(Voluntario.getText(),Actividad.getText(),Fecha.getText(),Hora.getText());
         reiniciar();
     }//GEN-LAST:event_AceptarActionPerformed
 
@@ -233,19 +235,25 @@ public class Asignar_turno extends javax.swing.JDialog {
         if(! fa.esHoraValida(Hora.getText(), this)){
             return;
         }
-        fa.editarTurno(Voluntario.getText(),Actividad.getText(),Fecha.getText(),Hora.getText(),this);
+        fa.editarTurno(turno,Actividad.getText(),Fecha.getText(),Hora.getText(),this);
         reiniciar();
     }//GEN-LAST:event_EditarActionPerformed
 
         private void cargarTurnoSeleccionado(int row) {
-                Voluntario.setText((String)Tabla.getValueAt(row, 0));
-                Actividad.setText((String)Tabla.getValueAt(row, 3));
-                Fecha.setText((String)Tabla.getValueAt(row, 1));
-                Hora.setText((String)Tabla.getValueAt(row, 2));
+            
+            turno[0] = (String)Tabla.getValueAt(row, 0);
+            turno[1] = (String)Tabla.getValueAt(row, 1);
+            turno[2] = (String)Tabla.getValueAt(row, 2);
+            
+            Voluntario.setText((String)Tabla.getValueAt(row, 0));
+            Actividad.setText((String)Tabla.getValueAt(row, 3));
+            Fecha.setText((String)Tabla.getValueAt(row, 1));
+            Hora.setText((String)Tabla.getValueAt(row, 2));
                 
-                Editar.setVisible(true);
-                Cancelar.setVisible(true);
-                Aceptar.setVisible(false);
+            Voluntario.setEditable(false);
+            Editar.setVisible(true);
+            Cancelar.setVisible(true);
+            Aceptar.setVisible(false);
         }
         
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -267,11 +275,23 @@ public class Asignar_turno extends javax.swing.JDialog {
     // End of variables declaration//GEN-END:variables
 
     private void ActualizarTabla() {
-        List<Turnos> turnos = fa.obtenerTurnos();
+        List<String[]> turnos = fa.obtenerTurnos();
+        DefaultTableModel model = (DefaultTableModel) Tabla.getModel();
+        model.setRowCount(0);
+        
+        for (String[] t: turnos) {
+            model.addRow(new Object[]{
+                t[0],
+                t[1],
+                t[2],
+                t[3]
+            });
+        }
         
     }
 
     private void reiniciar() {
+        Voluntario.setEditable(true);
         Editar.setVisible(false);
         Cancelar.setVisible(false);
         Aceptar.setVisible(true);

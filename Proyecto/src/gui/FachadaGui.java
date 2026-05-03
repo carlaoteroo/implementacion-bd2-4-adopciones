@@ -6,6 +6,7 @@ package gui;
 
 import aplicacion.*;
 import java.util.List;
+import java.util.ArrayList;
 
 /**
  *
@@ -98,8 +99,8 @@ public class FachadaGui {
    /**
     * Busca mascotas disponibles para adopción
     */
-   public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
-        return fa.buscarMascotasDisponibles(nombre, raza, tipo);
+   public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo, String fechaNac) {
+        return fa.buscarMascotasDisponibles(nombre, raza, tipo, fechaNac);
    }
    
    /**
@@ -213,4 +214,27 @@ public class FachadaGui {
     public boolean eliminarMascota(int id) {
         return fa.eliminarMascota(id);
     }
+    
+        /**
+     * Obtiene todos los usuarios de la base de datos
+     */
+    public List<Usuarios> obtenerTodosLosUsuarios() {
+        if (fa.getUsuario() == null || fa.getUsuario().getTipo() != TipoUsuario.Gerente) {
+            muestraError("Solo los gerentes pueden ver la lista de usuarios", null);
+            return new ArrayList<>();
+        }
+        return fa.obtenerTodosLosUsuarios();
+    }
+    
+    /**
+     * Edita un usuario existente
+     */
+    public void editarUsuario(Usuarios usuarioActualizado) {
+        if (fa.getUsuario() == null || fa.getUsuario().getTipo() != TipoUsuario.Gerente) {
+            muestraError("Solo los gerentes pueden editar usuarios", null);
+            return;
+        }
+        fa.editarUsuario(usuarioActualizado);
+    }
+    
 }

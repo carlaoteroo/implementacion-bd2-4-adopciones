@@ -32,6 +32,7 @@ public class FachadaBaseDatos {
     private DAOVacunas daovacunas;
     private DAODonaciones daoDonaciones;
     private DAOVoluntarios daoVoluntarios;
+    private DAOTurnos daoTurnos;
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
@@ -73,6 +74,7 @@ public class FachadaBaseDatos {
             this.daovacunas = new DAOVacunas(conexion, fa);
             this.daoDonaciones = new DAODonaciones(conexion, fa);
             this.daoVoluntarios = new DAOVoluntarios(conexion, fa);
+            this.daoTurnos = new DAOTurnos(conexion, fa);
 
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
@@ -187,31 +189,50 @@ public class FachadaBaseDatos {
         return daoMascotas.buscarMascotas(nombre, raza, tipo, id);
     }
 
-    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
-        return daoMascotas.buscarMascotasDisponibles(nombre, raza, tipo);
+    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo, String FechaNac) {
+        return daoMascotas.buscarMascotasDisponibles(nombre, raza, tipo, FechaNac);
     }
     
     public aplicacion.Usuarios autenticarUsuario(String dni, String clave, aplicacion.TipoUsuario rol) {
         return daoEmpleados.autenticarUsuario(dni, clave, rol);
     }
     
-    public void asignarVoluntarioTurno(String Voluntario, String Actividad, String fecha, String hora, JDialog Ventana) {
-        daoVoluntarios.asignarTurno(Voluntario, fecha, hora, Actividad, Ventana);
-    }
     
     public void eliminarUsuario(String dni) {
         daoUsuarios.eliminarUsuario(dni);
     }
 
-    public List<Turnos> listarTurnos() {
-        return daoVoluntarios.listarTurnos();
-    }
-
     public void cancelarTurno(String Voluntario, String fecha, String hora, JDialog Ventana) {
-        daoVoluntarios.eliminarTurno(Voluntario, fecha, hora, Ventana);
+        daoTurnos.eliminarTurno(Voluntario, fecha, hora, Ventana);
+    }
+    
+    //Métodos para editar un ususario
+    /**
+     * Actualiza los datos de un usuario
+     * @param u
+     */
+    public void actualizarUsuario(Usuarios u) {
+        daoUsuarios.actualizarDatosUsuario(u);
+    }
+        
+    public java.util.List<Mascotas> obtenerMascotas() {
+        return daoMascotas.obtenerMascotas();
     }
 
-    public void editarTurno(Turnos org,String Voluntario, String Actividad, String fecha, String hora, JDialog Ventana) {
-        daoVoluntarios.editarTurno(org, Voluntario, fecha, hora, Actividad, Ventana);
+    public void asignarTurno(String dni, String fecha, String hora, String actividad) {
+        daoVoluntarios.asignarTurno(dni, fecha, hora, actividad);
     }
+
+    public java.util.List<String[]> obtenerTurnosVoluntario(String dni) {
+        return daoVoluntarios.obtenerTurnosVoluntario(dni);
+    }
+
+    public List<String[]> obtenerTurnos() {
+        return daoTurnos.obtenerTurnos();
+    }
+
+    public void editarTurno(String[] turno, String fecha, String hora, String actividad, javax.swing.JDialog  Ventana) {
+        daoTurnos.editarTurno(turno,fecha,hora,actividad,Ventana);
+    }
+    
 }

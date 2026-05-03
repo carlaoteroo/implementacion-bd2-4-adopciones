@@ -18,7 +18,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
     private Mascotas mascotaSeleccionada;
 
     /**
-     * Creates new customizer Principal_adoptantes
+     * Creates new Ventana_Principal_adoptantes
      */
     public Ventana_Principal_adoptantes(javax.swing.JDialog parent, boolean modal, FachadaGui fgui) {
         super(parent, modal);
@@ -62,10 +62,10 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
     }
     
     /**
-     * Carga las mascotas disponibles (sin solicitud activa)
+     * Carga las mascotas disponibles
      */
     private void cargarMascotasDisponibles() {
-        cargarMascotas(fgui.buscarMascotasDisponibles(null, null, null));
+        cargarMascotas(fgui.buscarMascotasDisponibles(null, null, null, null));
     }
     
     /**
@@ -74,15 +74,15 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
     private void buscarMascotas() {
         String nombre = texto_nombre.getText().trim();
         String raza = texto_raza.getText().trim();
-        String tipo = texto_tipo.getText().trim();  // ¡OJO! No existe texto_tipo en la GUI actual
-        
-        // Como la GUI no tiene campo de tipo, lo dejamos vacío
-        // Si quieres añadir un campo de tipo, tendrías que añadirlo en el editor visual
+        String tipo = texto_tipo.getText().trim();
+        String fechaNac = testo_fecha.getText().trim(); 
         
         nombre = nombre.isEmpty() ? null : nombre;
         raza = raza.isEmpty() ? null : raza;
+        tipo = tipo.isEmpty() ? null : tipo;
+        fechaNac = fechaNac.isEmpty() ? null : fechaNac;
         
-        List<Mascotas> mascotas = fgui.buscarMascotasDisponibles(nombre, raza, tipo);
+        List<Mascotas> mascotas = fgui.buscarMascotasDisponibles(nombre, raza, tipo, fechaNac);
         cargarMascotas(mascotas);
         
         if (mascotas.isEmpty()) {
@@ -119,9 +119,10 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
         String nombre = (String) tabla.getValueAt(row, 0);
         String raza = (String) tabla.getValueAt(row, 1);
         String tipo = (String) tabla.getValueAt(row, 2);
+        String fecha = (String) tabla.getValueAt(row, 3);
         
         // Buscar la mascota completa por nombre, raza y tipo
-        List<Mascotas> mascotas = fgui.buscarMascotasDisponibles(nombre, raza, tipo);
+        List<Mascotas> mascotas = fgui.buscarMascotasDisponibles(nombre, raza, tipo, fecha);
         
         for (Mascotas m : mascotas) {
             if (m.getNombre().equals(nombre) && 
@@ -166,10 +167,10 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
         
         int confirm = JOptionPane.showConfirmDialog(this,
             "¿Está seguro de solicitar la adopción de?\n\n" +
-            "🐾 Nombre: " + mascotaSeleccionada.getNombre() + "\n" +
-            "🐕 Tipo: " + mascotaSeleccionada.getTipo() + "\n" +
+            "Nombre: " + mascotaSeleccionada.getNombre() + "\n" +
+            "Tipo: " + mascotaSeleccionada.getTipo() + "\n" +
             (mascotaSeleccionada.getRaza() != null && !mascotaSeleccionada.getRaza().isEmpty() ? 
-             "📋 Raza: " + mascotaSeleccionada.getRaza() + "\n" : "") +
+             "Raza: " + mascotaSeleccionada.getRaza() + "\n" : "") +
             "\nSu solicitud quedará pendiente de aprobación por un empleado.",
             "Confirmar Solicitud",
             JOptionPane.YES_NO_OPTION,
@@ -179,7 +180,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
             try {
                 fgui.solicitarAdopcion((Adoptantes) usuarioActual, mascotaSeleccionada);
                 JOptionPane.showMessageDialog(this,
-                    "✓ Solicitud de adopción registrada correctamente\n\n" +
+                    "Solicitud de adopción registrada correctamente\n\n" +
                     "La mascota " + mascotaSeleccionada.getNombre() + " está en proceso de adopción.\n" +
                     "Un empleado revisará su solicitud.",
                     "Solicitud Enviada",
@@ -206,7 +207,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
     private void limpiarBusqueda() {
         texto_nombre.setText("");
         texto_raza.setText("");
-        // texto_tipo.setText("");  // Si añades campo de tipo
+        texto_tipo.setText("");
         cargarMascotasDisponibles();
         mascotaSeleccionada = null;
     }

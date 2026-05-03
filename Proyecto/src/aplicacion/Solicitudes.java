@@ -9,7 +9,6 @@ package aplicacion;
  * @author alumnogreibd
  */
 public class Solicitudes {
-    //Equivale a SolicitarAdopcion -> se simplificó el nombre para facilitar el código
     private String fecha;
     private int ID;
     private Boolean aceptada;

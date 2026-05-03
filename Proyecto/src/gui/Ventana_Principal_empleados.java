@@ -249,7 +249,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
     private void Administrar_MActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Administrar_MActionPerformed
         // TODO add your handling code here:
         Administrar_perfiles va;
-       va = new Administrar_perfiles(this, true, fgui.getFachadaAplicacion());
+       va = new Administrar_perfiles(this, true, fgui);
        va.setVisible(true);
     }//GEN-LAST:event_Administrar_MActionPerformed
 
