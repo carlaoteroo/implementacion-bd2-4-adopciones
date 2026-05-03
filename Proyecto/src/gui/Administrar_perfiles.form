@@ -48,32 +48,52 @@
                                   <Component id="jLabel2" alignment="0" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="texto_apellido2" min="-2" pref="100" max="-2" attributes="0"/>
-                                  <Component id="texto_nombre" min="-2" pref="100" max="-2" attributes="0"/>
-                                  <Component id="texto_dni" min="-2" pref="100" max="-2" attributes="0"/>
-                                  <Component id="texto_constrasena" min="-2" pref="100" max="-2" attributes="0"/>
-                                  <Component id="texto_direccion" alignment="0" min="-2" pref="100" max="-2" attributes="0"/>
-                                  <Component id="texto_apellido1" min="-2" pref="100" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="texto_dni" pref="147" max="32767" attributes="0"/>
+                                  <Component id="texto_constrasena" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="texto_nombre" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="texto_apellido1" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="texto_apellido2" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="texto_direccion" alignment="0" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                       </Group>
-                      <EmptySpace min="-2" pref="139" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="etiqueta_correo" min="-2" max="-2" attributes="0"/>
-                          <Component id="etiqueta_telefono" min="-2" max="-2" attributes="0"/>
-                          <Component id="etiqueta_fecha" min="-2" max="-2" attributes="0"/>
-                          <Component id="etiqueta_tipo" alignment="0" min="-2" max="-2" attributes="0"/>
-                          <Component id="etiqueta_sueldo" alignment="0" min="-2" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="texto_telefono" min="-2" pref="100" max="-2" attributes="0"/>
-                          <Component id="boton_buscar" min="-2" pref="100" max="-2" attributes="0"/>
-                          <Component id="texto_sueldo" min="-2" pref="100" max="-2" attributes="0"/>
-                          <Component id="texto_correo" min="-2" pref="100" max="-2" attributes="0"/>
-                          <Component id="caja_tipo" min="-2" pref="100" max="-2" attributes="0"/>
-                          <Component id="texto_fecha" min="-2" pref="100" max="-2" attributes="0"/>
+                          <Group type="102" alignment="0" attributes="0">
+                              <EmptySpace min="-2" pref="187" max="-2" attributes="0"/>
+                              <Component id="texto_telefono" min="-2" pref="156" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Group type="102" attributes="0">
+                                      <EmptySpace min="-2" pref="92" max="-2" attributes="0"/>
+                                      <Group type="103" groupAlignment="0" attributes="0">
+                                          <Component id="etiqueta_correo" alignment="0" min="-2" max="-2" attributes="0"/>
+                                          <Component id="etiqueta_tipo" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      </Group>
+                                      <EmptySpace min="-2" pref="48" max="-2" attributes="0"/>
+                                  </Group>
+                                  <Group type="102" alignment="1" attributes="0">
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Group type="103" groupAlignment="1" attributes="0">
+                                          <Component id="etiqueta_telefono" min="-2" max="-2" attributes="0"/>
+                                          <Component id="etiqueta_fecha" min="-2" max="-2" attributes="0"/>
+                                          <Component id="etiqueta_sueldo" alignment="1" min="-2" max="-2" attributes="0"/>
+                                      </Group>
+                                      <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
+                                  </Group>
+                              </Group>
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="caja_tipo" min="-2" pref="156" max="-2" attributes="0"/>
+                                  <Component id="texto_correo" min="-2" pref="156" max="-2" attributes="0"/>
+                                  <Component id="texto_fecha" alignment="0" min="-2" pref="156" max="-2" attributes="0"/>
+                                  <Component id="texto_sueldo" alignment="1" min="-2" pref="156" max="-2" attributes="0"/>
+                              </Group>
+                          </Group>
+                          <Group type="102" alignment="1" attributes="0">
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="boton_buscar" min="-2" pref="100" max="-2" attributes="0"/>
+                          </Group>
                       </Group>
                   </Group>
               </Group>
@@ -109,35 +129,46 @@
                   <Group type="103" alignment="0" groupAlignment="3" attributes="0">
                       <Component id="etiqueta_fecha" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="texto_fecha" alignment="3" min="-2" max="-2" attributes="0"/>
-                  </Group>
-                  <Group type="103" alignment="0" groupAlignment="3" attributes="0">
-                      <Component id="etiqueta_nombre" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="texto_nombre" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
+                  <Component id="etiqueta_nombre" alignment="0" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="texto_telefono" min="-2" max="-2" attributes="0"/>
-                  <Component id="etiqueta_telefono" min="-2" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="3" attributes="0">
+                      <Component id="texto_telefono" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="etiqueta_telefono" alignment="3" min="-2" max="-2" attributes="0"/>
+                  </Group>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="jLabel1" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="texto_apellido1" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="etiqueta_sueldo" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="texto_sueldo" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="jLabel2" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="texto_apellido2" alignment="3" min="-2" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" attributes="0">
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="jLabel2" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="texto_apellido2" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="texto_direccion" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="etiqueta_direccion" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="0" pref="19" max="32767" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="1" attributes="0">
+                      <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="texto_sueldo" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="etiqueta_sueldo" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="32767" attributes="0"/>
+                      <Component id="boton_buscar" min="-2" max="-2" attributes="0"/>
+                  </Group>
               </Group>
               <EmptySpace type="separate" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="boton_buscar" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="texto_direccion" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="etiqueta_direccion" alignment="3" min="-2" max="-2" attributes="0"/>
-              </Group>
-              <EmptySpace pref="37" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="boton_borrar" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="boton_crear" alignment="3" min="-2" max="-2" attributes="0"/>
