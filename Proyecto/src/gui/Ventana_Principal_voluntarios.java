@@ -20,6 +20,7 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
         super(parent, modal);
         this.fgui = fgui;
         initComponents();
+        setTitle("Voluntarios");
     }
     
    

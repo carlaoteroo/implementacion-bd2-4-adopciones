@@ -77,7 +77,7 @@ public class Ventana_Principal_empleados extends javax.swing.JDialog  {
         Buscar.setText("Buscar");
         Buscar.addActionListener(this::BuscarActionPerformed);
 
-        Fecha_B.setText("dd/mm/aaaa");
+        Fecha_B.setText("aaaa-mm-dd");
 
         Tabla.setModel(new ModeloTablaPrincipalEmpleados());
         Tabla.addMouseListener(new java.awt.event.MouseAdapter() {

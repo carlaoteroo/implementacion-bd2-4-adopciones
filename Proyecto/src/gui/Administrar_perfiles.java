@@ -286,7 +286,7 @@ public class Administrar_perfiles extends javax.swing.JDialog {
             return;
         }
         
-        // TODO: Implementar edición de usuario
+        fgui.editarUsuario(usuarioSeleccionado);
         FachadaAplicacion.muestraError("Funcionalidad en desarrollo", this);
     }
     
@@ -437,16 +437,22 @@ public class Administrar_perfiles extends javax.swing.JDialog {
         etiqueta_telefono.setText("Teléfono:");
 
         boton_crear.setText("Crear");
+        boton_crear.addActionListener(this::boton_crearActionPerformed);
 
         boton_limpiar.setText("Limpiar");
+        boton_limpiar.addActionListener(this::boton_limpiarActionPerformed);
 
         boton_borrar.setText("Borrar");
+        boton_borrar.addActionListener(this::boton_borrarActionPerformed);
 
         boton_editar.setText("Editar");
+        boton_editar.addActionListener(this::boton_editarActionPerformed);
 
         boton_salir.setText("Salir");
+        boton_salir.addActionListener(this::boton_salirActionPerformed);
 
         boton_buscar.setText("Buscar");
+        boton_buscar.addActionListener(this::boton_buscarActionPerformed);
 
         caja_tipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Empleado", "Voluntario", "Adoptante", "Gerente" }));
 
@@ -605,10 +611,6 @@ public class Administrar_perfiles extends javax.swing.JDialog {
     
     private void boton_buscarActionPerformed(java.awt.event.ActionEvent evt) {
         cargarUsuarios();
-    }
-    
-    private void jTextField9ActionPerformed(java.awt.event.ActionEvent evt) {
-        actualizarVisibilidadCampos();
     }
     
 

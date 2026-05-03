@@ -137,6 +137,7 @@ public class Nueva_donacion extends javax.swing.JDialog  {
         desplegable_tipo.addActionListener(this::desplegable_tipoActionPerformed);
 
         boton_aceptar.setText("Aceptar");
+        boton_aceptar.addActionListener(this::boton_aceptarActionPerformed);
 
         boton_cancelar.setText("Cancelar");
         boton_cancelar.addActionListener(this::boton_cancelarActionPerformed);
@@ -207,7 +208,7 @@ public class Nueva_donacion extends javax.swing.JDialog  {
             fgui.registrarDonacionEconomica(donante, cantidad);
             
             JOptionPane.showMessageDialog(this, 
-                "✓ Donación económica registrada correctamente\n\n" +
+                "Donación económica registrada correctamente\n\n" +
                 "Donante: " + donante + "\n" +
                 "Cantidad: " + String.format("%.2f", cantidad) + " €",
                 "Donación Registrada",
@@ -218,7 +219,7 @@ public class Nueva_donacion extends javax.swing.JDialog  {
             fgui.registrarDonacionSuministro(donante, producto, (int) cantidad);
             
             JOptionPane.showMessageDialog(this, 
-                "✓ Donación de suministro registrada correctamente\n\n" +
+                "Donación de suministro registrada correctamente\n\n" +
                 "Donante: " + donante + "\n" +
                 "Producto: " + producto + "\n" +
                 "Cantidad: " + (int) cantidad + " unidades",
