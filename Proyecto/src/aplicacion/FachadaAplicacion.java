@@ -8,6 +8,7 @@ package aplicacion;
 import gui.*;
 import baseDatos.*;
 import java.util.List;
+import java.util.ArrayList;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.ResolverStyle;
@@ -169,16 +170,29 @@ public class FachadaAplicacion {
         return fbd.tieneSolicitudActiva(mascota);
     }
     
+    /**
+     * Obtiene todos los usuarios de la base de datos
+     */
+    public List<Usuarios> obtenerTodosLosUsuarios() {
+        if (usuario == null || usuario.getTipo() != TipoUsuario.Gerente) {
+            muestraError("Solo los gerentes pueden ver la lista de usuarios", null);
+            return new ArrayList<>();
+        }
+        return fbd.consultarUsuarios();
+    }
+    
+    /**
+     * Edita un usuario existente
+     */
+    public void editarUsuario(Usuarios usuarioActualizado) {
+        if (usuario == null || usuario.getTipo() != TipoUsuario.Gerente) {
+            muestraError("Solo los gerentes pueden editar usuarios", null);
+            return;
+        }
+        fbd.actualizarUsuario(usuarioActualizado);
+    }
+    
     /*11.Editar voluntario
-
-    4.Registrar adoptante
-    5.Editar mascota
-    6.Registrar voluntario
-    7.registrar doiaciones
-    8.VIsualizar mascotas
-    9.Asignación de voluntarios a turnos
-    10-Registrar empleado
-    11.Editar voluntario
 
     12.Editar adoptante
     13.Editar empleado

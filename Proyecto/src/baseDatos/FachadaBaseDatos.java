@@ -202,4 +202,13 @@ public class FachadaBaseDatos {
     public void eliminarUsuario(String dni) {
         daoUsuarios.eliminarUsuario(dni);
     }
+    
+    //Métodos para editar un ususario
+    /**
+     * Actualiza los datos de un usuario
+     */
+    public void actualizarUsuario(Usuarios u) {
+        daoUsuarios.actualizarDatosUsuario(u);
+    }
+    
 }
