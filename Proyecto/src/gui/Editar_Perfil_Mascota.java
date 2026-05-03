@@ -4,6 +4,7 @@
  */
 package gui;
 
+import aplicacion.FachadaAplicacion;
 import aplicacion.Mascotas;
 
 /**
@@ -24,6 +25,12 @@ public class Editar_Perfil_Mascota extends javax.swing.JDialog {
         this.mascota = mascota;
         initComponents();
         setTitle("Editar perfil mascota");
+        Nombre.setText(mascota.getNombre());
+        Tipo.setText(mascota.getTipo());
+        Raza.setText(mascota.getRaza());
+        Fecha.setText(mascota.getFechaNac());
+        Cuidados.setText(mascota.getCuidado());
+        Historial.setText(mascota.getHistorialMedico());
     }
     
 
@@ -38,19 +45,17 @@ public class Editar_Perfil_Mascota extends javax.swing.JDialog {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        txtNombre = new javax.swing.JTextField();
-        cmbTipo = new javax.swing.JComboBox<>();
-        txtRaza = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
-        fmtFecha = new javax.swing.JFormattedTextField();
         jLabel5 = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        txtCuidado = new javax.swing.JTextArea();
         jLabel6 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        txtHistorial = new javax.swing.JTextArea();
-        btmSalir = new javax.swing.JButton();
-        btmAceptar = new javax.swing.JButton();
+        Nombre = new javax.swing.JTextField();
+        Tipo = new javax.swing.JTextField();
+        Raza = new javax.swing.JTextField();
+        Fecha = new javax.swing.JTextField();
+        Cuidados = new javax.swing.JTextField();
+        Historial = new javax.swing.JTextField();
+        Salir = new javax.swing.JButton();
+        Aceptar = new javax.swing.JButton();
 
         jLabel1.setText("Nombre:");
 
@@ -58,145 +63,140 @@ public class Editar_Perfil_Mascota extends javax.swing.JDialog {
 
         jLabel3.setText("Tipo:");
 
-        jLabel4.setText("Fecha de nacimiento:");
+        jLabel4.setText("Fecha Nac:");
 
-        fmtFecha.setText("dd/mm/aaaa");
-        fmtFecha.addActionListener(this::fmtFechaActionPerformed);
+        jLabel5.setText("Cuidados:");
 
-        jLabel5.setText("Cuidado:");
+        jLabel6.setText("Historial:");
 
-        txtCuidado.setColumns(20);
-        txtCuidado.setRows(5);
-        jScrollPane1.setViewportView(txtCuidado);
+        Fecha.setText("dd/mm/aaaa");
 
-        jLabel6.setText("Historial médico:");
+        Salir.setText("Salir");
+        Salir.addActionListener(this::SalirActionPerformed);
 
-        txtHistorial.setColumns(20);
-        txtHistorial.setRows(5);
-        jScrollPane2.setViewportView(txtHistorial);
-
-        btmSalir.setText("Salir");
-        btmSalir.addActionListener(this::btmSalirActionPerformed);
-
-        btmAceptar.setText("Aceptar");
-        btmAceptar.addActionListener(this::btmAceptarActionPerformed);
+        Aceptar.setText("Aceptar");
+        Aceptar.addActionListener(this::AceptarActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(42, 42, 42)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGap(45, 45, 45)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(txtRaza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel3)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(70, 70, 70)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addGap(27, 27, 27)
-                        .addComponent(fmtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel5)
+                        .addComponent(Aceptar)
                         .addGap(18, 18, 18)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel6)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(64, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btmAceptar)
-                .addGap(30, 30, 30)
-                .addComponent(btmSalir)
-                .addGap(25, 25, 25))
+                        .addComponent(Salir))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(jLabel6)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(Historial))
+                        .addGroup(layout.createSequentialGroup()
+                            .addComponent(jLabel5)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(Cuidados))
+                        .addGroup(layout.createSequentialGroup()
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabel2)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(Raza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabel1)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(Nombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGap(26, 26, 26)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabel4)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(Fecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabel3)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(Tipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(52, 52, 52)
+                .addGap(36, 36, 36)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
-                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4)
-                    .addComponent(fmtFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(30, 30, 30)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel3)
-                        .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabel5))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(35, 35, 35)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                        .addComponent(jLabel2)
-                        .addComponent(txtRaza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(jLabel6))
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 43, Short.MAX_VALUE)
+                    .addComponent(jLabel3)
+                    .addComponent(Nombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Tipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(38, 38, 38)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btmSalir)
-                    .addComponent(btmAceptar))
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel4)
+                    .addComponent(Raza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Fecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(33, 33, 33)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(Cuidados, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(29, 29, 29)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(Historial, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Salir)
+                    .addComponent(Aceptar))
                 .addGap(23, 23, 23))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void fmtFechaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fmtFechaActionPerformed
+    private void AceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AceptarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_fmtFechaActionPerformed
-
-    private void btmSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmSalirActionPerformed
-        this.dispose();
-    }//GEN-LAST:event_btmSalirActionPerformed
-
-    private void btmAceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btmAceptarActionPerformed
-        String nombre = txtNombre.getText().trim();
+        String nombre = Nombre.getText().trim();
         if (nombre.isEmpty()) {
-            aplicacion.FachadaAplicacion.muestraError("El nombre no puede estar vacío", this);
+            FachadaAplicacion.muestraError("El nombre no puede estar vacío", this);
             return;
         }
-        mascota.setNombre(nombre);
-        mascota.setTipo(cmbTipo.getSelectedItem().toString());
-        mascota.setRaza(txtRaza.getText().trim());
-        mascota.setfechaNac(fmtFecha.getText().trim());
-        mascota.setCuidado(txtCuidado.getText().trim());
-        mascota.setHistorialMedico(txtHistorial.getText().trim());
-
-        if (fa.actualizarMascota(mascota)) {
-            aplicacion.FachadaAplicacion.muestraError("Mascota actualizada correctamente", this);
-            this.dispose();
+        if(fa.esFechaValida(Fecha.getText().trim(),this)){
+            Mascotas m = new Mascotas(mascota.getID(),Nombre.getText().trim(),Cuidados.getText().trim(),Fecha.getText().trim(),Tipo.getText().trim(),Raza.getText().trim(),Historial.getText().trim());
+            if (fa.actualizarMascota(m)) {
+                this.dispose();
+            }
+            else{
+                FachadaAplicacion.muestraError("Mascota no actualizada", this);
+                Nombre.setText(mascota.getNombre());
+                Tipo.setText(mascota.getTipo());
+                Raza.setText(mascota.getRaza());
+                Fecha.setText(mascota.getFechaNac());
+                Cuidados.setText(mascota.getCuidado());
+                Historial.setText(mascota.getHistorialMedico());
+            }
         }
-    }//GEN-LAST:event_btmAceptarActionPerformed
+        else{
+            Fecha.setText(mascota.getFechaNac());
+        }
+    }//GEN-LAST:event_AceptarActionPerformed
+
+    private void SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalirActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_SalirActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btmAceptar;
-    private javax.swing.JButton btmSalir;
-    private javax.swing.JComboBox<String> cmbTipo;
-    private javax.swing.JFormattedTextField fmtFecha;
+    private javax.swing.JButton Aceptar;
+    private javax.swing.JTextField Cuidados;
+    private javax.swing.JTextField Fecha;
+    private javax.swing.JTextField Historial;
+    private javax.swing.JTextField Nombre;
+    private javax.swing.JTextField Raza;
+    private javax.swing.JButton Salir;
+    private javax.swing.JTextField Tipo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTextArea txtCuidado;
-    private javax.swing.JTextArea txtHistorial;
-    private javax.swing.JTextField txtNombre;
-    private javax.swing.JTextField txtRaza;
     // End of variables declaration//GEN-END:variables
 }
