@@ -53,7 +53,6 @@ public class DAOUsuarios extends AbstractDAO {
 
     public boolean CambiarContraseña(String contActual, String nueva, Usuarios us, JDialog Ventana) {
         Connection con = this.getConexion();
-        // Verificamos que la contraseña actual coincida en la BD
         String sqlVerificar = "SELECT contrasena FROM usuarios WHERE DNI = ?";
         String sqlActualizar = "UPDATE usuarios SET contrasena = ? WHERE DNI = ?";
 
@@ -63,16 +62,15 @@ public class DAOUsuarios extends AbstractDAO {
 
             if (rs.next()) {
                 String passBD = rs.getString("contrasena");
-            
+        
                 if (passBD.equals(contActual)) {
-                    // Si coincide, actualizamos
                     try (PreparedStatement stmtActualizar = con.prepareStatement(sqlActualizar)) {
                         stmtActualizar.setString(1, nueva);
+                        stmtActualizar.setString(2, us.getDni());
                         stmtActualizar.executeUpdate();
-                        return true; // Éxito
+                        return true; 
                     }
                 } else {
-                    // Si no coincide, avisamos a la fachada
                     this.getFachadaAplicacion().muestraError("La contraseña actual es incorrecta", Ventana);
                     return false;
                 }
