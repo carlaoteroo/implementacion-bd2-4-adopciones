@@ -43,7 +43,7 @@ public class DAOEmpleados extends AbstractDAO {
     
     public aplicacion.Usuarios autenticarUsuario(String dni, String clave, aplicacion.TipoUsuario rol) {
         Connection con = this.getConexion();
-        String sql = "";
+        String sql;
 
         switch(rol) {
             case Empleado:

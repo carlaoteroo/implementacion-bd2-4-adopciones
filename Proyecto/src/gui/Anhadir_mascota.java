@@ -62,7 +62,7 @@ public class Anhadir_mascota extends javax.swing.JDialog  {
 
         jLabel6.setText("Historial Medico:");
 
-        Fecha.setText("dd/mm/aaaa");
+        Fecha.setText("aaaa-mm-dd");
 
         Salir.setText("Salir");
         Salir.addActionListener(this::SalirActionPerformed);
@@ -105,7 +105,7 @@ public class Anhadir_mascota extends javax.swing.JDialog  {
                                 .addComponent(jLabel4)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(Raza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(47, Short.MAX_VALUE))
+                .addContainerGap(45, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(Guardar)

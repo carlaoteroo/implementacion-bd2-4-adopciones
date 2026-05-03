@@ -6,7 +6,6 @@ package baseDatos;
 
 import aplicacion.FachadaAplicacion;
 import aplicacion.Mascotas;
-import aplicacion.Usuarios;
 import aplicacion.Vacunas;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -56,7 +55,7 @@ public class DAOVacunas extends AbstractDAO {
             System.out.println(e.getMessage());
             FachadaAplicacion.muestraError(e.getMessage(),Ventana);
         }finally{
-            try {stmUsuario.close();} catch (SQLException e){System.out.println("Imposible cerrar cursores");}
+            try {if(stmUsuario != null) stmUsuario.close();} catch (SQLException e){System.out.println("Imposible cerrar cursores");}
         }
         PreparedStatement stmInsert = null;
         String insertSQL = "INSERT INTO Vacunas (nombre, composicion, dosisNecesarias, dosisAlmacenadas) VALUES (?, ?, ?, ?)";
@@ -119,7 +118,7 @@ public class DAOVacunas extends AbstractDAO {
             System.out.println(e.getMessage());
             FachadaAplicacion.muestraError(e.getMessage(),Ventana);
         }finally{
-            try {stmUsuario.close();} catch (SQLException e){System.out.println("Imposible cerrar cursores");}
+            try {if(stmUsuario != null) stmUsuario.close();} catch (SQLException e){System.out.println("Imposible cerrar cursores");}
         }
         PreparedStatement stmUpdate = null;
         String updateSQL = "UPDATE Vacunas SET composicion = ?, dosisNecesarias = ?, dosisAlmacenadas = ? WHERE nombre = ?";
@@ -171,7 +170,7 @@ public class DAOVacunas extends AbstractDAO {
             System.out.println(e.getMessage());
             FachadaAplicacion.muestraError(e.getMessage(),Ventana);
         }finally{
-            try {stmUsuario.close();} catch (SQLException e){System.out.println("Imposible cerrar cursores");}
+            try {if(stmUsuario != null) stmUsuario.close();} catch (SQLException e){System.out.println("Imposible cerrar cursores");}
         }
         String deleteSQL = "DELETE FROM Vacunas WHERE nombre = ?";
         PreparedStatement stmDelete = null;
@@ -252,7 +251,7 @@ public class DAOVacunas extends AbstractDAO {
             System.out.println(e.getMessage());
             FachadaAplicacion.muestraError(e.getMessage(),Ventana);
         }finally{
-            try {stmUsuario.close();} catch (SQLException e){System.out.println("Imposible cerrar cursores");}
+            try {if(stmUsuario != null) stmUsuario.close();} catch (SQLException e){System.out.println("Imposible cerrar cursores");}
         }
         String consulta2 = "SELECT ID FROM Mascotas WHERE ID = ?";
         PreparedStatement stmConsulta = null;

@@ -23,6 +23,7 @@ public class DAOSolicitudes extends AbstractDAO {
     
     /**
      * Obtiene todas las solicitudes de adopción pendientes (aceptada IS NULL)
+     * @return 
      */
     public List<Solicitudes> getSolicitudesPendientes() {
         List<Solicitudes> lista = new ArrayList<>();
@@ -45,13 +46,15 @@ public class DAOSolicitudes extends AbstractDAO {
             }
         } catch (SQLException e) {
             System.out.println("Error al obtener solicitudes pendientes: " + e.getMessage());
-            getFachadaAplicacion().muestraError("Error al obtener solicitudes: " + e.getMessage(), null);
+            FachadaAplicacion.muestraError("Error al obtener solicitudes: " + e.getMessage(), null);
         }
         return lista;
     }
     
     /**
      * Obtiene una solicitud por su ID con todos los datos cargados
+     * @param id
+     * @return 
      */
     public Solicitudes getSolicitudPorId(int id) {
         Connection con = this.getConexion();
@@ -89,13 +92,16 @@ public class DAOSolicitudes extends AbstractDAO {
             }
         } catch (SQLException e) {
             System.out.println("Error al obtener solicitud por ID: " + e.getMessage());
-            getFachadaAplicacion().muestraError("Error al obtener solicitud: " + e.getMessage(), null);
+            FachadaAplicacion.muestraError("Error al obtener solicitud: " + e.getMessage(), null);
         }
         return null;
     }
     
     /**
      * Resuelve una adopción (aceptar o rechazar)
+     * @param idSolicitud
+     * @param aceptada
+     * @param dniEmpleado
      */
     public void resolverAdopcion(int idSolicitud, boolean aceptada, String dniEmpleado) {
         Connection con = this.getConexion();
@@ -112,17 +118,19 @@ public class DAOSolicitudes extends AbstractDAO {
             
         } catch (SQLException e) {
             System.out.println("Error al resolver adopción: " + e.getMessage());
-            getFachadaAplicacion().muestraError("Error al resolver la adopción: " + e.getMessage(), null);
+            FachadaAplicacion.muestraError("Error al resolver la adopción: " + e.getMessage(), null);
         }
     }
     
     /**
      * Inserta una nueva solicitud de adopción (para T3)
+     * @param adoptante
+     * @param mascota
      */
     public void insertarSolicitud(Adoptantes adoptante, Mascotas mascota) {
         // Verificar si ya tiene solicitud activa
         if (tieneSolicitudActiva(mascota)) {
-            getFachadaAplicacion().muestraError("Esta mascota ya tiene una solicitud de adopción pendiente", null);
+            FachadaAplicacion.muestraError("Esta mascota ya tiene una solicitud de adopción pendiente", null);
             return;
         }
         
@@ -146,13 +154,15 @@ public class DAOSolicitudes extends AbstractDAO {
             
         } catch (SQLException e) {
             System.out.println("Error al insertar solicitud: " + e.getMessage());
-            getFachadaAplicacion().muestraError("Error al registrar la solicitud: " + e.getMessage(), null);
+            FachadaAplicacion.muestraError("Error al registrar la solicitud: " + e.getMessage(), null);
 
         }
     }
     
     /**
      * Verifica si una mascota tiene solicitud activa
+     * @param mascota
+     * @return 
      */
     public boolean tieneSolicitudActiva(Mascotas mascota) {
         Connection con = this.getConexion();

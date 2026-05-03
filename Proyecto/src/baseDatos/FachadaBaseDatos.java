@@ -31,7 +31,7 @@ public class FachadaBaseDatos {
     private DAOSolicitudes daoSolicitudes;
     private DAOVacunas daovacunas;
     private DAODonaciones daoDonaciones;
-    private DAOTurnos daoTurnos;
+    private DAOVoluntarios daoVoluntarios;
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
@@ -72,7 +72,7 @@ public class FachadaBaseDatos {
             this.daoSolicitudes = new DAOSolicitudes(conexion, fa);
             this.daovacunas = new DAOVacunas(conexion, fa);
             this.daoDonaciones = new DAODonaciones(conexion, fa);
-            this.daoTurnos = new DAOTurnos(conexion, fa);
+            this.daoVoluntarios = new DAOVoluntarios(conexion, fa);
 
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
@@ -195,11 +195,23 @@ public class FachadaBaseDatos {
         return daoEmpleados.autenticarUsuario(dni, clave, rol);
     }
     
-    public void asignarVoluntarioTurno(Voluntarios v, Turnos t) {
-        daoTurnos.asignarVoluntarioTurno(v, t.getFecha(), t.getHora());
+    public void asignarVoluntarioTurno(String Voluntario, String Actividad, String fecha, String hora, JDialog Ventana) {
+        daoVoluntarios.asignarTurno(Voluntario, fecha, hora, Actividad, Ventana);
     }
     
     public void eliminarUsuario(String dni) {
         daoUsuarios.eliminarUsuario(dni);
+    }
+
+    public List<Turnos> listarTurnos() {
+        return daoVoluntarios.listarTurnos();
+    }
+
+    public void cancelarTurno(String Voluntario, String fecha, String hora, JDialog Ventana) {
+        daoVoluntarios.eliminarTurno(Voluntario, fecha, hora, Ventana);
+    }
+
+    public void editarTurno(Turnos org,String Voluntario, String Actividad, String fecha, String hora, JDialog Ventana) {
+        daoVoluntarios.editarTurno(org, Voluntario, fecha, hora, Actividad, Ventana);
     }
 }

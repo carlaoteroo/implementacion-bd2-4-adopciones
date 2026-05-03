@@ -4,6 +4,11 @@
  */
 package gui;
 
+import aplicacion.FachadaAplicacion;
+import aplicacion.Turnos;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author alumnogreibd
@@ -19,8 +24,35 @@ public class Asignar_turno extends javax.swing.JDialog {
         super(parent, modal);
         this.fa=fa;
         initComponents();
+        Editar.setVisible(false);
+        Cancelar.setVisible(false);
+        setTitle("Asignar Turno");
+        configurarTabla();
+        
+        Tabla.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        
+        // Añadir listener para seleccionar mascota de la tabla
+        Tabla.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int row = Tabla.getSelectedRow();
+                if (row >= 0) {
+                    cargarTurnoSeleccionado(row);
+                }
+            }
+        });
+        ActualizarTabla();  
     }
-    
+    private void configurarTabla() {
+        DefaultTableModel model = (DefaultTableModel) Tabla.getModel();
+        model.setRowCount(0);
+        
+        // Asegurar que las columnas tengan los nombres correctos
+        Tabla.getColumnModel().getColumn(0).setHeaderValue("Voluntario");
+        Tabla.getColumnModel().getColumn(1).setHeaderValue("Fecha");
+        Tabla.getColumnModel().getColumn(1).setHeaderValue("Hora");
+        Tabla.getColumnModel().getColumn(3).setHeaderValue("Actividad");
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -30,10 +62,223 @@ public class Asignar_turno extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setLayout(new java.awt.BorderLayout());
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        Voluntario = new javax.swing.JTextField();
+        Actividad = new javax.swing.JTextField();
+        Fecha = new javax.swing.JTextField();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        Tabla = new javax.swing.JTable();
+        Actualizar = new javax.swing.JButton();
+        Salir = new javax.swing.JButton();
+        Aceptar = new javax.swing.JButton();
+        Cancelar = new javax.swing.JButton();
+        Editar = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        Hora = new javax.swing.JTextField();
+
+        jLabel1.setText("Voluntario:");
+
+        jLabel2.setText("Fecha:");
+
+        jLabel3.setText("Actividad:");
+
+        Fecha.setText("aaaa-mm-dd");
+
+        Tabla.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Voluntario", "Fecha", "Hora", "Actividad"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jScrollPane1.setViewportView(Tabla);
+
+        Actualizar.setText("Actualizar");
+        Actualizar.addActionListener(this::ActualizarActionPerformed);
+
+        Salir.setText("Salir");
+        Salir.addActionListener(this::SalirActionPerformed);
+
+        Aceptar.setText("Aceptar");
+        Aceptar.addActionListener(this::AceptarActionPerformed);
+
+        Cancelar.setText("Cancelar");
+        Cancelar.addActionListener(this::CancelarActionPerformed);
+
+        Editar.setText("Editar");
+        Editar.addActionListener(this::EditarActionPerformed);
+
+        jLabel4.setText("Hora:");
+
+        Hora.setText("00:00:00");
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(Editar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Cancelar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Aceptar)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(Salir))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Fecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel4)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(Hora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 57, Short.MAX_VALUE)
+                        .addComponent(Actualizar))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(Voluntario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel3)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(Actividad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addGap(17, 17, 17))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(35, 35, 35)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel3)
+                    .addComponent(Voluntario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Actividad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(Fecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(Actualizar)
+                    .addComponent(jLabel4)
+                    .addComponent(Hora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Salir)
+                    .addComponent(Aceptar)
+                    .addComponent(Cancelar)
+                    .addComponent(Editar))
+                .addGap(14, 14, 14))
+        );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void ActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ActualizarActionPerformed
+        // TODO add your handling code here:
+        reiniciar();
+    }//GEN-LAST:event_ActualizarActionPerformed
 
+    private void SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalirActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_SalirActionPerformed
+
+    private void AceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AceptarActionPerformed
+        // TODO add your handling code here:
+        if(! fa.esFechaValida(Fecha.getText(), this)){
+            return;
+        }
+        if(! fa.esHoraValida(Hora.getText(), this)){
+            return;
+        }
+        fa.asignarVoluntarioTurno(Voluntario.getText(),Actividad.getText(),Fecha.getText(),Hora.getText(),this);
+        reiniciar();
+    }//GEN-LAST:event_AceptarActionPerformed
+
+    private void CancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CancelarActionPerformed
+        // TODO add your handling code here:
+        if(! fa.esFechaValida(Fecha.getText(), this)){
+            return;
+        }
+        if(! fa.esHoraValida(Hora.getText(), this)){
+            return;
+        }
+        fa.cancelarTurno(Voluntario.getText(),Fecha.getText(),Hora.getText(),this);
+        reiniciar();
+    }//GEN-LAST:event_CancelarActionPerformed
+
+    private void EditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditarActionPerformed
+        // TODO add your handling code here:
+        if(! fa.esFechaValida(Fecha.getText(), this)){
+            return;
+        }
+        if(! fa.esHoraValida(Hora.getText(), this)){
+            return;
+        }
+        fa.editarTurno(Voluntario.getText(),Actividad.getText(),Fecha.getText(),Hora.getText(),this);
+        reiniciar();
+    }//GEN-LAST:event_EditarActionPerformed
+
+        private void cargarTurnoSeleccionado(int row) {
+                Voluntario.setText((String)Tabla.getValueAt(row, 0));
+                Actividad.setText((String)Tabla.getValueAt(row, 3));
+                Fecha.setText((String)Tabla.getValueAt(row, 1));
+                Hora.setText((String)Tabla.getValueAt(row, 2));
+                
+                Editar.setVisible(true);
+                Cancelar.setVisible(true);
+                Aceptar.setVisible(false);
+        }
+        
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton Aceptar;
+    private javax.swing.JTextField Actividad;
+    private javax.swing.JButton Actualizar;
+    private javax.swing.JButton Cancelar;
+    private javax.swing.JButton Editar;
+    private javax.swing.JTextField Fecha;
+    private javax.swing.JTextField Hora;
+    private javax.swing.JButton Salir;
+    private javax.swing.JTable Tabla;
+    private javax.swing.JTextField Voluntario;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
+
+    private void ActualizarTabla() {
+        List<Turnos> turnos = fa.obtenerTurnos();
+        
+    }
+
+    private void reiniciar() {
+        Editar.setVisible(false);
+        Cancelar.setVisible(false);
+        Aceptar.setVisible(true);
+        Voluntario.setText("");
+        Actividad.setText("");
+        Fecha.setText("dd/mm/aaaa");
+        Hora.setText("0");
+        ActualizarTabla();
+    }
 }
