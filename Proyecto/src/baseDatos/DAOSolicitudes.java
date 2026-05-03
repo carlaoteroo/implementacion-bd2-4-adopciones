@@ -32,7 +32,7 @@ public class DAOSolicitudes extends AbstractDAO {
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
             ResultSet rs = stmt.executeQuery();
             while (rs.next()) {
-                // Crear solicitud con datos básicos (sin cargar aún adoptante y mascota)
+                // Crear solicitud con datos básicos
                 Solicitudes s = new Solicitudes(
                     rs.getString("fecha"),
                     rs.getInt("ID"),
