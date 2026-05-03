@@ -219,9 +219,103 @@ public class DAOVacunas extends AbstractDAO {
         Connection con;
         PreparedStatement stmUsuario=null;
         ResultSet rsUsuario;
-
+        boolean existe = false;
         con=this.getConexion();
-        String consulta =  "";
+        int dosis_alm = 0;
+        if(!getFachadaAplicacion().esEntero(dosis)){
+            FachadaAplicacion.muestraError("Las dosis deben ser un valor numérico.",Ventana);
+            return;
+        }
+        if(!getFachadaAplicacion().esEntero(mascota)){
+            FachadaAplicacion.muestraError("Los ID de las mascotas siempre deben ser un valor numérico.",Ventana);
+            return;
+        }
+        String consulta =  "SELECT nombre, dosisAlmacenadas FROM Vacunas WHERE nombre = ? ";
+        try  {
+            stmUsuario=con.prepareStatement(consulta);
+            stmUsuario.setString(1, vacuna);
+            rsUsuario=stmUsuario.executeQuery();
+        while (rsUsuario.next())
+        {
+            if(rsUsuario.getInt("dosisAlmacenadas") < Integer.parseInt(dosis)){               
+                FachadaAplicacion.muestraError("No hay en stock las dosis necesarias para la vacunacion", Ventana);
+                return;
+            }
+            dosis_alm = rsUsuario.getInt("dosisAlmacenadas");
+            if(!rsUsuario.getString("nombre").equals(vacuna)){existe = true;}
+        }
+        if(!existe){
+            FachadaAplicacion.muestraError("No existe la vacuna seleccionada", Ventana);
+            return;
+        }
+        } catch (SQLException e){
+            System.out.println(e.getMessage());
+            FachadaAplicacion.muestraError(e.getMessage(),Ventana);
+        }finally{
+            try {stmUsuario.close();} catch (SQLException e){System.out.println("Imposible cerrar cursores");}
+        }
+        String consulta2 = "SELECT ID FROM Mascotas WHERE ID = ?";
+        PreparedStatement stmConsulta = null;
+        try{
+            stmConsulta=con.prepareStatement(consulta2);
+            stmConsulta.setString(1, vacuna);
+            rsUsuario=stmConsulta.executeQuery();
+            while (rsUsuario.next())
+        {
+            if(rsUsuario.getInt("ID") == Integer.parseInt(mascota)){} else {
+                existe = false;
+            }
+        }
+            if(existe){
+            FachadaAplicacion.muestraError("No existe la mascota seleccionada", Ventana);
+            return;
+        }
+        } catch (SQLException e){
+            System.out.println(e.getMessage());
+            FachadaAplicacion.muestraError(e.getMessage(),Ventana);
+        }finally {
+            try { if(stmConsulta != null) stmConsulta.close(); } catch(SQLException e){ System.out.println("Imposible cerrar cursores"); }
+        }
+        String Dosis = "UPDATE Vacunas SET dosisAlmacenadas = ? WHERE nombre = ?";
+        PreparedStatement stmDosis = null;
+        
+        try{
+            stmDosis=con.prepareStatement(Dosis);
+            stmDosis.setInt(1,dosis_alm - Integer.parseInt(Dosis));
+            stmDosis.setString(2, vacuna);
+            int filas = stmDosis.executeUpdate();
+            if(filas > 0){
+                
+            } else {
+                FachadaAplicacion.muestraError("Hay un error al intentar actualizar las dosis restantes.", Ventana);
+                return;
+            }
+        } catch (SQLException e){
+            System.out.println(e.getMessage());
+            FachadaAplicacion.muestraError(e.getMessage(),Ventana);
+        }finally {
+            try { if(stmDosis != null) stmDosis.close(); } catch(SQLException e){ System.out.println("Imposible cerrar cursores"); }
+        }
+        String Insertar = "INSERT INTO Vacunar (dosis, mascota, vacuna) VALUES (?, ?, ?)";
+        PreparedStatement stmInsert = null;
+        try{
+            stmInsert=con.prepareStatement(Insertar);
+            stmInsert.setInt(1,Integer.parseInt(Dosis));
+            stmInsert.setInt(2,Integer.parseInt(mascota));
+            stmInsert.setString(3,vacuna);
+            int filas = stmInsert.executeUpdate();
+            if(filas > 0){
+                
+            } else {
+                FachadaAplicacion.muestraError("No se pudo registrar la vacunación.", Ventana);
+            }
+        } catch (SQLException e){
+        System.out.println(e.getMessage());
+        FachadaAplicacion.muestraError(e.getMessage(),Ventana);
+        }finally {
+            try { if(stmInsert != null) stmInsert.close(); } catch(SQLException e){ System.out.println("Imposible cerrar cursores"); }
+        }
+        
     }
 
     public List<aplicacion.Vacunar> consultarVacunasMascota(Mascotas mascota) {

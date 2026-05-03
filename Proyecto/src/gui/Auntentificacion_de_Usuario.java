@@ -91,7 +91,7 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
         Salir_Unirse.setText("Salir");
         Salir_Unirse.addActionListener(this::Salir_UnirseActionPerformed);
 
-        Rol_Unirse.setModel(new javax.swing.DefaultComboBoxModel(Tipo_Usuario.values()));
+        Rol_Unirse.setModel(new javax.swing.DefaultComboBoxModel(TipoUsuario.values()));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -104,11 +104,11 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
                     .addComponent(jLabel2)
                     .addComponent(jLabel1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(Contrasena, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(Rol_Unirse, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(Id_Usuario, javax.swing.GroupLayout.DEFAULT_SIZE, 157, Short.MAX_VALUE)
-                    .addComponent(Contrasena))
-                .addContainerGap(79, Short.MAX_VALUE))
+                    .addComponent(Id_Usuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(158, Short.MAX_VALUE)
                 .addComponent(Aceptar_Unirse)
@@ -392,7 +392,7 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
                 vvol.setVisible(true);
                 break;
             default:
-                fgui.muestraError("No se ha podido acceder", this);
+                FachadaGui.muestraError("No se ha podido acceder", this);
                 Limpiar();
         }
     }

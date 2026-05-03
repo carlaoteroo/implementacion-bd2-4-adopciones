@@ -2,9 +2,9 @@
 
 -- 1. Empleados (El primer empleado es el gerente de los demás)
 INSERT INTO Empleados (DNI, nombre, apellido1, apellido2, correo, direccion, telefono, fechaNacimiento, sueldo, contrasena, gerente) VALUES
-('12345678A', 'Ana', 'García', 'López', 'ana.gerente@protectora.es', 'Calle Mayor 1', '600111222', '1985-05-20', 2500.00, 'admin123', NULL),
-('87654321B', 'Carlos', 'Sánchez', 'Pérez', 'carlos.vet@protectora.es', 'Avda. Galicia 12', '600333444', '1990-10-15', 1800.00, 'vet456', '12345678A'),
-('11223344C', 'Lucía', 'Fernández', 'Gómez', 'lucia.cuidadora@protectora.es', 'Rúa Nova 5', '600555666', '1995-02-28', 1500.00, 'user789', '12345678A');
+('12345678A', 'Ana', 'García', 'López', 'ana.gerente@protectora.es', 'Calle Mayor 1', '600111222', '1985-05-20', 2500.00, 'admin123', TRUE),
+('87654321B', 'Carlos', 'Sánchez', 'Pérez', 'carlos.vet@protectora.es', 'Avda. Galicia 12', '600333444', '1990-10-15', 1800.00, 'vet456', FALSE),
+('11223344C', 'Lucía', 'Fernández', 'Gómez', 'lucia.cuidadora@protectora.es', 'Rúa Nova 5', '600555666', '1995-02-28', 1500.00, 'user789', FALSE);
 
 -- 2. Adoptantes
 INSERT INTO Adoptantes (DNI, nombre, apellido1, apellido2, correo, direccion, telefono, fechaNacimiento, contrasena) VALUES

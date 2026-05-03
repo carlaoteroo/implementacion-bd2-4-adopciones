@@ -129,7 +129,7 @@
             <Component class="javax.swing.JComboBox" name="Rol_Unirse">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-                  <Connection code="new javax.swing.DefaultComboBoxModel(Tipo_Usuario.values())" type="code"/>
+                  <Connection code="new javax.swing.DefaultComboBoxModel(TipoUsuario.values())" type="code"/>
                 </Property>
               </Properties>
               <AuxValues>
