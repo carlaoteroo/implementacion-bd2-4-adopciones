@@ -4,7 +4,7 @@
  */
 package gui;
 
-import aplicacion.FachadaAplicacion;
+import aplicacion.*;
 
 /**
  *
@@ -13,6 +13,7 @@ import aplicacion.FachadaAplicacion;
 public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
     
     private FachadaGui fgui;
+
     /**
      * Creates new customizer Principal_voluntarios
      */
@@ -21,6 +22,7 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
         this.fgui = fgui;
         initComponents();
         setTitle("Voluntarios");
+        
     }
     
    
@@ -33,7 +35,16 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setLayout(new java.awt.BorderLayout());
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 622, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 356, Short.MAX_VALUE)
+        );
     }// </editor-fold>//GEN-END:initComponents
 
 
