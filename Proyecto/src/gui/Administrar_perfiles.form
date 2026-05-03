@@ -281,6 +281,9 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Buscar"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="boton_buscar.addActionListener(this::boton_buscarActionPerformed);"/>
+      </AuxValues>
     </Component>
     <Component class="javax.swing.JComboBox" name="caja_tipo">
       <Properties>

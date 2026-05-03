@@ -95,6 +95,9 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Aceptar"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="boton_aceptar.addActionListener(this::boton_aceptarActionPerformed);"/>
+      </AuxValues>
     </Component>
     <Component class="javax.swing.JButton" name="boton_rechazar">
       <Properties>
@@ -108,6 +111,9 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Salir"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="boton_salir.addActionListener(this::boton_salirActionPerformed);"/>
+      </AuxValues>
     </Component>
     <Component class="javax.swing.JLabel" name="etiqueta_adoptante">
       <Properties>

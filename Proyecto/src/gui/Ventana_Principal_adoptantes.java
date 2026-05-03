@@ -242,11 +242,13 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
         boton_perfil.addActionListener(this::boton_perfilActionPerformed);
 
         boton_buscar.setText("Buscar");
+        boton_buscar.addActionListener(this::boton_buscarActionPerformed);
 
         boton_solicitar.setText("Solicitar Adopción");
         boton_solicitar.addActionListener(this::boton_solicitarActionPerformed);
 
         boton_salir.setText("Salir");
+        boton_salir.addActionListener(this::boton_salirActionPerformed);
 
         testo_fecha.setText("aaaa-mm-dd");
 

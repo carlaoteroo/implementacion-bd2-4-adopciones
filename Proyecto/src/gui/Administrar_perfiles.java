@@ -452,6 +452,7 @@ public class Administrar_perfiles extends javax.swing.JDialog {
         boton_salir.addActionListener(this::boton_salirActionPerformed);
 
         boton_buscar.setText("Buscar");
+        boton_buscar.addActionListener(this::boton_buscarActionPerformed);
 
         caja_tipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Empleado", "Voluntario", "Adoptante", "Gerente" }));
 

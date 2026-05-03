@@ -195,11 +195,13 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
         boton_buscar.addActionListener(this::boton_buscarActionPerformed);
 
         boton_aceptar.setText("Aceptar");
+        boton_aceptar.addActionListener(this::boton_aceptarActionPerformed);
 
         boton_rechazar.setText("Rechazar");
         boton_rechazar.addActionListener(this::boton_rechazarActionPerformed);
 
         boton_salir.setText("Salir");
+        boton_salir.addActionListener(this::boton_salirActionPerformed);
 
         etiqueta_adoptante.setText("Adoptante:");
 
