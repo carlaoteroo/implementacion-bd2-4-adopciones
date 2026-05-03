@@ -239,6 +239,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
         texto_tipo = new javax.swing.JTextField();
 
         boton_perfil.setText("Perfil");
+        boton_perfil.addActionListener(this::boton_perfilActionPerformed);
 
         boton_buscar.setText("Buscar");
 

@@ -104,6 +104,9 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Perfil"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="boton_perfil.addActionListener(this::boton_perfilActionPerformed);"/>
+      </AuxValues>
     </Component>
     <Component class="javax.swing.JButton" name="boton_buscar">
       <Properties>
