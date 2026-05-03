@@ -437,14 +437,19 @@ public class Administrar_perfiles extends javax.swing.JDialog {
         etiqueta_telefono.setText("Teléfono:");
 
         boton_crear.setText("Crear");
+        boton_crear.addActionListener(this::boton_crearActionPerformed);
 
         boton_limpiar.setText("Limpiar");
+        boton_limpiar.addActionListener(this::boton_limpiarActionPerformed);
 
         boton_borrar.setText("Borrar");
+        boton_borrar.addActionListener(this::boton_borrarActionPerformed);
 
         boton_editar.setText("Editar");
+        boton_editar.addActionListener(this::boton_editarActionPerformed);
 
         boton_salir.setText("Salir");
+        boton_salir.addActionListener(this::boton_salirActionPerformed);
 
         boton_buscar.setText("Buscar");
 

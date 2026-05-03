@@ -241,26 +241,41 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Crear"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="boton_crear.addActionListener(this::boton_crearActionPerformed);"/>
+      </AuxValues>
     </Component>
     <Component class="javax.swing.JButton" name="boton_limpiar">
       <Properties>
         <Property name="text" type="java.lang.String" value="Limpiar"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="boton_limpiar.addActionListener(this::boton_limpiarActionPerformed);"/>
+      </AuxValues>
     </Component>
     <Component class="javax.swing.JButton" name="boton_borrar">
       <Properties>
         <Property name="text" type="java.lang.String" value="Borrar"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="boton_borrar.addActionListener(this::boton_borrarActionPerformed);"/>
+      </AuxValues>
     </Component>
     <Component class="javax.swing.JButton" name="boton_editar">
       <Properties>
         <Property name="text" type="java.lang.String" value="Editar"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="boton_editar.addActionListener(this::boton_editarActionPerformed);"/>
+      </AuxValues>
     </Component>
     <Component class="javax.swing.JButton" name="boton_salir">
       <Properties>
         <Property name="text" type="java.lang.String" value="Salir"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="boton_salir.addActionListener(this::boton_salirActionPerformed);"/>
+      </AuxValues>
     </Component>
     <Component class="javax.swing.JButton" name="boton_buscar">
       <Properties>
