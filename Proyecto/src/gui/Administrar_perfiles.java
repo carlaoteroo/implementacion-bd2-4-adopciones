@@ -286,7 +286,7 @@ public class Administrar_perfiles extends javax.swing.JDialog {
             return;
         }
         
-        // TODO: Implementar edición de usuario
+        fgui.editarUsuario(usuarioSeleccionado);
         FachadaAplicacion.muestraError("Funcionalidad en desarrollo", this);
     }
     
@@ -586,10 +586,6 @@ public class Administrar_perfiles extends javax.swing.JDialog {
     
     private void boton_buscarActionPerformed(java.awt.event.ActionEvent evt) {
         cargarUsuarios();
-    }
-    
-    private void jTextField9ActionPerformed(java.awt.event.ActionEvent evt) {
-        actualizarVisibilidadCampos();
     }
     
 
