@@ -5,7 +5,10 @@
 package baseDatos;
 
 import aplicacion.FachadaAplicacion;
+import aplicacion.Turnos;
 import java.sql.*;
+import java.util.List;
+import javax.swing.JDialog;
 
 /**
  *
@@ -29,25 +32,13 @@ public class DAOVoluntarios extends AbstractDAO{
             stm.setString(4, actividad);
             stm.executeUpdate();
         } catch (SQLException e) {
+
             System.err.println("Error en DAOVoluntarios.asignarTurno: " + e.getMessage());
             FachadaAplicacion.muestraError("Error al asignar turno: " + e.getMessage(), null);
+
         }
     }
 
-    public void eliminarTurno(String dniVoluntario, String fecha, String hora) {
-        Connection con = this.getConexion();
-        String sql = "DELETE FROM Turnos WHERE voluntario = ? AND fecha = CAST(? AS DATE) AND hora = CAST(? AS TIME)";
-        
-        try (PreparedStatement stm = con.prepareStatement(sql)) {
-            stm.setString(1, dniVoluntario);
-            stm.setString(2, fecha);
-            stm.setString(3, hora);
-            stm.executeUpdate();
-        } catch (SQLException e) {
-            System.err.println("ERROR SQL en T30: " + e.getMessage());
-            FachadaAplicacion.muestraError("Error al eliminar turno: " + e.getMessage(), null);
-        }
-    }
     
     public java.util.List<String[]> obtenerTurnosVoluntario(String dni) {
         java.util.List<String[]> lista = new java.util.ArrayList<>();
@@ -69,4 +60,6 @@ public class DAOVoluntarios extends AbstractDAO{
         }
         return lista;
     }
+    
+    
 }

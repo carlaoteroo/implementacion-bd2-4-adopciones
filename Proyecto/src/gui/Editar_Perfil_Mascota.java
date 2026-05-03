@@ -69,7 +69,7 @@ public class Editar_Perfil_Mascota extends javax.swing.JDialog {
 
         jLabel6.setText("Historial:");
 
-        Fecha.setText("dd/mm/aaaa");
+        Fecha.setText("aaaa-mm-dd");
 
         Salir.setText("Salir");
         Salir.addActionListener(this::SalirActionPerformed);
@@ -117,7 +117,7 @@ public class Editar_Perfil_Mascota extends javax.swing.JDialog {
                                     .addComponent(jLabel3)
                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                     .addComponent(Tipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))))
-                .addContainerGap(29, Short.MAX_VALUE))
+                .addContainerGap(27, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

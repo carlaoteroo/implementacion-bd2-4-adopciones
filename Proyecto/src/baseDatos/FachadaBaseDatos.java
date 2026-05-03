@@ -31,8 +31,8 @@ public class FachadaBaseDatos {
     private DAOSolicitudes daoSolicitudes;
     private DAOVacunas daovacunas;
     private DAODonaciones daoDonaciones;
-    private DAOTurnos daoTurnos;
     private DAOVoluntarios daoVoluntarios;
+    private DAOTurnos daoTurnos;
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
@@ -73,8 +73,8 @@ public class FachadaBaseDatos {
             this.daoSolicitudes = new DAOSolicitudes(conexion, fa);
             this.daovacunas = new DAOVacunas(conexion, fa);
             this.daoDonaciones = new DAODonaciones(conexion, fa);
-            this.daoTurnos = new DAOTurnos(conexion, fa);
             this.daoVoluntarios = new DAOVoluntarios(conexion, fa);
+            this.daoTurnos = new DAOTurnos(conexion, fa);
 
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
@@ -197,17 +197,19 @@ public class FachadaBaseDatos {
         return daoEmpleados.autenticarUsuario(dni, clave, rol);
     }
     
-    public void asignarVoluntarioTurno(Voluntarios v, Turnos t) {
-        daoTurnos.asignarVoluntarioTurno(v, t.getFecha(), t.getHora());
-    }
     
     public void eliminarUsuario(String dni) {
         daoUsuarios.eliminarUsuario(dni);
+    }
+
+    public void cancelarTurno(String Voluntario, String fecha, String hora, JDialog Ventana) {
+        daoTurnos.eliminarTurno(Voluntario, fecha, hora, Ventana);
     }
     
     //Métodos para editar un ususario
     /**
      * Actualiza los datos de un usuario
+     * @param u
      */
     public void actualizarUsuario(Usuarios u) {
         daoUsuarios.actualizarDatosUsuario(u);
@@ -223,6 +225,14 @@ public class FachadaBaseDatos {
 
     public java.util.List<String[]> obtenerTurnosVoluntario(String dni) {
         return daoVoluntarios.obtenerTurnosVoluntario(dni);
+    }
+
+    public List<String[]> obtenerTurnos() {
+        return daoTurnos.obtenerTurnos();
+    }
+
+    public void editarTurno(String[] turno, String fecha, String hora, String actividad, javax.swing.JDialog  Ventana) {
+        daoTurnos.editarTurno(turno,fecha,hora,actividad,Ventana);
     }
     
 }

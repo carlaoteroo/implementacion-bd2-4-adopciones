@@ -8,6 +8,8 @@ import aplicacion.*;
 import java.sql.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 
 /**
@@ -37,7 +39,9 @@ public class DAODonaciones extends AbstractDAO {
             System.out.println("Donación económica registrada. ID: " + nuevoId);
             
         } catch (SQLException e) {
-            super.getFachadaAplicacion().muestraError("Error al registrar donación: " + e.getMessage(),null);
+            System.out.println("Error al registrar donación económica: " + e.getMessage());
+            FachadaAplicacion.muestraError("Error al registrar donación: " + e.getMessage(),null);
+
         }
     }
     
@@ -58,8 +62,124 @@ public class DAODonaciones extends AbstractDAO {
             System.out.println("Donación de suministro registrada. ID: " + nuevoId);
             
         } catch (SQLException e) {
-            super.getFachadaAplicacion().muestraError("Error al registrar donación: " + e.getMessage(),null);
+
+            System.out.println("Error al registrar donación de suministro: " + e.getMessage());
+            FachadaAplicacion.muestraError("Error al registrar donación: " + e.getMessage(),null);
         }
+    }
+    
+    // Actualizar inventario (incrementar cantidad del producto)
+    private void actualizarInventario(String producto, int cantidad) {
+        // Primero verificar si el producto ya existe en inventario
+        String sqlCheck = "SELECT cantidad FROM Inventario WHERE producto = ?";
+        String sqlUpdate = "UPDATE Inventario SET cantidad = cantidad + ? WHERE producto = ?";
+        String sqlInsert = "INSERT INTO Inventario (producto, cantidad) VALUES (?, ?)";
+        
+        try {
+            // Verificar si existe
+            PreparedStatement stmtCheck = this.getConexion().prepareStatement(sqlCheck);
+            stmtCheck.setString(1, producto);
+            ResultSet rs = stmtCheck.executeQuery();
+            
+            if (rs.next()) {
+                // Actualizar existente
+                PreparedStatement stmtUpdate = this.getConexion().prepareStatement(sqlUpdate);
+                stmtUpdate.setInt(1, cantidad);
+                stmtUpdate.setString(2, producto);
+                stmtUpdate.executeUpdate();
+                stmtUpdate.close();
+            } else {
+                // Insertar nuevo producto
+                PreparedStatement stmtInsert = this.getConexion().prepareStatement(sqlInsert);
+                stmtInsert.setString(1, producto);
+                stmtInsert.setInt(2, cantidad);
+                stmtInsert.executeUpdate();
+                stmtInsert.close();
+            }
+            stmtCheck.close();
+            
+        } catch (SQLException e) {
+            System.out.println("Error al actualizar inventario: " + e.getMessage());
+        }
+    }
+    
+    // Obtener todas las donaciones económicas
+    public List<DonacionesEconomicas> getDonacionesEconomicas() {
+        List<DonacionesEconomicas> lista = new ArrayList<>();
+        String sql = "SELECT * FROM DonacionesEconomicas";
+        
+        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                DonacionesEconomicas d = new DonacionesEconomicas(
+                    rs.getInt("ID"),
+                    rs.getString("fecha"),
+                    rs.getString("donante"),
+                    rs.getDouble("cantidad")
+                );
+                lista.add(d);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener donaciones: " + e.getMessage());
+        }
+        return lista;
+    }
+    
+    // Obtener todas las donaciones de suministro
+    public List<DonacionesSuministros> getDonacionesSuministro() {
+        List<DonacionesSuministros> lista = new ArrayList<>();
+        String sql = "SELECT * FROM DonacionesSuministros";
+        
+        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                DonacionesSuministros d = new DonacionesSuministros(
+                    rs.getInt("ID"),
+                    rs.getString("fecha"),
+                    rs.getString("donante"),
+                    rs.getInt("cantidad"),
+                    rs.getString("producto")
+                );
+                lista.add(d);
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener donaciones: " + e.getMessage());
+        }
+        return lista;
+    }
+    
+    // Obtener total de aportaciones económicas
+    public double getTotalAportacionesEconomicas() {
+        String sql = "SELECT SUM(cantidad) as total FROM DonacionesEconomicas";
+        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getDouble("total");
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener total: " + e.getMessage());
+        }
+        return 0;
+    }
+    
+    // Obtener inventario actual
+    public List<Object[]> getInventario() {
+        List<Object[]> inventario = new ArrayList<>();
+        String sql = "SELECT producto, cantidad FROM Inventario ORDER BY producto";
+        
+        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                inventario.add(new Object[]{
+                    rs.getString("producto"),
+                    rs.getInt("cantidad")
+                });
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener inventario: " + e.getMessage());
+            FachadaAplicacion.muestraError("Error al obtener inventario: " + e.getMessage(),null);
+        }
+        return inventario;
     }
     
     private int generarNuevoId() {

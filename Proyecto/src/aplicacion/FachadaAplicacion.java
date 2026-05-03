@@ -10,6 +10,7 @@ import baseDatos.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.ResolverStyle;
 import java.time.format.DateTimeParseException;
@@ -351,14 +352,28 @@ public class FachadaAplicacion {
     
     public boolean esFechaValida(String fecha,javax.swing.JDialog  Ventana) {
         DateTimeFormatter formatter = DateTimeFormatter
-                .ofPattern("dd/MM/uuuu")
+                .ofPattern("uuuu-MM-dd")
                 .withResolverStyle(ResolverStyle.STRICT);
 
         try {
             LocalDate.parse(fecha, formatter);
             return true;
         } catch (DateTimeParseException e) {
-            muestraError("El formato de fecha es invalido o no existe la fecha " + fecha + ".\n Comprueba que la fecha sigue el esquema dd/mm/aaaa o selecciona una fecha existente.",Ventana);
+            muestraError("El formato de fecha es invalido o no existe la fecha " + fecha + ".\n Comprueba que la fecha sigue el esquema aaaa-mm-dd o selecciona una fecha existente.",Ventana);
+            return false;
+        }
+    }
+    
+    public boolean esHoraValida(String hora,javax.swing.JDialog ventana) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm:ss")
+            .withResolverStyle(ResolverStyle.STRICT);
+
+        try {
+            LocalTime.parse(hora, formatter); // intenta parsear la hora
+            return true; // si no lanza excepción, la hora es válida
+        } catch (DateTimeParseException e) {
+            muestraError("El formato de hora es inválido o no existe la hora " + hora + ".\n" +
+            "Comprueba que sigue el esquema HH:mm:ss.",ventana);
             return false;
         }
     }
@@ -374,9 +389,6 @@ public class FachadaAplicacion {
         }
     }
     
-    public void asignarVoluntarioTurno(Voluntarios v, Turnos turno) {
-    fbd.asignarVoluntarioTurno(v, turno);
-}
     public void eliminarUsuario(String dni) {
         if (this.usuario == null) {
             muestraError("No hay sesión activa", null);
@@ -389,6 +401,10 @@ public class FachadaAplicacion {
             muestraError("Acción denegada: Solo el Gerente puede eliminar usuarios", null);
         }
     }
+
+    public void cancelarTurno(String Voluntario, String fecha, String hora, javax.swing.JDialog  Ventana){
+        fbd.cancelarTurno(Voluntario,fecha,hora,Ventana);
+    }
     
     public java.util.List<Mascotas> obtenerMascotas() {
         return fbd.obtenerMascotas();
@@ -400,5 +416,14 @@ public class FachadaAplicacion {
 
     public java.util.List<String[]> obtenerTurnosVoluntario(String dni) {
         return fbd.obtenerTurnosVoluntario(dni);
+
+    }
+
+    public List<String[]> obtenerTurnos() {
+        return fbd.obtenerTurnos();
+    }
+
+    public void editarTurno(String[] turno, String fecha, String hora, String actividad, javax.swing.JDialog  Ventana) {
+        fbd.editarTurno(turno,fecha,hora,actividad,Ventana);
     }
 }

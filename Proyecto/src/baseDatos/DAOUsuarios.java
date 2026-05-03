@@ -121,7 +121,9 @@ public class DAOUsuarios extends AbstractDAO {
                         return true; 
                     }
                 } else {
-                    this.getFachadaAplicacion().muestraError("La contraseña actual es incorrecta", Ventana);
+                    // Si no coincide, avisamos a la fachada
+                    FachadaAplicacion.muestraError("La contraseña actual es incorrecta", Ventana);
+
                     return false;
                 }
             }
@@ -133,7 +135,10 @@ public class DAOUsuarios extends AbstractDAO {
 
     /**
      * Carga un usuario por su DNI (para adoptantes, empleados, voluntarios)
+     * @param dni
+     * @return 
      */
+
         public Usuarios cargarUsuarioPorDNI(String dni) {
         Connection con = this.getConexion();
         
