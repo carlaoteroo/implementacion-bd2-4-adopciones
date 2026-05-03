@@ -132,6 +132,9 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Aceptar"/>
       </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="boton_aceptar.addActionListener(this::boton_aceptarActionPerformed);"/>
+      </AuxValues>
     </Component>
     <Component class="javax.swing.JButton" name="boton_cancelar">
       <Properties>

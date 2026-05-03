@@ -137,12 +137,13 @@ public class Nueva_donacion extends javax.swing.JDialog  {
         desplegable_tipo.addActionListener(this::desplegable_tipoActionPerformed);
 
         boton_aceptar.setText("Aceptar");
+        boton_aceptar.addActionListener(this::boton_aceptarActionPerformed);
 
         boton_cancelar.setText("Cancelar");
         boton_cancelar.addActionListener(this::boton_cancelarActionPerformed);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
@@ -191,8 +192,6 @@ public class Nueva_donacion extends javax.swing.JDialog  {
                     .addComponent(boton_cancelar))
                 .addGap(32, 32, 32))
         );
-
-        boton_aceptar.getAccessibleContext().setAccessibleName("Aceptar");
     }// </editor-fold>//GEN-END:initComponents
 
     
