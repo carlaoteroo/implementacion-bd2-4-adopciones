@@ -23,38 +23,88 @@ public class DAOUsuarios extends AbstractDAO {
     public ArrayList<aplicacion.Usuarios> consultarUsuarios() {
         ArrayList<aplicacion.Usuarios> lista = new ArrayList<>();
         Connection con = this.getConexion(); 
-    
-        try (PreparedStatement stmc = con.prepareStatement("SELECT * FROM usuarios")) {
-            ResultSet rs = stmc.executeQuery();
+        
+        // Consultar Adoptantes
+        try (Statement stmt = con.createStatement()) {
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Adoptantes");
             while (rs.next()) {
-                String d = rs.getString("DNI");
-                String clave = rs.getString("contrasena");
-                String nom = rs.getString("nombre");
-                String ap1 = rs.getString("apellido1");
-                String ap2 = rs.getString("apellido2");
-                String mail = rs.getString("correo");
-                String dir = rs.getString("direccion");
-                String telf = rs.getString("telefono");
-                String fec = rs.getString("fechaNacimiento");
-
-                if (rs.getBoolean("es_adoptante")) {
-                    lista.add(new Adoptantes(d, clave, nom, ap1, ap2, mail, dir, telf, fec));
-                } else if (rs.getBoolean("es_voluntario")) {
-                    lista.add(new Voluntarios(d, clave, nom, ap1, ap2, mail, dir, telf, fec));
-                } else if (rs.getBoolean("es_empleado")) {
-                    lista.add(new Empleados(d, clave, nom, ap1, ap2, mail, dir, telf, fec, rs.getInt("sueldo"), rs.getBoolean("gerente")));
-                }
+                lista.add(new Adoptantes(
+                    rs.getString("DNI"),
+                    rs.getString("contrasena"),
+                    rs.getString("nombre"),
+                    rs.getString("apellido1"),
+                    rs.getString("apellido2"),
+                    rs.getString("correo"),
+                    rs.getString("direccion"),
+                    rs.getString("telefono"),
+                    rs.getString("fechaNacimiento")
+                ));
             }
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Error al consultar Adoptantes: " + e.getMessage());
         }
+        
+        // Consultar Voluntarios
+        try (Statement stmt = con.createStatement()) {
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Voluntarios");
+            while (rs.next()) {
+                lista.add(new Voluntarios(
+                    rs.getString("DNI"),
+                    rs.getString("contrasena"),
+                    rs.getString("nombre"),
+                    rs.getString("apellido1"),
+                    rs.getString("apellido2"),
+                    rs.getString("correo"),
+                    rs.getString("direccion"),
+                    rs.getString("telefono"),
+                    rs.getString("fechaNacimiento")
+                ));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al consultar Voluntarios: " + e.getMessage());
+        }
+        
+        // Consultar Empleados
+        try (Statement stmt = con.createStatement()) {
+            ResultSet rs = stmt.executeQuery("SELECT * FROM Empleados");
+            while (rs.next()) {
+                lista.add(new Empleados(
+                    rs.getString("DNI"),
+                    rs.getString("contrasena"),
+                    rs.getString("nombre"),
+                    rs.getString("apellido1"),
+                    rs.getString("apellido2"),
+                    rs.getString("correo"),
+                    rs.getString("direccion"),
+                    rs.getString("telefono"),
+                    rs.getString("fechaNacimiento"),
+                    rs.getInt("sueldo"),
+                    rs.getBoolean("gerente")
+                ));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al consultar Empleados: " + e.getMessage());
+        }
+        
         return lista;
     }
+    
+    //Método para no tener que tener un método por tipo de usuario
+    private String obtenerTablaPorTipoUsuario(Usuarios us) {
+        if (us instanceof Adoptantes) return "Adoptantes";
+        if (us instanceof Voluntarios) return "Voluntarios";
+        if (us instanceof Empleados) return "Empleados";
+        return null;
+    }
+
 
     public boolean CambiarContraseña(String contActual, String nueva, Usuarios us, JDialog Ventana) {
         Connection con = this.getConexion();
-        String sqlVerificar = "SELECT contrasena FROM usuarios WHERE DNI = ?";
-        String sqlActualizar = "UPDATE usuarios SET contrasena = ? WHERE DNI = ?";
+        String tabla = obtenerTablaPorTipoUsuario(us);
+        if (tabla == null) return false;
+        
+        String sqlVerificar = "SELECT contrasena FROM "+ tabla + " WHERE DNI = ?";
+        String sqlActualizar = "UPDATE "+ tabla + " SET contrasena = ? WHERE DNI = ?";
 
         try (PreparedStatement stmtVerificar = con.prepareStatement(sqlVerificar)) {
             stmtVerificar.setString(1, us.getDni());
@@ -88,47 +138,87 @@ public class DAOUsuarios extends AbstractDAO {
      * @param dni
      * @return 
      */
-    
-    public Usuarios cargarUsuarioPorDNI(String dni) {
-        Connection con = this.getConexion();
-        String sql = "SELECT * FROM usuarios WHERE DNI = ?";
 
+        public Usuarios cargarUsuarioPorDNI(String dni) {
+        Connection con = this.getConexion();
+        
+        // Buscar en Adoptantes
+        String sql = "SELECT * FROM Adoptantes WHERE DNI = ?";
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, dni);
             ResultSet rs = stmt.executeQuery();
-
             if (rs.next()) {
-                // Sacamos los datos comunes
-                String d = rs.getString("DNI");
-                String clave = rs.getString("contrasena");
-                String nom = rs.getString("nombre");
-                String ap1 = rs.getString("apellido1");
-                String ap2 = rs.getString("apellido2");
-                String mail = rs.getString("correo");
-                String dir = rs.getString("direccion");
-                String telf = rs.getString("telefono");
-                String fec = rs.getString("fechaNacimiento");
-
-                // Comprobamos qué tipo de usuario es para usar su constructor específico
-                if (rs.getBoolean("es_adoptante")) {
-                    return new Adoptantes(d, clave, nom, ap1, ap2, mail, dir, telf, fec);
-                } else if (rs.getBoolean("es_voluntario")) {
-                    return new Voluntarios(d, clave, nom, ap1, ap2, mail, dir, telf, fec);
-                } else if (rs.getBoolean("es_empleado")) {
-                    int sueldo = rs.getInt("sueldo");
-                    boolean gerente = rs.getBoolean("gerente");
-                    return new Empleados(d, clave, nom, ap1, ap2, mail, dir, telf, fec, sueldo, gerente);
-                }
+                return new Adoptantes(
+                    rs.getString("DNI"),
+                    rs.getString("contrasena"),
+                    rs.getString("nombre"),
+                    rs.getString("apellido1"),
+                    rs.getString("apellido2"),
+                    rs.getString("correo"),
+                    rs.getString("direccion"),
+                    rs.getString("telefono"),
+                    rs.getString("fechaNacimiento")
+                );
             }
         } catch (SQLException e) {
-            System.out.println("Error al cargar usuario: " + e.getMessage());
+            System.out.println("Error al buscar en Adoptantes: " + e.getMessage());
         }
+        
+        // Buscar en Voluntarios
+        sql = "SELECT * FROM Voluntarios WHERE DNI = ?";
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, dni);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return new Voluntarios(
+                    rs.getString("DNI"),
+                    rs.getString("contrasena"),
+                    rs.getString("nombre"),
+                    rs.getString("apellido1"),
+                    rs.getString("apellido2"),
+                    rs.getString("correo"),
+                    rs.getString("direccion"),
+                    rs.getString("telefono"),
+                    rs.getString("fechaNacimiento")
+                );
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al buscar en Voluntarios: " + e.getMessage());
+        }
+        
+        // Buscar en Empleados
+        sql = "SELECT * FROM Empleados WHERE DNI = ?";
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, dni);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return new Empleados(
+                    rs.getString("DNI"),
+                    rs.getString("contrasena"),
+                    rs.getString("nombre"),
+                    rs.getString("apellido1"),
+                    rs.getString("apellido2"),
+                    rs.getString("correo"),
+                    rs.getString("direccion"),
+                    rs.getString("telefono"),
+                    rs.getString("fechaNacimiento"),
+                    rs.getInt("sueldo"),
+                    rs.getBoolean("gerente")
+                );
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al buscar en Empleados: " + e.getMessage());
+        }
+        
         return null;
     }
-    
+        
     public void actualizarDatosUsuario(Usuarios u) {
         Connection con = this.getConexion();
-        String sql = "UPDATE usuarios SET nombre=?, apellido1=?, apellido2=?, correo=?, direccion=?, telefono=? WHERE DNI=?";
+        String tabla = obtenerTablaPorTipoUsuario(u);
+        if(tabla == null) return;
+        
+        String sql = "UPDATE "+ tabla +" SET nombre=?, apellido1=?, apellido2=?, correo=?, direccion=?, telefono=? WHERE DNI=?";
     
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, u.getNombre());
@@ -145,14 +235,35 @@ public class DAOUsuarios extends AbstractDAO {
         }
     }
     
+    
     public void eliminarUsuario(String dni) {
         Connection con = this.getConexion();
-        String sql = "DELETE FROM usuarios WHERE DNI = ?"; // O la tabla que corresponda
+
+        // Primero cargamos el usuario para saber qué tipo es
+        Usuarios usuario = cargarUsuarioPorDNI(dni);
+
+        if (usuario == null) {
+            System.out.println("No se encontró ningún usuario con DNI: " + dni);
+            return;
+        }
+
+        // Determinamos la tabla según el tipo de usuario
+        String tabla = obtenerTablaPorTipoUsuario(usuario);
+        if (tabla == null) return;
+
+        String sql = "DELETE FROM " + tabla + " WHERE DNI = ?";
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, dni);
-            stmt.executeUpdate();
+            int filasAfectadas = stmt.executeUpdate();
+
+            if (filasAfectadas > 0) {
+                System.out.println("Usuario eliminado correctamente de la tabla " + tabla);
+            } else {
+                System.out.println("No se pudo eliminar el usuario");
+            }
+            
         } catch (SQLException e) {
-            System.out.println("Error SQL: " + e.getMessage());
+            System.out.println("Error SQL al eliminar de " + tabla + ": " + e.getMessage());
         }
     }
     

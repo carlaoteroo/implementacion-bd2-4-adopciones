@@ -98,10 +98,5 @@ public class DAONuevoUsuario extends AbstractDAO {
             System.out.println(ex.getMessage());
         }
         
-    }
-
-
-
-
-    
+    }  
 }
