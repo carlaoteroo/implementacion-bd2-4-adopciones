@@ -362,8 +362,8 @@ public class FachadaAplicacion {
         }
     }
     
-    public void asignarVoluntarioTurno(Voluntarios v, int idTurno) {
-    fbd.asignarVoluntarioTurno(v, idTurno);
+    public void asignarVoluntarioTurno(Voluntarios v, Turnos turno) {
+    fbd.asignarVoluntarioTurno(v, turno);
 }
     public void eliminarUsuario(String dni) {
         if (this.usuario == null) {

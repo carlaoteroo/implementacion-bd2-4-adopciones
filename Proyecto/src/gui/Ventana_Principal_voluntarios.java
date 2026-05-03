@@ -4,6 +4,8 @@
  */
 package gui;
 
+import aplicacion.FachadaAplicacion;
+
 /**
  *
  * @author alumnogreibd
