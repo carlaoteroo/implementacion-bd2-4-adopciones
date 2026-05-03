@@ -187,8 +187,8 @@ public class FachadaBaseDatos {
         return daoMascotas.buscarMascotas(nombre, raza, tipo, id);
     }
 
-    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
-        return daoMascotas.buscarMascotasDisponibles(nombre, raza, tipo);
+    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo, String FechaNac) {
+        return daoMascotas.buscarMascotasDisponibles(nombre, raza, tipo, FechaNac);
     }
     
     public aplicacion.Usuarios autenticarUsuario(String dni, String clave, aplicacion.TipoUsuario rol) {

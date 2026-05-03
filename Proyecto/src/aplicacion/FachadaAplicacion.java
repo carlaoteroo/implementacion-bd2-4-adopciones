@@ -266,8 +266,8 @@ public class FachadaAplicacion {
         return fbd.buscarMascotas(nombre, raza, tipo, id);
     }
 
-    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
-        return fbd.buscarMascotasDisponibles(nombre, raza, tipo);
+    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo, String fechaNac) {
+        return fbd.buscarMascotasDisponibles(nombre, raza, tipo, fechaNac);
     }
     
     public boolean CambiarContraseña(String Cont, String nueva, javax.swing.JDialog  Ventana) {

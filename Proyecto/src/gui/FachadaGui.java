@@ -98,8 +98,8 @@ public class FachadaGui {
    /**
     * Busca mascotas disponibles para adopción
     */
-   public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
-        return fa.buscarMascotasDisponibles(nombre, raza, tipo);
+   public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo, String fechaNac) {
+        return fa.buscarMascotasDisponibles(nombre, raza, tipo, fechaNac);
    }
    
    /**

@@ -133,21 +133,53 @@ public class DAOMascotas extends AbstractDAO {
         return resultado;
     }
 
-    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
+    public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo, String fechaNac) {
         List<Mascotas> resultado = new ArrayList<>();
         String sql = "SELECT m.* FROM Mascotas m "
                    + "WHERE m.ID NOT IN "
                    + "(SELECT mascota FROM SolicitarAdopcion WHERE aceptada = false) "
                    + "AND (?::text IS NULL OR LOWER(m.nombre) LIKE LOWER(?)) "
                    + "AND (?::text IS NULL OR LOWER(m.raza) LIKE LOWER(?)) "
-                   + "AND (?::text IS NULL OR LOWER(m.tipo) LIKE LOWER(?))";
+                   + "AND (?::text IS NULL OR LOWER(m.tipo) LIKE LOWER(?))"
+                   + "AND (?::date IS NULL OR m.fechaNacimiento = ?::date)";
         try (PreparedStatement ps = this.getConexion().prepareStatement(sql)) {
             String n = (nombre == null || nombre.isEmpty()) ? null : "%" + nombre + "%";
             String r = (raza == null || raza.isEmpty()) ? null : "%" + raza + "%";
             String t = (tipo == null || tipo.isEmpty()) ? null : "%" + tipo + "%";
+            java.sql.Date fechaSQL = null;
+            // Convertir la fecha
+            if (fechaNac != null && !fechaNac.isEmpty()) {
+                try {
+                    // Intentar diferentes formatos de fecha
+                    java.text.SimpleDateFormat formato1 = new java.text.SimpleDateFormat("dd/MM/yyyy");
+                    java.text.SimpleDateFormat formato2 = new java.text.SimpleDateFormat("yyyy-MM-dd");
+                    java.util.Date fechaUtil = null;
+
+                    if (fechaNac.contains("/")) {
+                        fechaUtil = formato1.parse(fechaNac);
+                    } else {
+                        fechaUtil = formato2.parse(fechaNac);
+                    }
+                    fechaSQL = new java.sql.Date(fechaUtil.getTime());
+                } catch (java.text.ParseException e) {
+                    System.err.println("Error al parsear la fecha: " + fechaNac);
+                    fechaSQL = null;
+                }
+            }
+
+            
             ps.setString(1, n); ps.setString(2, n);
             ps.setString(3, r); ps.setString(4, r);
             ps.setString(5, t); ps.setString(6, t);
+            
+            if (fechaSQL != null) {
+                ps.setDate(7, fechaSQL);
+                ps.setDate(8, fechaSQL);
+            } else {
+                ps.setNull(7, java.sql.Types.DATE);
+                ps.setNull(8, java.sql.Types.DATE);
+            }
+            
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     resultado.add(new Mascotas(
