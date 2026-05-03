@@ -25,14 +25,11 @@ public class DAONuevoUsuario extends AbstractDAO {
     }
     
     public void InsertarEmpleado(Empleados e){
-        String sql = "INSERT INTO Empleados"
-                + "(DNI, nombre, apellido1, apellido2, correo, direccion, telefono, fechaNacimiento, sueldo, contrasena, gerente)"
-                + "VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
-        
+    String sql = "INSERT INTO Empleados " + "(DNI, nombre, apellido1, apellido2, correo, direccion, telefono, fechaNacimiento, sueldo, contrasena, gerente) " + "VALUES (?,?,?,?,?,?,?,?,?,?,?)";
+    
         Connection con = this.getConexion();
-        
+    
         try (PreparedStatement stmc = con.prepareStatement(sql)){
-            
             stmc.setString(1, e.getDni());
             stmc.setString(2, e.getNombre());
             stmc.setString(3, e.getApellido1());
@@ -41,25 +38,15 @@ public class DAONuevoUsuario extends AbstractDAO {
             stmc.setString(6, e.getDireccion());
             stmc.setString(7, e.getTelefono());
             stmc.setString(8, e.getFecha());
-            if(e.getSueldo()<0){
-                sueldo = 0;
-            }else{
-                sueldo=e.getSueldo();
-            }
-            stmc.setInt(9,  sueldo);
+            // Validación simple de sueldo
+            stmc.setInt(9, (e.getSueldo() < 0) ? 0 : e.getSueldo());
             stmc.setString(10, e.getContrasena());
-            if(e.getTipo() == TipoUsuario.Empleado){
-                gerente = false;
-            }else if(e.getTipo() == TipoUsuario.Gerente){
-                gerente = true;
-            }
-            stmc.setBoolean(11, gerente);
-            
+            stmc.setBoolean(11, e.isGerente());
+        
             stmc.executeUpdate();
         } catch (SQLException ex) {
-            System.out.println(ex.getMessage());
+            System.out.println("Error en DAONuevoUsuario.InsertarEmpleado: " + ex.getMessage());
         }
-        
     }
     
     public void InsertarVoluntario(Voluntarios v){

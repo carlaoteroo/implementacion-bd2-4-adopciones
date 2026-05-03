@@ -32,6 +32,7 @@ public class FachadaBaseDatos {
     private DAOVacunas daovacunas;
     private DAODonaciones daoDonaciones;
     private DAOTurnos daoTurnos;
+    private DAOVoluntarios daoVoluntarios;
     
     public FachadaBaseDatos (aplicacion.FachadaAplicacion fa, javax.swing.JDialog  Ventana){
         
@@ -73,6 +74,7 @@ public class FachadaBaseDatos {
             this.daovacunas = new DAOVacunas(conexion, fa);
             this.daoDonaciones = new DAODonaciones(conexion, fa);
             this.daoTurnos = new DAOTurnos(conexion, fa);
+            this.daoVoluntarios = new DAOVoluntarios(conexion, fa);
 
         } catch (FileNotFoundException f){
             System.out.println(f.getMessage());
@@ -209,6 +211,18 @@ public class FachadaBaseDatos {
      */
     public void actualizarUsuario(Usuarios u) {
         daoUsuarios.actualizarDatosUsuario(u);
+    }
+        
+    public java.util.List<Mascotas> obtenerMascotas() {
+        return daoMascotas.obtenerMascotas();
+    }
+
+    public void asignarTurno(String dni, String fecha, String hora, String actividad) {
+        daoVoluntarios.asignarTurno(dni, fecha, hora, actividad);
+    }
+
+    public java.util.List<String[]> obtenerTurnosVoluntario(String dni) {
+        return daoVoluntarios.obtenerTurnosVoluntario(dni);
     }
     
 }

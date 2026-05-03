@@ -12,8 +12,29 @@ public class DAOMascotas extends AbstractDAO {
         this.setFachadaAplicacion(fa);
     }
 
+    // T10 - Visualizar todas las mascotas
     public List<Mascotas> obtenerMascotas() {
-        return new ArrayList<>();
+        List<Mascotas> resultado = new ArrayList<>();
+        String sql = "SELECT * FROM Mascotas ORDER BY ID ASC";
+        
+        try (PreparedStatement ps = this.getConexion().prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            
+            while (rs.next()) {
+                resultado.add(new Mascotas(
+                    rs.getInt("ID"),
+                    rs.getString("nombre"),
+                    rs.getString("cuidado"),
+                    rs.getString("fechaNacimiento"),
+                    rs.getString("tipo"),
+                    rs.getString("raza"),
+                    rs.getString("historialMedico")
+                ));
+            }
+        } catch (SQLException e) {
+            aplicacion.FachadaAplicacion.muestraError(e.getMessage(), null);
+        }
+        return resultado;
     }
 
     // T2 - Dar de alta una mascota

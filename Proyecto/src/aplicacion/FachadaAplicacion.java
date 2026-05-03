@@ -389,4 +389,16 @@ public class FachadaAplicacion {
             muestraError("Acción denegada: Solo el Gerente puede eliminar usuarios", null);
         }
     }
+    
+    public java.util.List<Mascotas> obtenerMascotas() {
+        return fbd.obtenerMascotas();
+    }
+    
+    public void asignarTurno(String dni, String fecha, String hora, String actividad) {
+        fbd.asignarTurno(dni, fecha, hora, actividad);
+    }
+
+    public java.util.List<String[]> obtenerTurnosVoluntario(String dni) {
+        return fbd.obtenerTurnosVoluntario(dni);
+    }
 }

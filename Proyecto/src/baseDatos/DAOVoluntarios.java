@@ -20,17 +20,16 @@ public class DAOVoluntarios extends AbstractDAO{
 
     public void asignarTurno(String dniVoluntario, String fecha, String hora, String actividad) {
         Connection con = this.getConexion();
-        // Usamos CAST(? AS DATE) para que sea la base de datos la que gestione el formato
         String sql = "INSERT INTO Turnos (voluntario, fecha, hora, actividad) VALUES (?, CAST(? AS DATE), CAST(? AS TIME), ?)";
-        
+    
         try (PreparedStatement stm = con.prepareStatement(sql)) {
             stm.setString(1, dniVoluntario);
-            stm.setString(2, fecha);  // Asegúrate de enviar "2024-05-01"
-            stm.setString(3, hora);   // Asegúrate de enviar "10:00:00"
+            stm.setString(2, fecha);  // Formato "yyyy-MM-dd"
+            stm.setString(3, hora);   // Formato "HH:mm:ss"
             stm.setString(4, actividad);
             stm.executeUpdate();
         } catch (SQLException e) {
-            System.err.println("ERROR SQL en T29: " + e.getMessage());
+            System.err.println("Error en DAOVoluntarios.asignarTurno: " + e.getMessage());
             FachadaAplicacion.muestraError("Error al asignar turno: " + e.getMessage(), null);
         }
     }
@@ -50,4 +49,24 @@ public class DAOVoluntarios extends AbstractDAO{
         }
     }
     
+    public java.util.List<String[]> obtenerTurnosVoluntario(String dni) {
+        java.util.List<String[]> lista = new java.util.ArrayList<>();
+        Connection con = this.getConexion();
+        String sql = "SELECT fecha, hora, actividad FROM Turnos WHERE voluntario = ? ORDER BY fecha, hora ASC";
+
+        try (PreparedStatement stm = con.prepareStatement(sql)) {
+            stm.setString(1, dni);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                lista.add(new String[]{
+                    rs.getString("fecha"),
+                    rs.getString("hora"),
+                    rs.getString("actividad")
+                });
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al obtener turnos: " + e.getMessage());
+        }
+        return lista;
+    }
 }
