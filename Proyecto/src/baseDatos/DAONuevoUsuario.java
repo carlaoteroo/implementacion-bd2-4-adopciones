@@ -8,7 +8,7 @@ import java.sql.*;
 import aplicacion.Empleados;
 import aplicacion.Adoptantes;
 import aplicacion.Voluntarios;
-import aplicacion.Tipo_Usuario;
+import aplicacion.TipoUsuario;
 
 /**
  *
@@ -48,9 +48,9 @@ public class DAONuevoUsuario extends AbstractDAO {
             }
             stmc.setInt(9,  sueldo);
             stmc.setString(10, e.getContrasena());
-            if(e.getTipo() == Tipo_Usuario.Empleado){
+            if(e.getTipo() == TipoUsuario.Empleado){
                 gerente = false;
-            }else if(e.getTipo() == Tipo_Usuario.Gerente){
+            }else if(e.getTipo() == TipoUsuario.Gerente){
                 gerente = true;
             }
             stmc.setBoolean(11, gerente);

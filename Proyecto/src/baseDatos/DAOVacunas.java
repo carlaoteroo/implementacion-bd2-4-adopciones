@@ -5,12 +5,14 @@
 package baseDatos;
 
 import aplicacion.FachadaAplicacion;
+import aplicacion.Mascotas;
 import aplicacion.Usuarios;
 import aplicacion.Vacunas;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JDialog;
 
@@ -222,6 +224,45 @@ public class DAOVacunas extends AbstractDAO {
         String consulta =  "";
     }
 
+    public List<aplicacion.Vacunar> consultarVacunasMascota(Mascotas mascota) {
+        List<aplicacion.Vacunar> resultado = new ArrayList<>();
+        Connection con = this.getConexion();
+        
+        // Unimos Vacunar con Vacunas
+        String sql = "SELECT v.fecha, v.dosis, va.nombre, va.composicion, va.dosisNecesarias, va.dosisAlmacenadas " + "FROM Vacunar v JOIN Vacunas va ON v.vacuna = va.nombre " + "WHERE v.mascota = ? ORDER BY v.fecha DESC";
+
+        try (PreparedStatement stm = con.prepareStatement(sql)) {
+            stm.setInt(1, mascota.getID());
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                // Creamos el objeto Vacunas auxiliar
+                Vacunas v = new Vacunas(rs.getString("nombre"), rs.getString("composicion"), rs.getInt("dosisNecesarias"), rs.getInt("dosisAlmacenadas"));
+                // Creamos el objeto Vacunar con la mascota que recibimos por parámetro
+                resultado.add(new aplicacion.Vacunar(rs.getString("fecha"), rs.getInt("dosis"), mascota, v));
+            }
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+        return resultado;
+    }
     
+    public List<Vacunas> consultarStockVacunas() {
+        List<Vacunas> resultado = new ArrayList<>();
+        String sql = "SELECT nombre, composicion, dosisNecesarias, dosisAlmacenadas FROM Vacunas";
+        try (PreparedStatement stm = this.getConexion().prepareStatement(sql)) {
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                resultado.add(new Vacunas(
+                    rs.getString("nombre"),
+                    rs.getString("composicion"),
+                    rs.getInt("dosisNecesarias"),
+                    rs.getInt("dosisAlmacenadas")
+                ));
+            }
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+        return resultado;
+    }
     
 }

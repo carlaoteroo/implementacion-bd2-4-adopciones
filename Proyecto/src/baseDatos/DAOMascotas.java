@@ -133,7 +133,6 @@ public class DAOMascotas extends AbstractDAO {
         return resultado;
     }
 
-    // T8 - Solo mascotas disponibles para adoptantes
     public List<Mascotas> buscarMascotasDisponibles(String nombre, String raza, String tipo) {
         List<Mascotas> resultado = new ArrayList<>();
         String sql = "SELECT m.* FROM Mascotas m "
@@ -166,5 +165,55 @@ public class DAOMascotas extends AbstractDAO {
             aplicacion.FachadaAplicacion.muestraError(e.getMessage(), null);
         }
         return resultado;
+    }
+    
+    public List<String> obtenerTiposMascotas() {
+        List<String> resultado = new ArrayList<>();
+        String sql = "SELECT DISTINCT tipo FROM Mascotas"; 
+        try (PreparedStatement stm = this.getConexion().prepareStatement(sql)) {
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                resultado.add(rs.getString("tipo"));
+            }
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+        return resultado;
+    }
+
+    public List<String> obtenerRazasPorTipo(String tipo) {
+        List<String> resultado = new ArrayList<>();
+        String sql = "SELECT DISTINCT raza FROM Mascotas WHERE tipo = ?"; 
+        try (PreparedStatement stm = this.getConexion().prepareStatement(sql)) {
+            stm.setString(1, tipo);
+            ResultSet rs = stm.executeQuery();
+            while (rs.next()) {
+                resultado.add(rs.getString("raza"));
+            }
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+        return resultado;
+    }
+    
+    public void insertarTipoMascota(String nombre) {
+        String sql = "INSERT INTO TiposMascotas (nombre) VALUES (?)";
+        try (PreparedStatement stm = this.getConexion().prepareStatement(sql)) {
+            stm.setString(1, nombre);
+            stm.executeUpdate();
+        } catch (SQLException e) {
+            aplicacion.FachadaAplicacion.muestraError(e.getMessage(), null);
+        }
+    }
+
+    public void insertarRaza(String nombre, String tipo) {
+        String sql = "INSERT INTO Razas (nombre, tipo) VALUES (?, ?)";
+        try (PreparedStatement stm = this.getConexion().prepareStatement(sql)) {
+            stm.setString(1, nombre);
+            stm.setString(2, tipo);
+            stm.executeUpdate();
+        } catch (SQLException e) {
+            aplicacion.FachadaAplicacion.muestraError(e.getMessage(), null);
+        }
     }
 }

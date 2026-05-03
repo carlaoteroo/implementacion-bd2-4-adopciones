@@ -274,8 +274,32 @@ public class FachadaAplicacion {
         return fbd.CambiarContraseña(Cont,nueva,usuario,Ventana);
     }
 
-    public boolean CrearUsuario(String nombre, String primerapellido, String segundoapellido, String correo, String fechanac, String dni, String telefono, String direccion, String contrasena,TipoUsuario rol, javax.swing.JDialog  Ventana) {
-        return true;
+    public boolean CrearUsuario(String nombre, String primerapellido, String segundoapellido, String correo, String fechanac, String dni, String telefono, String direccion, String contrasena, TipoUsuario rol, javax.swing.JDialog Ventana) {
+        try {
+            switch (rol) {
+                case Adoptante:
+                    Adoptantes a = new Adoptantes(dni, contrasena, nombre, primerapellido, segundoapellido, correo, direccion, telefono, fechanac);
+                    fbd.InsertarAdoptante(a);
+                    break;
+                
+                case Voluntario:
+                    Voluntarios v = new Voluntarios(dni, contrasena, nombre, primerapellido, segundoapellido, correo, direccion, telefono, fechanac);
+                    fbd.InsertarVoluntario(v);
+                    break;
+                
+                case Empleado:
+                    Empleados e = new Empleados(dni, contrasena, nombre, primerapellido, segundoapellido, correo, direccion, telefono, fechanac, 0, false);
+                    fbd.InsertarEmpleado(e);
+                    break;
+                
+                default:
+                    return false;
+            }
+            return true;
+        } catch (Exception e) {
+            muestraError("Error al registrar: " + e.getMessage(), Ventana);
+            return false;
+        }
     }
 
     public boolean AutentificarUsuario(String DNI, String Contrasena, TipoUsuario rol, javax.swing.JDialog Ventana) {
@@ -326,6 +350,7 @@ public class FachadaAplicacion {
             return false;
         }
     }
+    
     public boolean esEntero(String str) {
         if (str == null || str.isEmpty()) return false;
 
@@ -334,6 +359,22 @@ public class FachadaAplicacion {
             return true;
         } catch (NumberFormatException e) {
             return false;
+        }
+    }
+    
+    public void asignarVoluntarioTurno(Voluntarios v, int idTurno) {
+    fbd.asignarVoluntarioTurno(v, idTurno);
+}
+    public void eliminarUsuario(String dni) {
+        if (this.usuario == null) {
+            muestraError("No hay sesión activa", null);
+            return;
+        }
+
+        if (this.usuario.getTipo() == TipoUsuario.Gerente) {
+            fbd.eliminarUsuario(dni); // Llama a la fachada de BD, que llamará al DAO
+        } else {
+            muestraError("Acción denegada: Solo el Gerente puede eliminar usuarios", null);
         }
     }
 }

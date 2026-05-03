@@ -41,7 +41,7 @@ public class DAOEmpleados extends AbstractDAO {
         this.setFachadaAplicacion(fa);
     }
     
-    public aplicacion.Usuarios autenticarUsuario(String dni, String clave, aplicacion.Tipo_Usuario rol) {
+    public aplicacion.Usuarios autenticarUsuario(String dni, String clave, aplicacion.TipoUsuario rol) {
         Connection con = this.getConexion();
         String sql = "";
 
@@ -113,5 +113,26 @@ public class DAOEmpleados extends AbstractDAO {
             aplicacion.FachadaAplicacion.muestraError(e.getMessage(), null);
         }
         return null;
+    }
+    
+    public void actualizarDatosEmpleado(aplicacion.Empleados e) {
+        Connection con = this.getConexion();
+        String sql = "UPDATE Empleados SET nombre=?, apellido1=?, apellido2=?, correo=?, " + "direccion=?, telefono=?, sueldo=?, gerente=? WHERE DNI=?";
+    
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, e.getNombre());
+            stmt.setString(2, e.getApellido1());
+            stmt.setString(3, e.getApellido2());
+            stmt.setString(4, e.getCorreo());
+            stmt.setString(5, e.getDireccion());
+            stmt.setString(6, e.getTelefono());
+            stmt.setInt(7, e.getSueldo());
+            stmt.setBoolean(8, e.isGerente());
+            stmt.setString(9, e.getDni());
+        
+            stmt.executeUpdate();
+        } catch (SQLException ex) {
+            System.err.println("Error al actualizar empleado: " + ex.getMessage());
+        }
     }
 }

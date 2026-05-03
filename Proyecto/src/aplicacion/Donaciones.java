@@ -8,7 +8,7 @@ package aplicacion;
  *
  * @author alumnogreibd
  */
-public class Donaciones {
+public abstract class Donaciones {
     private int id;
     private String fecha;
     private String donante;

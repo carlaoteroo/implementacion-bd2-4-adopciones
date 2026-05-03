@@ -44,14 +44,14 @@ public class FachadaGui {
     }
     
     // Autenticar usuario
-    public boolean autentificarUsuario(String dni, String contrasena, Tipo_Usuario rol, javax.swing.JDialog ventana) {
+    public boolean autentificarUsuario(String dni, String contrasena, TipoUsuario rol, javax.swing.JDialog ventana) {
         return fa.AutentificarUsuario(dni, contrasena, rol, ventana);
     }
     
     // Crear usuario
     public boolean crearUsuario(String nombre, String primerApellido, String segundoApellido,
                                 String correo, String fechaNac, String dni, String telefono,
-                                String direccion, String contrasena, Tipo_Usuario rol, 
+                                String direccion, String contrasena, TipoUsuario rol, 
                                 javax.swing.JDialog ventana) {
         return fa.CrearUsuario(nombre, primerApellido, segundoApellido, correo, fechaNac,
                                dni, telefono, direccion, contrasena, rol, ventana);
@@ -196,5 +196,21 @@ public class FachadaGui {
        va = new Error(Ventana, true, MensajeError);
        va.setVisible(true);
 
+    }
+    
+    public boolean insertarMascota(Mascotas m) {
+        return fa.insertarMascota(m);
+    }
+
+    public boolean actualizarMascota(Mascotas m) {
+        return fa.actualizarMascota(m);
+    }
+
+    public List<Mascotas> buscarMascotas(String nombre, String raza, String tipo, String id) {
+        return fa.buscarMascotas(nombre, raza, tipo, id);
+    }
+
+    public boolean eliminarMascota(int id) {
+        return fa.eliminarMascota(id);
     }
 }

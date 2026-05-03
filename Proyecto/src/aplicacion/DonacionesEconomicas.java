@@ -8,7 +8,7 @@ package aplicacion;
  *
  * @author alumnogreibd
  */
-public class DonacionesEconomicas extends Donacion{
+public class DonacionesEconomicas extends Donaciones{
     private double cantidad;
 
     public DonacionesEconomicas (int id, String fecha, String donante, double cantidad){

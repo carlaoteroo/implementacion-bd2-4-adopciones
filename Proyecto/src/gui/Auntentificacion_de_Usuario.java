@@ -278,7 +278,7 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
 
     private void Aceptar_UnirseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Aceptar_UnirseActionPerformed
         // TODO add your handling code here:
-        if(fgui.autentificarUsuario(Id_Usuario.getText(), Contrasena.getText(), Tipo_Usuario.valueOf(Rol_Unirse.getSelectedItem().toString()), this)){
+        if(fgui.autentificarUsuario(Id_Usuario.getText(), Contrasena.getText(), TipoUsuario.valueOf(Rol_Unirse.getSelectedItem().toString()), this)){
             Entrar();
         }
         else{
@@ -295,8 +295,8 @@ public class Auntentificacion_de_Usuario extends javax.swing.JDialog  {
 
     private void CrearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CrearActionPerformed
         // TODO add your handling code here:
-        if(fgui.crearUsuario(Crear_Nombre.getText(),Crear_PrimerApellido.getText(),Crear_SegundoApellido.getText(),Crear_Correo.getText(),Crear_FechaNac.getText(),Crear_DNI.getText(),Crear_Telefono.getText(),Crear_Direccion.getText(),Crear_Contrasena.getText(),Tipo_Usuario.valueOf(Crear_Rol.toString()),this)){
-            if(fgui.autentificarUsuario(Crear_DNI.getText(),Crear_Contrasena.getText(),Tipo_Usuario.valueOf(Crear_Rol.toString()),this)){
+        if(fgui.crearUsuario(Crear_Nombre.getText(),Crear_PrimerApellido.getText(),Crear_SegundoApellido.getText(),Crear_Correo.getText(),Crear_FechaNac.getText(),Crear_DNI.getText(),Crear_Telefono.getText(),Crear_Direccion.getText(),Crear_Contrasena.getText(),TipoUsuario.valueOf(Crear_Rol.toString()),this)){
+            if(fgui.autentificarUsuario(Crear_DNI.getText(),Crear_Contrasena.getText(),TipoUsuario.valueOf(Crear_Rol.toString()),this)){
                 Entrar();
             }
             else{

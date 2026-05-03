@@ -21,9 +21,7 @@ public abstract class Usuarios {
     private String apellido2;
     
      // Constructor
-    public Usuarios(String dni, String contrasena, String nombre, 
-                   String apellido1, String apellido2,
-                   String correo, String direccion, String telefono, String fecha){
+    public Usuarios(String dni, String contrasena, String nombre, String apellido1, String apellido2, String correo, String direccion, String telefono, String fecha){
         this.dni = dni;
         this.contrasena = contrasena;
         this.nombre = nombre;
@@ -44,10 +42,9 @@ public abstract class Usuarios {
     public String getDireccion() {return direccion;}
     public String getTelefono() {return telefono;}
     public String getFecha() {return fecha;}
-    public TipoUsuario getTipo(){return TipoUsuario.Usuario;}
     
     //Setters
     
     //Métodos
-
+    public abstract TipoUsuario getTipo();
 }

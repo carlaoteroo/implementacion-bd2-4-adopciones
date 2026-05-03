@@ -20,7 +20,7 @@ public class Voluntarios extends Usuarios{
     }
     
     @Override
-    public Tipo_Usuario getTipo(){        
-        return Tipo_Usuario.Voluntario;
+    public TipoUsuario getTipo(){        
+        return TipoUsuario.Voluntario;
     }    
 }

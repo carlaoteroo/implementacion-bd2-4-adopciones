@@ -63,7 +63,7 @@ public class DAOSolicitudes extends AbstractDAO {
             
             if (rs.next()) {
                 // Cargar adoptante usando DAOUsuarios
-                Adoptantes adoptante = (Adoptantes) daoUsuarios.cargarUsuarioPorDni(rs.getString("adoptante"));
+                var adoptante = (Adoptantes) daoUsuarios.cargarUsuarioPorDNI(rs.getString("adoptante"));
                 // Cargar mascota usando DAOMascotas
                 Mascotas mascota = daoMascotas.cargarMascotaPorId(rs.getInt("mascota"));
                 

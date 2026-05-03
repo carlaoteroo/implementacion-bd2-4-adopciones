@@ -29,13 +29,17 @@ public class Empleados extends Usuarios{
         return sueldo;
     }
     
+    public boolean isGerente(){
+        return gerente;
+    }
+    
     @Override
-    public Tipo_Usuario getTipo(){ 
+    public TipoUsuario getTipo(){ 
         if(gerente){
-            return Tipo_Usuario.Gerente;
+            return TipoUsuario.Gerente;
         }
         else{
-            return Tipo_Usuario.Empleado;
+            return TipoUsuario.Empleado;
         }
         
     }
