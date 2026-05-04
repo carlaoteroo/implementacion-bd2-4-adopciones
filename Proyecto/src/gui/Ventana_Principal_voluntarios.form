@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.2" maxVersion="1.2" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
+<Form version="1.5" maxVersion="1.5" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
   <SyntheticProperties>
     <SyntheticProperty name="formSizePolicy" type="int" value="2"/>
   </SyntheticProperties>
@@ -176,6 +176,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Buscar"/>
               </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="Buscar.addActionListener(this::BuscarActionPerformed);"/>
+              </AuxValues>
             </Component>
             <Container class="javax.swing.JScrollPane" name="jScrollPane1">
               <AuxValues>
@@ -229,11 +232,17 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Salir"/>
               </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="Salir.addActionListener(this::SalirActionPerformed);"/>
+              </AuxValues>
             </Component>
             <Component class="javax.swing.JButton" name="Perfil">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Perfil"/>
               </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="Perfil.addActionListener(this::PerfilActionPerformed);"/>
+              </AuxValues>
             </Component>
           </SubComponents>
         </Container>
@@ -325,11 +334,17 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Perfil"/>
               </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="PerfilVoluntario.addActionListener(this::PerfilVoluntarioActionPerformed);"/>
+              </AuxValues>
             </Component>
             <Component class="javax.swing.JButton" name="SalirVolun">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Salir"/>
               </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="SalirVolun.addActionListener(this::SalirVolunActionPerformed);"/>
+              </AuxValues>
             </Component>
           </SubComponents>
         </Container>

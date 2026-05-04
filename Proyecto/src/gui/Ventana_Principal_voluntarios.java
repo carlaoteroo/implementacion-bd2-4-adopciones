@@ -5,6 +5,8 @@
 package gui;
 
 import aplicacion.*;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -13,6 +15,8 @@ import aplicacion.*;
 public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
     
     private FachadaGui fgui;
+    private ModeloTablaPrincipalEmpleados modeloTablaMascotas;
+    private DefaultTableModel modeloTablaTurnos;
 
     /**
      * Creates new customizer Principal_voluntarios
@@ -22,9 +26,64 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
         this.fgui = fgui;
         initComponents();
         setTitle("Voluntarios");
+        configurarTablas();
+        cargarTiposEnComboBox();
+        actualizarTablaMascotas();
+        actualizarTablaTurnos();
+        
         
     }
+
+    private void configurarTablas() {
+        modeloTablaMascotas = new ModeloTablaPrincipalEmpleados();
+        jTable1.setModel(modeloTablaMascotas);
+        jTable1.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        
+        modeloTablaTurnos = new DefaultTableModel(new String[]{"Fecha", "Hora", "Actividad"}, 0);
+        jTable2.setModel(modeloTablaTurnos);
+    }
     
+    private void cargarTiposEnComboBox() {
+        cmbTipo.removeAllItems();
+        cmbTipo.addItem("");
+        cmbTipo.addItem("Perro");
+        cmbTipo.addItem("Gato");
+        cmbTipo.addItem("Ave");
+    }
+        
+    private void actualizarTablaMascotas() {
+        String nombre = txtNombre.getText().trim();
+        if (nombre.isEmpty()) nombre = null;
+        
+        String raza = txtRaza.getText().trim();
+        if (raza.isEmpty()) raza = null;
+        
+        String tipo = (String) cmbTipo.getSelectedItem();
+        if (tipo != null && tipo.isEmpty()) tipo = null;
+        
+        String id = txtID.getText().trim();
+        if (id.isEmpty()) id = null;
+        
+        List<Mascotas> mascotas = fgui.buscarMascotas(nombre, raza, tipo, id);
+        modeloTablaMascotas.setFilas(mascotas);
+    }
+    
+    private void actualizarTablaTurnos() {
+        modeloTablaTurnos.setRowCount(0);
+        String dniVoluntario = fgui.getUsuarioActual().getDni();
+        List<String[]> turnos = fgui.getFachadaAplicacion().obtenerTurnosVoluntario(dniVoluntario);
+        
+        for (String[] turno : turnos) {
+            modeloTablaTurnos.addRow(new Object[]{turno[0], turno[1], turno[2]});
+        }
+    }
+    
+    private void abrirPerfil() {
+        Perfil perfil = new Perfil(this, true, fgui);
+        perfil.setVisible(true);
+        setTitle("Voluntario - " + fgui.getUsuarioActual().getNombre());
+    }
+
    
 
     /**
@@ -70,6 +129,7 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
         lblID.setText("ID:");
 
         Buscar.setText("Buscar");
+        Buscar.addActionListener(this::BuscarActionPerformed);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -85,8 +145,10 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
         jScrollPane1.setViewportView(jTable1);
 
         Salir.setText("Salir");
+        Salir.addActionListener(this::SalirActionPerformed);
 
         Perfil.setText("Perfil");
+        Perfil.addActionListener(this::PerfilActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -169,8 +231,10 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
         jScrollPane2.setViewportView(jTable2);
 
         PerfilVoluntario.setText("Perfil");
+        PerfilVoluntario.addActionListener(this::PerfilVoluntarioActionPerformed);
 
         SalirVolun.setText("Salir");
+        SalirVolun.addActionListener(this::SalirVolunActionPerformed);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -220,7 +284,29 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbTipoActionPerformed
 
+     
+    private void BuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        actualizarTablaMascotas();
+    }
+    
+    private void SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        this.dispose();
+    }
+    
+    private void PerfilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        abrirPerfil();
+    }
 
+
+    private void PerfilVoluntarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
+        abrirPerfil();
+    }
+    
+    private void SalirVolunActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+        this.dispose();
+    }
+    
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton Buscar;
     private javax.swing.JButton Perfil;
