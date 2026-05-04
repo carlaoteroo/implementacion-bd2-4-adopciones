@@ -8,16 +8,12 @@ import java.sql.*;
 import aplicacion.Empleados;
 import aplicacion.Adoptantes;
 import aplicacion.Voluntarios;
-import aplicacion.TipoUsuario;
 
 /**
  *
  * @author alumnogreibd
  */
 public class DAONuevoUsuario extends AbstractDAO {  
-    
-    private boolean gerente;
-    private int sueldo;
     
     public DAONuevoUsuario (Connection conexion, aplicacion.FachadaAplicacion fa){
         super.setConexion(conexion);
@@ -37,7 +33,7 @@ public class DAONuevoUsuario extends AbstractDAO {
             stmc.setString(5, e.getCorreo());
             stmc.setString(6, e.getDireccion());
             stmc.setString(7, e.getTelefono());
-            stmc.setString(8, e.getFecha());
+            stmc.setDate(8, java.sql.Date.valueOf(e.getFecha()));
             // Validación simple de sueldo
             stmc.setInt(9, (e.getSueldo() < 0) ? 0 : e.getSueldo());
             stmc.setString(10, e.getContrasena());
@@ -65,7 +61,7 @@ public class DAONuevoUsuario extends AbstractDAO {
             stmc.setString(5, v.getCorreo());
             stmc.setString(6, v.getDireccion());
             stmc.setString(7, v.getTelefono());
-            stmc.setString(8, v.getFecha());
+            stmc.setDate(8, java.sql.Date.valueOf(v.getFecha()));
             stmc.setString(9,  v.getContrasena());
             
             stmc.executeUpdate();
@@ -90,7 +86,7 @@ public class DAONuevoUsuario extends AbstractDAO {
             stmc.setString(5, a.getCorreo());
             stmc.setString(6, a.getDireccion());
             stmc.setString(7, a.getTelefono());
-            stmc.setString(8, a.getFecha());
+            stmc.setDate(8, java.sql.Date.valueOf(a.getFecha()));
             stmc.setString(9,  a.getContrasena());
             
             stmc.executeUpdate();

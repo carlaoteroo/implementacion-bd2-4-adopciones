@@ -94,7 +94,7 @@ CREATE TABLE DonacionesSuministros (
 CREATE TABLE SolicitarAdopcion (
     ID INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     fecha DATE DEFAULT CURRENT_DATE,
-    aceptada BOOLEAN DEFAULT FALSE,
+    aceptada BOOLEAN DEFAULT NULL,
     adoptante VARCHAR(15) NOT NULL,
     mascota INT NOT NULL,
     empleado VARCHAR(15),

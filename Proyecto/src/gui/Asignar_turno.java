@@ -52,7 +52,7 @@ public class Asignar_turno extends javax.swing.JDialog {
         // Asegurar que las columnas tengan los nombres correctos
         Tabla.getColumnModel().getColumn(0).setHeaderValue("Voluntario");
         Tabla.getColumnModel().getColumn(1).setHeaderValue("Fecha");
-        Tabla.getColumnModel().getColumn(1).setHeaderValue("Hora");
+        Tabla.getColumnModel().getColumn(2).setHeaderValue("Hora");
         Tabla.getColumnModel().getColumn(3).setHeaderValue("Actividad");
     }
 
@@ -211,7 +211,7 @@ public class Asignar_turno extends javax.swing.JDialog {
         if(! fa.esHoraValida(Hora.getText(), this)){
             return;
         }
-        fa.asignarTurno(Voluntario.getText(),Actividad.getText(),Fecha.getText(),Hora.getText());
+        fa.asignarTurno(Voluntario.getText(), Fecha.getText(), Hora.getText(), Actividad.getText());
         reiniciar();
     }//GEN-LAST:event_AceptarActionPerformed
 

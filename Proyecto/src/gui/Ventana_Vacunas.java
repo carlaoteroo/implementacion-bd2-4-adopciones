@@ -24,6 +24,7 @@ public class Ventana_Vacunas extends javax.swing.JDialog {
         Eliminar.setVisible(false);
         Editar.setVisible(false);
         setTitle("Vacunas");
+        BuscarVacunas();
     }
     
    
@@ -308,6 +309,15 @@ public class Ventana_Vacunas extends javax.swing.JDialog {
 
     private void EditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_EditarActionPerformed
         // TODO add your handling code here:
+        if (vacuna == null) {
+            aplicacion.FachadaAplicacion.muestraError("Selecciona una vacuna primero", this);
+            return;
+        }
+        Editar_vacuna va = new Editar_vacuna(this, true, fa, vacuna);
+        va.pack();
+        va.setLocationRelativeTo(null);
+        va.setVisible(true);
+        BuscarVacunas(); // refresca la tabla al volver
         
     }//GEN-LAST:event_EditarActionPerformed
 
@@ -329,7 +339,9 @@ private void BuscarVacunas(){
         ModeloTablaVacunas mt;
         mt = (ModeloTablaVacunas)Tabla.getModel();
         mt.setFilas(fa.BuscarVacunas(Nombre_Buscar.getText(),this));
-        Tabla.setRowSelectionInterval(0, 0);
+        if(mt.getRowCount() > 0){
+            Tabla.setRowSelectionInterval(0,0);
+        }
     }
     
     // Variables declaration - do not modify//GEN-BEGIN:variables

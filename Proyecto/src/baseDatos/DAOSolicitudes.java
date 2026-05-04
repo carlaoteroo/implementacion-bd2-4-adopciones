@@ -3,8 +3,6 @@ package baseDatos;
 
 import aplicacion.*;
 import java.sql.*;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,20 +19,17 @@ public class DAOSolicitudes extends AbstractDAO {
         this.daoMascotas = new DAOMascotas(conexion, fa);
     }
     
-    /**
-     * Obtiene todas las solicitudes de adopción pendientes (aceptada IS NULL)
-<<<<<<< HEAD
-     * @return 
-=======
-     * Cargando los datos de Adoptante y Mascota para que la tabla no salga vacía.
->>>>>>> c8f68e4c9b37256519f9663bdc1bad315d14c4a5
-     */
+    /*
+    Obtiene todas las solicitudes de adopción pendientes (aceptada IS NULL)
+    Carga los datos de Adoptante y MAscota para que la tabla no salga vacía
+    @return lista de solicitudes pendientes
+    */
     public List<Solicitudes> getSolicitudesPendientes() {
         List<Solicitudes> lista = new ArrayList<>();
         Connection con = this.getConexion();
         
         // JOIN para traer info de adoptante y mascota de una sola vez
-        String sql = "SELECT s.*, u.nombre as nomU, u.apellido1 as apeU, m.nombre as nomM " + "FROM SolicitarAdopcion s " + "JOIN usuarios u ON s.adoptante = u.DNI " + "JOIN Mascotas m ON s.mascota = m.ID " + "WHERE s.aceptada IS NULL ORDER BY s.fecha ASC";
+        String sql = "SELECT s.*, u.nombre as nomU, u.apellido1 as apeU, m.nombre as nomM " + "FROM SolicitarAdopcion s " + "JOIN Adoptantes u ON s.adoptante = u.DNI " + "JOIN Mascotas m ON s.mascota = m.ID " + "WHERE s.aceptada IS NULL ORDER BY s.fecha ASC";
         
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
             ResultSet rs = stmt.executeQuery();
@@ -151,34 +146,36 @@ public class DAOSolicitudes extends AbstractDAO {
      * @param mascota
      */
     public void insertarSolicitud(Adoptantes adoptante, Mascotas mascota) {
-        // Verificar si ya tiene solicitud activa
-        if (tieneSolicitudActiva(mascota)) {
-            FachadaAplicacion.muestraError("Esta mascota ya tiene una solicitud de adopción pendiente", null);
-            return;
-        }
-        
         Connection con = this.getConexion();
-        String sql = "INSERT INTO SolicitarAdopcion (fecha, ID, aceptada, adoptante, mascota, empleado) "
-                   + "VALUES (?, ?, ?, ?, ?, ?)";
         
-        int nuevoId = generarNuevoId();
-        String fechaActual = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE);
-        
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
-            stmt.setString(1, fechaActual);
-            stmt.setInt(2, nuevoId);
-            stmt.setNull(3, java.sql.Types.BOOLEAN);
-            stmt.setString(4, adoptante.getDni());
-            stmt.setInt(5, mascota.getID());
-            stmt.setNull(6, java.sql.Types.VARCHAR);
-            
-            stmt.executeUpdate();
-            System.out.println("Solicitud de adopción creada. ID: " + nuevoId);
-            
-        } catch (SQLException e) {
-            System.out.println("Error al insertar solicitud: " + e.getMessage());
-            FachadaAplicacion.muestraError("Error al registrar la solicitud: " + e.getMessage(), null);
+        try {
+            /*
+            Nivel de aislamiento serializable para evitar que dos adoptantes pasen simultaneamente la verificacion de solicitud
+            activa y ambos consigan insertar una solicitud para la misma mascota
+            */
+            con.setTransactionIsolation(Connection.TRANSACTION_SERIALIZABLE);
+            con.setAutoCommit(false);
 
+            if (tieneSolicitudActiva(mascota)) {
+                FachadaAplicacion.muestraError("Esta mascota ya tiene una solicitud de adopción pendiente", null);
+                con.setAutoCommit(true);
+                return;
+            }
+
+            String sql = "INSERT INTO SolicitarAdopcion (adoptante, mascota) VALUES (?, ?)";
+            try (PreparedStatement stmt = con.prepareStatement(sql)) {
+                stmt.setString(1, adoptante.getDni());
+                stmt.setInt(2, mascota.getID());
+                stmt.executeUpdate();
+            }
+
+            con.commit();
+
+        } catch (SQLException e) {
+            try { con.rollback(); } catch (SQLException rb) {}
+            FachadaAplicacion.muestraError("Error al insertar una solicitud: " + e.getMessage(), null);
+        } finally {
+            try { con.setAutoCommit(true); } catch (SQLException e) {}
         }
     }
     
@@ -203,23 +200,4 @@ public class DAOSolicitudes extends AbstractDAO {
         return false;
     }
     
-    /**
-     * Genera un nuevo ID para una solicitud
-     */
-    private int generarNuevoId() {
-        Connection con = this.getConexion();
-        String sql = "SELECT MAX(ID) FROM SolicitarAdopcion";
-        
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                return rs.getInt(1) + 1;
-            }
-        } catch (SQLException e) {
-            System.out.println("Error al generar ID: " + e.getMessage());
-        }
-        return 1;
-    }
-    
-    // Cambio de prueba para forzar commit
 }

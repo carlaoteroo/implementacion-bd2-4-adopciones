@@ -118,34 +118,22 @@ public class DAOEmpleados extends AbstractDAO {
     public void actualizarDatosEmpleado(aplicacion.Empleados e) {
         Connection con = this.getConexion();
     
-        // Actualizamos los datos generales en la tabla usuarios (Nombre, apellidos, correo, dirección, teléfono)
-        String sqlGeneral = "UPDATE usuarios SET nombre=?, apellido1=?, apellido2=?, correo=?, direccion=?, telefono=? WHERE DNI=?";
-    
-        // Actualizamos los datos específicos en la tabla Empleados (Sueldo y si es gerente)
-        String sqlEspecifico = "UPDATE Empleados SET sueldo=?, gerente=? WHERE DNI=?";
-
+        String sql = "UPDATE Empleados SET nombre=?, apellido1=?, apellido2=?, correo=?, direccion=?, telefono=?, sueldo=?, gerente=? WHERE DNI=?";
         try {
             // Desactivamos el autoCommit para que ambas actualizaciones sean una sola transacción
             con.setAutoCommit(false);
 
-            // Ejecutamos la actualización general
-            try (PreparedStatement stmtGen = con.prepareStatement(sqlGeneral)) {
-                stmtGen.setString(1, e.getNombre());
-                stmtGen.setString(2, e.getApellido1());
-                stmtGen.setString(3, e.getApellido2());
-                stmtGen.setString(4, e.getCorreo());
-                stmtGen.setString(5, e.getDireccion());
-                stmtGen.setString(6, e.getTelefono());
-                stmtGen.setString(7, e.getDni());
-                stmtGen.executeUpdate();
-            }
-
-            // Ejecutamos la actualización específica de empleado
-            try (PreparedStatement stmtEsp = con.prepareStatement(sqlEspecifico)) {
-                stmtEsp.setInt(1, e.getSueldo());
-                stmtEsp.setBoolean(2, e.isGerente());
-                stmtEsp.setString(3, e.getDni());
-                stmtEsp.executeUpdate();
+            try (PreparedStatement stmt = con.prepareStatement(sql)) {
+                stmt.setString(1, e.getNombre());
+                stmt.setString(2, e.getApellido1());
+                stmt.setString(3, e.getApellido2());
+                stmt.setString(4, e.getCorreo());
+                stmt.setString(5, e.getDireccion());
+                stmt.setString(6, e.getTelefono());
+                stmt.setInt(7, e.getSueldo());
+                stmt.setBoolean(8, e.isGerente());
+                stmt.setString(9, e.getDni());
+                stmt.executeUpdate();
             }
 
             // Si todo ha ido bien, guardamos los cambios
