@@ -13,8 +13,7 @@ CREATE TABLE Empleados (
     fechaNacimiento DATE,
     sueldo DECIMAL(10, 2) CHECK (sueldo > 0),
     contrasena VARCHAR(255) NOT NULL,
-    gerente BOOLEAN,
-    CONSTRAINT fk_gerente FOREIGN KEY (gerente) REFERENCES Empleados(DNI) ON DELETE SET NULL
+    gerente BOOLEAN DEFAULT FALSE
 );
 
 CREATE TABLE Adoptantes (
@@ -46,7 +45,7 @@ CREATE TABLE Mascotas (
     nombre VARCHAR(50) NOT NULL,
     cuidado TEXT,
     fechaNacimiento DATE,
-    tipo VARCHAR(50), 
+    tipo VARCHAR(50) CHECK (tipo IN ('Perro', 'Gato', 'Ave')), 
     raza VARCHAR(50),
     historialMedico TEXT
 );
@@ -54,14 +53,14 @@ CREATE TABLE Mascotas (
 CREATE TABLE Vacunas (
     nombre VARCHAR(100) PRIMARY KEY,
     composicion TEXT,
-    dosisNecesarias INT DEFAULT 1,
+    dosisNecesarias INT DEFAULT 1 CHECK (dosisNecesarias > 0),
     dosisAlmacenadas INT DEFAULT 0 CHECK (dosisAlmacenadas >= 0)
 );
 
 CREATE TABLE Vacunar (
     id_vacunacion INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     fecha DATE DEFAULT CURRENT_DATE,
-    dosis INT DEFAULT 1,
+    dosis INT DEFAULT 1 CHECK (dosis > 0),
     mascota INT NOT NULL,
     vacuna VARCHAR(100) NOT NULL,
     CONSTRAINT fk_mascota_vac FOREIGN KEY (mascota) REFERENCES Mascotas(ID) ON DELETE CASCADE,
