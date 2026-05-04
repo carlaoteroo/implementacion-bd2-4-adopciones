@@ -169,7 +169,7 @@ public class Anhadir_mascota extends javax.swing.JDialog  {
                 this.dispose();
             }
             else{
-                FachadaAplicacion.muestraError("Mascota añadida correctamente", this);
+                FachadaAplicacion.muestraError("No se pudo añadir la mascota", this);
                 Nombre.setText("");
                 Tipo.setText("");
                 Raza.setText("");

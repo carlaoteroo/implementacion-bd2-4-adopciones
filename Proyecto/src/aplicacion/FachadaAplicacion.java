@@ -310,6 +310,7 @@ public class FachadaAplicacion {
             }
             return true;
         } catch (Exception e) {
+            e.printStackTrace();
             muestraError("Error al registrar: " + e.getMessage(), Ventana);
             return false;
         }

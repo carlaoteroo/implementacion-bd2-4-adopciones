@@ -25,8 +25,8 @@ public class DAOUsuarios extends AbstractDAO {
         Connection con = this.getConexion(); 
         
         // Consultar Adoptantes
-        try (Statement stmt = con.createStatement()) {
-            ResultSet rs = stmt.executeQuery("SELECT * FROM Adoptantes");
+        String sql = "SELECT * FROM Adoptantes";
+        try (PreparedStatement stmt = con.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
             while (rs.next()) {
                 lista.add(new Adoptantes(
                     rs.getString("DNI"),
@@ -45,8 +45,8 @@ public class DAOUsuarios extends AbstractDAO {
         }
         
         // Consultar Voluntarios
-        try (Statement stmt = con.createStatement()) {
-            ResultSet rs = stmt.executeQuery("SELECT * FROM Voluntarios");
+        sql = "SELECT * FROM Voluntarios";
+        try (PreparedStatement stmt = con.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
             while (rs.next()) {
                 lista.add(new Voluntarios(
                     rs.getString("DNI"),
@@ -65,8 +65,8 @@ public class DAOUsuarios extends AbstractDAO {
         }
         
         // Consultar Empleados
-        try (Statement stmt = con.createStatement()) {
-            ResultSet rs = stmt.executeQuery("SELECT * FROM Empleados");
+        sql = "SELECT * FROM Empleados";
+        try (PreparedStatement stmt = con.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
             while (rs.next()) {
                 lista.add(new Empleados(
                     rs.getString("DNI"),
@@ -85,7 +85,7 @@ public class DAOUsuarios extends AbstractDAO {
         } catch (SQLException e) {
             System.out.println("Error al consultar Empleados: " + e.getMessage());
         }
-        
+
         return lista;
     }
     

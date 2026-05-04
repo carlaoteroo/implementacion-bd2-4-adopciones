@@ -6,8 +6,6 @@ package baseDatos;
 
 import aplicacion.*;
 import java.sql.*;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,45 +23,32 @@ public class DAODonaciones extends AbstractDAO {
     
     // Registrar donación económica
     public void registrarDonacionEconomica(DonacionesEconomicas donacion) {
-        String sql = "INSERT INTO DonacionesEconomicas (ID, fecha, donante, cantidad) VALUES (?, ?, ?, ?)";
-        int nuevoId = generarNuevoId();
-        String fechaActual = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE);
+        String sql = "INSERT INTO DonacionesEconomicas (fecha, donante, cantidad) VALUES (CURRENT_DATE, ?, ?)";
         
         try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
-            stmt.setInt(1, nuevoId);
-            stmt.setString(2, fechaActual);
-            stmt.setString(3, donacion.getDonante());
-            stmt.setDouble(4, donacion.getCantidad());
-            
+            stmt.setString(1, donacion.getDonante());
+            stmt.setDouble(2, donacion.getCantidad());
             stmt.executeUpdate();
-            System.out.println("Donación económica registrada. ID: " + nuevoId);
+            System.out.println("Donación económica registrada");
             
         } catch (SQLException e) {
-            System.out.println("Error al registrar donación económica: " + e.getMessage());
             FachadaAplicacion.muestraError("Error al registrar donación: " + e.getMessage(),null);
-
         }
     }
     
     // Registrar donación de suministro
     public void registrarDonacionSuministro(DonacionesSuministros donacion) {
-        String sql = "INSERT INTO DonacionesSuministros (ID, fecha, donante, cantidad, producto) VALUES (?, ?, ?, ?, ?)";
-        int nuevoId = generarNuevoId();
-        String fechaActual = LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE);
+        String sql = "INSERT INTO DonacionesSuministros (fecha, donante, cantidad, producto) VALUES (CURRENT_DATE, ?, ?, ?)";
         
         try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
-            stmt.setInt(1, nuevoId);
-            stmt.setString(2, fechaActual);
-            stmt.setString(3, donacion.getDonante());
-            stmt.setInt(4, donacion.getCantidad());
-            stmt.setString(5, donacion.getProducto());
+            stmt.setString(1, donacion.getDonante());
+            stmt.setInt(2, donacion.getCantidad());
+            stmt.setString(3, donacion.getProducto());
             
             stmt.executeUpdate();
-            System.out.println("Donación de suministro registrada. ID: " + nuevoId);
+            System.out.println("Donación de suministro registrada.");
             
         } catch (SQLException e) {
-
-            System.out.println("Error al registrar donación de suministro: " + e.getMessage());
             FachadaAplicacion.muestraError("Error al registrar donación: " + e.getMessage(),null);
         }
     }
@@ -180,33 +165,5 @@ public class DAODonaciones extends AbstractDAO {
             FachadaAplicacion.muestraError("Error al obtener inventario: " + e.getMessage(),null);
         }
         return inventario;
-    }
-    
-    private int generarNuevoId() {
-        String sql = "SELECT MAX(ID) FROM DonacionesEconomicas";
-        int maxId = 0;
-        
-        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql)) {
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                maxId = rs.getInt(1);
-            }
-        } catch (SQLException e) {
-            // Puede que no haya registros
-        }
-        
-        // También verificar en suministros
-        String sql2 = "SELECT MAX(ID) FROM DonacionesSuministros";
-        try (PreparedStatement stmt = this.getConexion().prepareStatement(sql2)) {
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                maxId = Math.max(maxId, rs.getInt(1));
-            }
-        } catch (SQLException e) {
-            // Puede que no haya registros
-        }
-        
-        return maxId + 1;
-    }
-    
+    }    
 }

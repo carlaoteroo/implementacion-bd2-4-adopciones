@@ -73,7 +73,7 @@ public class Administrar_perfiles extends javax.swing.JDialog {
      * Configura el combo box de tipos de usuario
      */
     private void configurarComboBoxTipo() {
-        String[] tipos = {"Empleado", "Adoptante", "Voluntario", "Gerente"};
+        String[] tipos = {"Empleado", "Gerente"};
         
         javax.swing.JComboBox<String> combo = (javax.swing.JComboBox<String>) caja_tipo;
         combo.setModel(new DefaultComboBoxModel<>(tipos));
@@ -93,7 +93,7 @@ public class Administrar_perfiles extends javax.swing.JDialog {
      */
     private void actualizarVisibilidadCampos() {
         String tipo = getTipoSeleccionado();
-        boolean esEmpleado = tipo != null && tipo.equalsIgnoreCase("Empleado");
+        boolean esEmpleado = tipo != null && (tipo.equalsIgnoreCase("Empleado") || tipo.equalsIgnoreCase("Gerente"));
         
         etiqueta_sueldo.setVisible(esEmpleado);
         texto_sueldo.setVisible(esEmpleado);
@@ -130,7 +130,7 @@ public class Administrar_perfiles extends javax.swing.JDialog {
             
             model.addRow(new Object[]{
                 u.getDni(),
-                u.getNombre()+ u.getApellido1() + u.getApellido2(),
+                u.getNombre() + " " + u.getApellido1() + " " + (u.getApellido2() != null ? " " + u.getApellido2() : ""),
                 u.getDireccion() != null ? u.getDireccion() : "",
                 u.getTelefono() != null ? u.getTelefono() : "",
                 u.getCorreo(),
@@ -207,7 +207,7 @@ public class Administrar_perfiles extends javax.swing.JDialog {
         
         // Validar sueldo si es empleado
         String tipo = getTipoSeleccionado();
-        if (tipo.equalsIgnoreCase("Empleado")) {
+        if (tipo.equalsIgnoreCase("Empleado") || tipo.equalsIgnoreCase("Gerente")) {
             if (texto_sueldo.getText().trim().isEmpty()) {
                 FachadaAplicacion.muestraError("El sueldo no puede estar vacío", this);
                 texto_sueldo.requestFocus();
@@ -249,24 +249,19 @@ public class Administrar_perfiles extends javax.swing.JDialog {
             String direccion = texto_direccion.getText().trim();
             String telefono = texto_telefono.getText().trim();
             String fecha = texto_fecha.getText().trim();
-            int sueldo = Integer.parseInt(texto_sueldo.getText().trim());
             
             String tipo = getTipoSeleccionado();
             boolean esGerente = false;
-            
-            // Preguntar si es gerente (solo si es empleado)
-            if (tipo.equalsIgnoreCase("Gerente")) {
+            int sueldo = 0;
+            if (tipo.equalsIgnoreCase("Empleado") || tipo.equalsIgnoreCase("Gerente")) {
                 sueldo = Integer.parseInt(texto_sueldo.getText().trim());
-                esGerente =  true;
-            } else {
-                FachadaAplicacion.muestraError("Solo se pueden registrar empleados desde esta ventana.\n" +
-                    "Para registrar adoptantes o voluntarios use la ventana de autenticación.", this);
-                return;
+            }
+            if (tipo.equalsIgnoreCase("Gerente")) {
+                esGerente = true;
             }
             
             // Crear el empleado a través de la fachada
-            fgui.nuevoEmpleado(dni, contrasena, nombre, apellido1, apellido2, 
-                              correo, direccion, telefono, fecha, sueldo, esGerente);
+            fgui.nuevoEmpleado(dni, contrasena, nombre, apellido1, apellido2, correo, direccion, telefono, fecha, sueldo, esGerente);
             
             // Limpiar campos y recargar tabla
             limpiarCampos();
