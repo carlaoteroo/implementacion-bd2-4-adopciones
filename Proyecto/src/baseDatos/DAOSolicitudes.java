@@ -25,50 +25,48 @@ public class DAOSolicitudes extends AbstractDAO {
     @return lista de solicitudes pendientes
     */
     public List<Solicitudes> getSolicitudesPendientes() {
-        List<Solicitudes> lista = new ArrayList<>();
-        Connection con = this.getConexion();
-        
-        // JOIN para traer info de adoptante y mascota de una sola vez
-        String sql = "SELECT s.*, u.nombre as nomU, u.apellido1 as apeU, m.nombre as nomM " + "FROM SolicitarAdopcion s " + "JOIN Adoptantes u ON s.adoptante = u.DNI " + "JOIN Mascotas m ON s.mascota = m.ID " + "WHERE s.aceptada IS NULL ORDER BY s.fecha ASC";
-        
-        try (PreparedStatement stmt = con.prepareStatement(sql)) {
-            ResultSet rs = stmt.executeQuery();
-            while (rs.next()) {
-                Adoptantes adop = new Adoptantes(
-                    rs.getString("adoptante"), // dni
-                    null, // contrasena
-                    rs.getString("nomU"), // nombre
-                    rs.getString("apeU"), // apellido1
-                    null, // apellido2
-                    null, // correo
-                    null, // direccion
-                    null, // telefono
-                    null // fecha
-                );
-
-                // Creamos la mascota
-                Mascotas masc = new Mascotas();
-                masc.setNombre(rs.getString("nomM"));
-                
-                // Creamos la solicitud vinculando el adoptante y la mascota
-                Solicitudes s = new Solicitudes(
-                    rs.getString("fecha"),
-                    rs.getInt("ID"),
-                    null, // aceptada (es NULL porque son pendientes)
-                    adop, // el adoptante que acabamos de crear
-                    masc, // la mascota que acabamos de crear
-                    null // empleado (aún no hay empleado asignado)
-                );
-                
-                lista.add(s);
-            }
-        } catch (SQLException e) {
-            System.out.println("Error al obtener solicitudes pendientes: " + e.getMessage());
-            FachadaAplicacion.muestraError("Error al obtener solicitudes: " + e.getMessage(), null);
-        }
-        return lista;
-    }
+    List<Solicitudes> lista = new ArrayList<>();
     
+    String sql = "SELECT s.fecha, s.ID, s.aceptada, " +
+                 "u.DNI as dniAdoptante, u.nombre as nomU, u.apellido1 as apeU, " +
+                 "m.ID as idMascota, m.nombre as nomM " +
+                 "FROM SolicitarAdopcion s " +
+                 "JOIN Adoptantes u ON s.adoptante = u.DNI " +
+                 "JOIN Mascotas m ON s.mascota = m.ID " +
+                 "WHERE s.aceptada IS NULL ORDER BY s.fecha ASC";
+    
+    try (Connection con = this.getConexion(); PreparedStatement stmt = con.prepareStatement(sql)) {
+        
+        ResultSet rs = stmt.executeQuery();
+        while (rs.next()) {
+            Adoptantes adop = new Adoptantes(
+                rs.getString("dniAdoptante"),
+                null,
+                rs.getString("nomU"),
+                rs.getString("apeU"),
+                null, null, null, null, null
+            );
+
+            
+            Mascotas masc = new Mascotas(rs.getInt("idMascota"), rs.getString("nomM"),
+                    null, null ,  null, null  ,  null);
+            
+            Solicitudes s = new Solicitudes(
+                rs.getString("fecha"),
+                rs.getInt("ID"),
+                false,
+                adop,
+                masc,
+                null
+            );
+            
+            lista.add(s);
+        }
+    } catch (SQLException e) {
+        FachadaAplicacion.muestraError("Error al obtener solicitudes: " + e.getMessage(), null);
+    }
+    return lista;
+}
     /**
      * Obtiene una solicitud por su ID con todos los datos cargados
      * @param id
