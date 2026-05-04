@@ -51,6 +51,67 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
         tablaMascotas.setModel(new ModeloTablaPrincipalEmpleados());
         jScrollPane1.setViewportView(tablaMascotas);
         
+        javax.swing.GroupLayout layoutMascotas = new javax.swing.GroupLayout(panelMascotas);
+        panelMascotas.setLayout(layoutMascotas);
+        layoutMascotas.setAutoCreateGaps(true);
+        layoutMascotas.setAutoCreateContainerGaps(true);
+
+        layoutMascotas.setHorizontalGroup(
+            layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layoutMascotas.createSequentialGroup()
+                    .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(jLabel1)
+                        .addComponent(jLabel2)
+                        .addComponent(jLabel3)
+                        .addComponent(jLabel4))
+                    .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(txtNombre)
+                        .addComponent(txtRaza)
+                        .addComponent(txtId)
+                        .addComponent(txtTipo)))
+                .addGroup(layoutMascotas.createSequentialGroup()
+                    .addComponent(btnBuscar)
+                    .addComponent(btnPerfil)
+                    .addComponent(btnSalir))
+                .addComponent(jScrollPane1)
+        );
+
+        layoutMascotas.setVerticalGroup(
+            layoutMascotas.createSequentialGroup()
+                .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(txtNombre))
+                .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(txtRaza))
+                .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(txtId))
+                .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(txtTipo))
+                .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnBuscar)
+                    .addComponent(btnPerfil)
+                    .addComponent(btnSalir))
+                .addComponent(jScrollPane1)
+        );
+        
+        javax.swing.GroupLayout layoutVoluntario = new javax.swing.GroupLayout(panelVoluntario);
+        panelVoluntario.setLayout(layoutVoluntario);
+        layoutVoluntario.setHorizontalGroup(
+            layoutVoluntario.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(0, 580, Short.MAX_VALUE)
+        );
+        layoutVoluntario.setVerticalGroup(
+            layoutVoluntario.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(0, 360, Short.MAX_VALUE)
+        );
+
+        // Añadir los paneles al tabbedPane
+        tabbedPane.addTab("Mascotas", panelMascotas);
+        tabbedPane.addTab("Voluntario", panelVoluntario);
+        
         // Acciones
         btnBuscar.addActionListener(evt -> buscarMascotas());
         btnSalir.addActionListener(evt -> this.dispose());
