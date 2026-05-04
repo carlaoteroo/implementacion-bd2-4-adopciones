@@ -5,7 +5,6 @@
 package gui;
 
 import aplicacion.*;
-import java.util.List;
 
 /**
  *
@@ -14,175 +13,234 @@ import java.util.List;
 public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
     
     private FachadaGui fgui;
-    private Mascotas mascotaSeleccionada;
 
+    /**
+     * Creates new customizer Principal_voluntarios
+     */
     public Ventana_Principal_voluntarios(javax.swing.JDialog parent, boolean modal, FachadaGui fgui) {
         super(parent, modal);
         this.fgui = fgui;
         initComponents();
-        this.setTitle("Panel de Voluntarios - Centro de Adopción");
-        buscarMascotas(); // Carga inicial
+        setTitle("Voluntarios");
+        
     }
+    
+   
 
-    private void initComponents() {
-        tabbedPane = new javax.swing.JTabbedPane();
-        panelMascotas = new javax.swing.JPanel();
-        panelVoluntario = new javax.swing.JPanel();
-        
-        // Componentes Pestaña Mascotas
-        jLabel1 = new javax.swing.JLabel("Nombre:");
-        jLabel2 = new javax.swing.JLabel("Raza:");
-        jLabel3 = new javax.swing.JLabel("Id:");
-        jLabel4 = new javax.swing.JLabel("Tipo:");
-        
-        txtNombre = new javax.swing.JTextField();
-        txtRaza = new javax.swing.JTextField();
-        txtId = new javax.swing.JTextField();
-        txtTipo = new javax.swing.JTextField();
-        
-        btnBuscar = new javax.swing.JButton("Buscar");
-        btnPerfil = new javax.swing.JButton("Perfil");
-        btnSalir = new javax.swing.JButton("Salir");
-        
-        jScrollPane1 = new javax.swing.JScrollPane();
-        tablaMascotas = new javax.swing.JTable();
-
-        // Configuración de la tabla (usa el modelo de empleados o uno similar)
-        tablaMascotas.setModel(new ModeloTablaPrincipalEmpleados());
-        jScrollPane1.setViewportView(tablaMascotas);
-        
-        javax.swing.GroupLayout layoutMascotas = new javax.swing.GroupLayout(panelMascotas);
-        panelMascotas.setLayout(layoutMascotas);
-        layoutMascotas.setAutoCreateGaps(true);
-        layoutMascotas.setAutoCreateContainerGaps(true);
-
-        layoutMascotas.setHorizontalGroup(
-            layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(layoutMascotas.createSequentialGroup()
-                    .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(jLabel1)
-                        .addComponent(jLabel2)
-                        .addComponent(jLabel3)
-                        .addComponent(jLabel4))
-                    .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(txtNombre)
-                        .addComponent(txtRaza)
-                        .addComponent(txtId)
-                        .addComponent(txtTipo)))
-                .addGroup(layoutMascotas.createSequentialGroup()
-                    .addComponent(btnBuscar)
-                    .addComponent(btnPerfil)
-                    .addComponent(btnSalir))
-                .addComponent(jScrollPane1)
-        );
-
-        layoutMascotas.setVerticalGroup(
-            layoutMascotas.createSequentialGroup()
-                .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(txtNombre))
-                .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtRaza))
-                .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(txtId))
-                .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(txtTipo))
-                .addGroup(layoutMascotas.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnBuscar)
-                    .addComponent(btnPerfil)
-                    .addComponent(btnSalir))
-                .addComponent(jScrollPane1)
-        );
-        
-        javax.swing.GroupLayout layoutVoluntario = new javax.swing.GroupLayout(panelVoluntario);
-        panelVoluntario.setLayout(layoutVoluntario);
-        layoutVoluntario.setHorizontalGroup(
-            layoutVoluntario.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGap(0, 580, Short.MAX_VALUE)
-        );
-        layoutVoluntario.setVerticalGroup(
-            layoutVoluntario.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGap(0, 360, Short.MAX_VALUE)
-        );
-
-        // Añadir los paneles al tabbedPane
-        tabbedPane.addTab("Mascotas", panelMascotas);
-        tabbedPane.addTab("Voluntario", panelVoluntario);
-        
-        // Acciones
-        btnBuscar.addActionListener(evt -> buscarMascotas());
-        btnSalir.addActionListener(evt -> this.dispose());
-        btnPerfil.addActionListener(evt -> abrirPerfilMascota());
-        
-        tabbedPane.addTab("Mascotas", panelMascotas);
-        tabbedPane.addTab("Voluntario", panelVoluntario); // Aquí irían los turnos
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(tabbedPane, 600, 600, 600)
-        );
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(tabbedPane, 400, 400, 400)
-        );
-
-        pack();
-    }
-
-    private void buscarMascotas() {
-        ModeloTablaPrincipalEmpleados mt = (ModeloTablaPrincipalEmpleados) tablaMascotas.getModel();
-        // Reutilizamos la lógica de búsqueda de la fachada
-        List<Mascotas> lista = fgui.buscarMascotas(
-                txtNombre.getText().trim(), 
-                txtRaza.getText().trim(), 
-                txtTipo.getText().trim(), 
-                txtId.getText().trim()
-        );
-        mt.setFilas(lista);
-    }
-
-    private void abrirPerfilMascota() {
-        int fila = tablaMascotas.getSelectedRow();
-        if (fila != -1) {
-            ModeloTablaPrincipalEmpleados mt = (ModeloTablaPrincipalEmpleados) tablaMascotas.getModel();
-            mascotaSeleccionada = mt.obtenerMascota(fila);
-            // Abrir ventana de edición/visualización (solo lectura si es necesario)
-            Editar_Perfil_Mascota ve = new Editar_Perfil_Mascota(this, true, fgui.getFachadaAplicacion(), mascotaSeleccionada);
-            ve.setVisible(true);
-        } else {
-            FachadaGui.muestraError("Debe seleccionar una mascota", this);
-        }
-    }
-
-    // Declaración de variables
-    private javax.swing.JTabbedPane tabbedPane;
-    private javax.swing.JPanel panelMascotas;
-    private javax.swing.JPanel panelVoluntario;
-    private javax.swing.JTable tablaMascotas;
-    private javax.swing.JTextField txtNombre, txtRaza, txtId, txtTipo;
-    private javax.swing.JButton btnBuscar, btnPerfil, btnSalir;
-    private javax.swing.JLabel jLabel1, jLabel2, jLabel3, jLabel4;
-    private javax.swing.JScrollPane jScrollPane1;
-    /*
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the FormEditor.
+     */
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+
+        jTabbedPane2 = new javax.swing.JTabbedPane();
+        jPanel3 = new javax.swing.JPanel();
+        lblNombre = new javax.swing.JLabel();
+        txtNombre = new javax.swing.JTextField();
+        lblRaza = new javax.swing.JLabel();
+        txtRaza = new javax.swing.JTextField();
+        lblTipo = new javax.swing.JLabel();
+        cmbTipo = new javax.swing.JComboBox<>();
+        lblID = new javax.swing.JLabel();
+        txtID = new javax.swing.JTextField();
+        Buscar = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        Salir = new javax.swing.JButton();
+        Perfil = new javax.swing.JButton();
+        jPanel4 = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
+        PerfilVoluntario = new javax.swing.JButton();
+        SalirVolun = new javax.swing.JButton();
+
+        lblNombre.setText("Nombre:");
+
+        txtNombre.addActionListener(this::txtNombreActionPerformed);
+
+        lblRaza.setText("Raza:");
+
+        lblTipo.setText("Tipo:");
+
+        cmbTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbTipo.addActionListener(this::cmbTipoActionPerformed);
+
+        lblID.setText("ID:");
+
+        Buscar.setText("Buscar");
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Nombre", "ID", "Raza", "Tipo"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        Salir.setText("Salir");
+
+        Perfil.setText("Perfil");
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(29, 29, 29)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 545, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(33, Short.MAX_VALUE))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblNombre)
+                            .addComponent(lblRaza))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtNombre)
+                            .addComponent(txtRaza, javax.swing.GroupLayout.DEFAULT_SIZE, 142, Short.MAX_VALUE))
+                        .addGap(78, 78, 78)
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(lblID)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel3Layout.createSequentialGroup()
+                                .addComponent(lblTipo)
+                                .addGap(18, 18, 18)
+                                .addComponent(cmbTipo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(64, 64, 64))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(Perfil)
+                        .addGap(35, 35, 35)
+                        .addComponent(Salir))
+                    .addComponent(Buscar))
+                .addGap(25, 25, 25))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(37, 37, 37)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblNombre)
+                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblID)
+                    .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(29, 29, 29)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblRaza)
+                    .addComponent(txtRaza, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblTipo)
+                    .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(28, 28, 28)
+                .addComponent(Buscar)
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(Salir)
+                    .addComponent(Perfil))
+                .addGap(28, 28, 28))
+        );
+
+        jTabbedPane2.addTab("Mascotas", jPanel3);
+
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Actividad", "Fecha", "Hora"
+            }
+        ));
+        jScrollPane2.setViewportView(jTable2);
+
+        PerfilVoluntario.setText("Perfil");
+
+        SalirVolun.setText("Salir");
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(38, 38, 38)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addComponent(PerfilVoluntario)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(SalirVolun))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 525, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(44, Short.MAX_VALUE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(90, 90, 90)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 101, Short.MAX_VALUE)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(PerfilVoluntario)
+                    .addComponent(SalirVolun))
+                .addGap(32, 32, 32))
+        );
+
+        jTabbedPane2.addTab("Voluntario", jPanel4);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 622, Short.MAX_VALUE)
+            .addComponent(jTabbedPane2)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 356, Short.MAX_VALUE)
+            .addComponent(jTabbedPane2)
         );
     }// </editor-fold>//GEN-END:initComponents
-    */
+
+    private void txtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtNombreActionPerformed
+
+    private void cmbTipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbTipoActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton Buscar;
+    private javax.swing.JButton Perfil;
+    private javax.swing.JButton PerfilVoluntario;
+    private javax.swing.JButton Salir;
+    private javax.swing.JButton SalirVolun;
+    private javax.swing.JComboBox<String> cmbTipo;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTabbedPane jTabbedPane2;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTable jTable2;
+    private javax.swing.JLabel lblID;
+    private javax.swing.JLabel lblNombre;
+    private javax.swing.JLabel lblRaza;
+    private javax.swing.JLabel lblTipo;
+    private javax.swing.JTextField txtID;
+    private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtRaza;
     // End of variables declaration//GEN-END:variables
 }
