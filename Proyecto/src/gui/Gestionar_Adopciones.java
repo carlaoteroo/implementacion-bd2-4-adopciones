@@ -75,11 +75,10 @@ public class Gestionar_Adopciones extends javax.swing.JDialog  {
 
         for (Solicitudes s : solicitudes) {
             // Cargar la solicitud completa para obtener todos los datos
-            Solicitudes solicitudCompleta = fgui.obtenerSolicitudPorId(s.getID());
-
-            if (solicitudCompleta != null && solicitudCompleta.getAdoptante() != null && solicitudCompleta.getMascota() != null) {
-                Adoptantes a = solicitudCompleta.getAdoptante();
-                Mascotas m = solicitudCompleta.getMascota();
+            
+            if (s != null && s.getAdoptante() != null && s.getMascota() != null) {
+                Adoptantes a = s.getAdoptante();
+                Mascotas m = s.getMascota();
 
                 model.addRow(new Object[]{
                     s.getID(),
