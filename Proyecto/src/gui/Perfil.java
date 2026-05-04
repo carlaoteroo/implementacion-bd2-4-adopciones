@@ -4,29 +4,33 @@
  */
 package gui;
 
+import aplicacion.Empleados;
+
 /**
  *
  * @author alumnogreibd
  */
 public class Perfil extends javax.swing.JDialog  {
     
-    private aplicacion.FachadaAplicacion fa;    
+    private FachadaGui fgui;
+    private boolean datosModificados = false;
 
     /**
      * Creates new customizer Perfil
      */
-    public Perfil(javax.swing.JDialog parent, boolean modal, aplicacion.FachadaAplicacion fa) {
+    public Perfil(javax.swing.JDialog parent, boolean modal, FachadaGui fgui) {
         super(parent, modal);
-        this.fa = fa;
+        this.fgui = fgui;
         initComponents();
         setTitle("Perfil");
         pack();
         setLocationRelativeTo(null);
         cargarDatos();
+        agregarListeners();
     }
     
     private void cargarDatos() {
-        aplicacion.Usuarios us = fa.getUsuario();
+        aplicacion.Usuarios us = fgui.getUsuarioActual();
         txtNombre.setText(us.getNombre());
         txtDNI.setText(us.getDni());
         txtDNI.setEditable(false);
@@ -36,6 +40,115 @@ public class Perfil extends javax.swing.JDialog  {
         txtDir.setText(us.getDireccion() != null ? us.getDireccion() : "");
     }
 
+    
+    private void agregarListeners() {
+        // Add listeners to detect when data is modified
+        java.awt.event.KeyListener listener = new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyTyped(java.awt.event.KeyEvent e) {
+                datosModificados = true;
+            }
+        };
+        
+        txtNombre.addKeyListener(listener);
+        txtCorreo.addKeyListener(listener);
+        txtTlf.addKeyListener(listener);
+        txtDir.addKeyListener(listener);
+    }
+    
+    private void guardarCambios() {
+        if (!datosModificados) {
+            this.dispose();
+            return;
+        }
+        
+        // Validate data
+        if (!validarDatos()) {
+            return;
+        }
+        
+        // Get current user and create updated version
+        aplicacion.Usuarios usuarioActual = fgui.getUsuarioActual();
+        
+        // Create updated user based on type
+        aplicacion.Usuarios usuarioActualizado = null;
+        
+        String nombre = txtNombre.getText().trim();
+        String correo = txtCorreo.getText().trim();
+        String telefono = txtTlf.getText().trim();
+        String direccion = txtDir.getText().trim();
+        
+        if (usuarioActual instanceof aplicacion.Adoptantes) {
+            usuarioActualizado = new aplicacion.Adoptantes(
+                usuarioActual.getDni(),
+                usuarioActual.getContrasena(),
+                nombre,
+                usuarioActual.getApellido1(),
+                usuarioActual.getApellido2(),
+                correo,
+                direccion,
+                telefono,
+                usuarioActual.getFecha()
+            );
+        } else if (usuarioActual instanceof aplicacion.Voluntarios) {
+            usuarioActualizado = new aplicacion.Voluntarios(
+                usuarioActual.getDni(),
+                usuarioActual.getContrasena(),
+                nombre,
+                usuarioActual.getApellido1(),
+                usuarioActual.getApellido2(),
+                correo,
+                direccion,
+                telefono,
+                usuarioActual.getFecha()
+            );
+        } else if (usuarioActual instanceof aplicacion.Empleados) {
+            aplicacion.Empleados emp = (aplicacion.Empleados) usuarioActual;
+            usuarioActualizado = new aplicacion.Empleados(
+                usuarioActual.getDni(),
+                usuarioActual.getContrasena(),
+                nombre,
+                usuarioActual.getApellido1(),
+                usuarioActual.getApellido2(),
+                correo,
+                direccion,
+                telefono,
+                usuarioActual.getFecha(),
+                emp.getSueldo(),
+                emp.isGerente()
+            );
+        }
+        
+        if (usuarioActualizado != null) {
+            fgui.actualizarPerfil(usuarioActualizado);
+            FachadaGui.muestraError("Perfil actualizado correctamente", this);
+        }
+        
+        this.dispose();
+    }
+    
+    private boolean validarDatos() {
+        String nombre = txtNombre.getText().trim();
+        if (nombre.isEmpty()) {
+            FachadaGui.muestraError("El nombre no puede estar vacío", this);
+            return false;
+        }
+        
+        String correo = txtCorreo.getText().trim();
+        if (!correo.isEmpty() && !correo.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            FachadaGui.muestraError("El correo electrónico no es válido", this);
+            return false;
+        }
+        
+        String telefono = txtTlf.getText().trim();
+        if (!telefono.isEmpty() && !telefono.matches("^[0-9]{9,15}$")) {
+            FachadaGui.muestraError("El teléfono debe contener solo números (9-15 dígitos)", this);
+            return false;
+        }
+        
+        return true;
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -156,15 +269,26 @@ public class Perfil extends javax.swing.JDialog  {
     }// </editor-fold>//GEN-END:initComponents
 
     private void SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalirActionPerformed
-        this.dispose();
+        if (datosModificados) {
+            // Optional: Ask for confirmation
+            int confirm = javax.swing.JOptionPane.showConfirmDialog(this, 
+                "¿Desea salir sin guardar los cambios?", 
+                "Confirmar salida", 
+                javax.swing.JOptionPane.YES_NO_OPTION);
+            if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+                this.dispose();
+            }
+        } else {
+            this.dispose();
+        }
     }//GEN-LAST:event_SalirActionPerformed
 
     private void AceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AceptarActionPerformed
-        this.dispose();
+        guardarCambios();
     }//GEN-LAST:event_AceptarActionPerformed
 
     private void btnCambiarContActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCambiarContActionPerformed
-        Cambiar_Contrasenha va = new Cambiar_Contrasenha((java.awt.Frame)null, true, fa);
+        Cambiar_Contrasenha va = new Cambiar_Contrasenha((java.awt.Frame)null, true, fgui.getFachadaAplicacion());
         va.pack();
         va.setLocationRelativeTo(null);
         va.setVisible(true);

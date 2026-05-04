@@ -68,13 +68,17 @@ public class FachadaGui {
      */
     public void abrirPerfil(javax.swing.JDialog parent, Usuarios usuario) {
         try {
-            Perfil ventanaPerfil = new Perfil((javax.swing.JDialog)null, true, fa);
+            Perfil ventanaPerfil = new Perfil((javax.swing.JDialog)null, true, this);
             ventanaPerfil.setVisible(true);
         } catch (Exception e) {
             muestraError("Error al abrir el perfil: " + e.getMessage(), parent);
         }
     }
 
+    public void actualizarPerfil(aplicacion.Usuarios usuarioActualizado) {
+        fa.actualizarPerfil(usuarioActualizado);
+    }
+    
     
    // ========== MÉTODOS PARA T3 (SOLICITAR ADOPCIÓN) ==========
    /**
@@ -131,6 +135,7 @@ public class FachadaGui {
    public Usuarios getUsuarioActual() {
         return fa.getUsuario();
    }
+   
    
    // ========== MÉTODOS PARA T18 (RESOLVER ADOPCIÓN) ==========
    

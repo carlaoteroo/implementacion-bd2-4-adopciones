@@ -254,8 +254,18 @@ public class FachadaAplicacion {
     28.Buscar adoptante
     29.Cambiar contraseña
     30.Editar perfil
-    
     */
+    
+    public void actualizarPerfil(Usuarios usuarioActualizado) {
+        if (this.usuario == null) {
+            muestraError("No hay sesión activa", null);
+            return;
+        }
+        fbd.actualizarUsuario(usuarioActualizado);
+        this.usuario = usuarioActualizado;
+    }
+    
+    
     // --- MÉTODOS DE COMUNICACIÓN ---
     
     // Métodos de mascotas

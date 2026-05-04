@@ -199,6 +199,7 @@ public class Ventana_Principal_adoptantes extends javax.swing.JDialog  {
                     JOptionPane.ERROR_MESSAGE);
             }
         }
+        limpiarBusqueda();
     }
     
     /**
