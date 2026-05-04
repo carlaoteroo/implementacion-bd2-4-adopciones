@@ -33,7 +33,7 @@ public class DAOSolicitudes extends AbstractDAO {
                  "FROM SolicitarAdopcion s " +
                  "JOIN Adoptantes u ON s.adoptante = u.DNI " +
                  "JOIN Mascotas m ON s.mascota = m.ID " +
-                 "WHERE s.aceptada IS NULL ORDER BY s.fecha ASC";
+                 "WHERE s.aceptada = TRUE ORDER BY s.fecha ASC";
     
     try (Connection con = this.getConexion(); PreparedStatement stmt = con.prepareStatement(sql)) {
         
