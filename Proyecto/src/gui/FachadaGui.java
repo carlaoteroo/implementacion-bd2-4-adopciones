@@ -16,6 +16,7 @@ public class FachadaGui {
    private aplicacion.FachadaAplicacion fa;
    private Auntentificacion_de_Usuario vAutenticacion;
    private Ventana_Principal_adoptantes vPrincipalAdoptantes;
+   private Ventana_Principal_voluntarios vPrincipalVoluntarios;
     
    public FachadaGui(aplicacion.FachadaAplicacion fa){
      this.fa=fa;
@@ -235,6 +236,15 @@ public class FachadaGui {
             return;
         }
         fa.editarUsuario(usuarioActualizado);
+    }
+    
+    public void visualizarVentanaVoluntario() {
+        if (vPrincipalVoluntarios == null) {
+            // Creamos la ventana pasando 'this' para que tenga acceso a la fachada
+            vPrincipalVoluntarios = new Ventana_Principal_voluntarios((javax.swing.JDialog)null, true, this);
+        }
+        vPrincipalVoluntarios.setLocationRelativeTo(null); // La centra en pantalla
+        vPrincipalVoluntarios.setVisible(true);
     }
     
 }
