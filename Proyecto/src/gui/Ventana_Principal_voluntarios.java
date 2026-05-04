@@ -105,6 +105,7 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
     private javax.swing.JButton btnBuscar, btnPerfil, btnSalir;
     private javax.swing.JLabel jLabel1, jLabel2, jLabel3, jLabel4;
     private javax.swing.JScrollPane jScrollPane1;
+    /*
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -119,7 +120,7 @@ public class Ventana_Principal_voluntarios extends javax.swing.JDialog  {
             .addGap(0, 356, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
-
+    */
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     // End of variables declaration//GEN-END:variables
